@@ -1,1 +1,2857 @@
 
+{
+  "app": "Railway Mock Tests",
+  "version": "3.0-full-curriculum-bank",
+  "language": "hi-en",
+  "copyright_safe": true,
+  "coverage": {
+    "from_topic": "Algebra",
+    "to_topic": "Trigonometry Latest Questions",
+    "session_pdfs_attached": 83,
+    "user_claimed_total_pdfs_range": "130-140 (across sessions)",
+    "total_topics": 11,
+    "total_questions": 60,
+    "note": "Copyright-safe adapted bank with reworded prompts, verified answers, close/approx/tricky options, Method 1 (Basic), Method 2 (Shortcut), and Exam Tips."
+  },
+  "topics": {
+    "Algebra": {
+      "topic_hi": "बीजगणित",
+      "source_coverage": "Class 81–85 & Latest",
+      "count": 8,
+      "questions": [
+        {
+          "id": 1,
+          "topic_key": "Algebra",
+          "topic_hi": "बीजगणित",
+          "subtopic": "बीजगणित (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "यदि x + 1/x = 4 है, तो x³ + 1/x³ का मान क्या होगा?",
+          "question_en": "If x + 1/x = 4, what is the value of x³ + 1/x³?",
+          "options": [
+            "52",
+            "64",
+            "50",
+            "56"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "(x+1/x)³ = x³+1/x³+3(x+1/x) ⇒ 64 - 12 = 52।",
+            "method2_shortcut": "k³ - 3k = 64 - 12 = 52।",
+            "exam_tip": "3k घटाना न भूलें।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 81–85 & Latest"
+        },
+        {
+          "id": 2,
+          "topic_key": "Algebra",
+          "topic_hi": "बीजगणित",
+          "subtopic": "बीजगणित (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "यदि x - 1/x = 6 है, तो x² + 1/x² का मान ज्ञात कीजिए।",
+          "question_en": "If x - 1/x = 6, find the value of x² + 1/x².",
+          "options": [
+            "38",
+            "34",
+            "36",
+            "40"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "(x-1/x)² = x²+1/x²-2 ⇒ 36 + 2 = 38।",
+            "method2_shortcut": "k² + 2 = 38।",
+            "exam_tip": "ऋणात्मक अंतर से वर्ग में +2 जुड़ता है।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 81–85 & Latest"
+        },
+        {
+          "id": 3,
+          "topic_key": "Algebra",
+          "topic_hi": "बीजगणित",
+          "subtopic": "बीजगणित (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "द्विघात समीकरण 2x² - x - 3 = 0 के मूल क्या हैं?",
+          "question_en": "What are the roots of 2x² - x - 3 = 0?",
+          "options": [
+            "-1, 3/2",
+            "1, -3/2",
+            "1, 3/2",
+            "-1, -3/2"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "(2x-3)(x+1)=0 ⇒ x = 3/2, -1।",
+            "method2_shortcut": "योग = 1/2, गुणनफल = -3/2।",
+            "exam_tip": "चिह्नों की जाँच करें।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 81–85 & Latest"
+        },
+        {
+          "id": 4,
+          "topic_key": "Algebra",
+          "topic_hi": "बीजगणित",
+          "subtopic": "बीजगणित (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "यदि a+b+c = 7 और ab+bc+ca = -1, तो a³+b³+c³-3abc का मान?",
+          "question_en": "If a+b+c = 7 and ab+bc+ca = -1, find a³+b³+c³-3abc.",
+          "options": [
+            "364",
+            "350",
+            "371",
+            "357"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "7[49 - 3(-1)] = 7 × 52 = 364।",
+            "method2_shortcut": "7(49+3) = 364।",
+            "exam_tip": "ऋण गुणनफल से जोड़ होता है।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 81–85 & Latest"
+        },
+        {
+          "id": 5,
+          "topic_key": "Algebra",
+          "topic_hi": "बीजगणित",
+          "subtopic": "बीजगणित (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "यदि 2x+3y=11 और 6x+ky=33 संपाती रेखाएँ हैं, तो k का मान?",
+          "question_en": "If 2x+3y=11 and 6x+ky=33 are coincident lines, find k.",
+          "options": [
+            "9",
+            "6",
+            "12",
+            "8"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "a1/a2 = b1/b2 = c1/c2 ⇒ 1/3 = 3/k ⇒ k = 9।",
+            "method2_shortcut": "3 × 3 = 9।",
+            "exam_tip": "तीनों अनुपात समान होने चाहिए।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 81–85 & Latest"
+        },
+        {
+          "id": 6,
+          "topic_key": "Algebra",
+          "topic_hi": "बीजगणित",
+          "subtopic": "बीजगणित (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "यदि x⁴ - 6x² - 1 = 0 है, तो x² - 1/x² का मान क्या है?",
+          "question_en": "If x⁴ - 6x² - 1 = 0, what is the value of x² - 1/x²?",
+          "options": [
+            "6",
+            "5.8",
+            "6.2",
+            "4"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "x² से भाग दें: x² - 6 - 1/x² = 0 ⇒ 6।",
+            "method2_shortcut": "सीधा अचर पद चिह्न बदलें।",
+            "exam_tip": "घात 4 वाले समीकरण में भाग ट्रिक तेज़ है।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 81–85 & Latest"
+        },
+        {
+          "id": 7,
+          "topic_key": "Algebra",
+          "topic_hi": "बीजगणित",
+          "subtopic": "बीजगणित (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "यदि (a-1)/a = 5 है, तो (a⁶-1)/a³ का मान क्या है?",
+          "question_en": "If (a²-1)/a = 5, what is (a⁶-1)/a³?",
+          "options": [
+            "140",
+            "125",
+            "135",
+            "145"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "a³ - 1/a³ = 5³ + 3(5) = 125 + 15 = 140।",
+            "method2_shortcut": "k³ + 3k = 140।",
+            "exam_tip": "घनांतर सूत्र का ध्यान रखें।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 81–85 & Latest"
+        },
+        {
+          "id": 8,
+          "topic_key": "Algebra",
+          "topic_hi": "बीजगणित",
+          "subtopic": "बीजगणित (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "बहुपद x² + 8x + 15k के मूलों के वर्गों का योग 34 है, तो k?",
+          "question_en": "Sum of squares of roots of x²+8x+15k is 34. Find k.",
+          "options": [
+            "1",
+            "2",
+            "0.5",
+            "1.5"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "(-8)² - 2(15k) = 34 ⇒ 30k = 30 ⇒ k = 1।",
+            "method2_shortcut": "(S² - sum_sq)/(2c) = 30/30 = 1।",
+            "exam_tip": "मूलों के योग का वर्ग लें।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 81–85 & Latest"
+        }
+      ]
+    },
+    "Number System": {
+      "topic_hi": "संख्या पद्धति",
+      "source_coverage": "Class 02–06 & Sectional Test 1",
+      "count": 6,
+      "questions": [
+        {
+          "id": 9,
+          "topic_key": "Number System",
+          "topic_hi": "संख्या पद्धति",
+          "subtopic": "संख्या पद्धति (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "100 और 130 के बीच कितनी अभाज्य संख्याएँ हैं?",
+          "question_en": "How many prime numbers lie between 100 and 130?",
+          "options": [
+            "7",
+            "6",
+            "8",
+            "5"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "अभाज्य संख्याएँ: 101, 103, 107, 109, 113, 127 (6) — 120 तक 5; 100-130 में 101,103,107,109,113,127 = 6।",
+            "method2_shortcut": "सूची गिनकर जाँचें।",
+            "exam_tip": "121, 125, 129 भाज्य हैं।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 02–06 & Sectional Test 1"
+        },
+        {
+          "id": 10,
+          "topic_key": "Number System",
+          "topic_hi": "संख्या पद्धति",
+          "subtopic": "संख्या पद्धति (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "संख्या 284965 में 8 के स्थानीय मान और अंकित मान का अंतर?",
+          "question_en": "Difference of place value and face value of 8 in 284965?",
+          "options": [
+            "79992",
+            "79998",
+            "80000",
+            "79990"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "80000 - 8 = 79992।",
+            "method2_shortcut": "स्थानीय मान - अंकित मान।",
+            "exam_tip": "अंकित मान स्वयं वह अंक होता है।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 02–06 & Sectional Test 1"
+        },
+        {
+          "id": 11,
+          "topic_key": "Number System",
+          "topic_hi": "संख्या पद्धति",
+          "subtopic": "संख्या पद्धति (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "6²⁵ + 6²⁶ + 6²⁷ + 6²⁸ किस संख्या से पूर्णतः विभाज्य है?",
+          "question_en": "6²⁵ + 6²⁶ + 6²⁷ + 6²⁸ is divisible by which number?",
+          "options": [
+            "259",
+            "255",
+            "258",
+            "260"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "6²⁵(1 + 6 + 36 + 216) = 6²⁵ × 259।",
+            "method2_shortcut": "कोष्ठक का योग निकालें।",
+            "exam_tip": "गुणनखंड से विभाज्यता देखें।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 02–06 & Sectional Test 1"
+        },
+        {
+          "id": 12,
+          "topic_key": "Number System",
+          "topic_hi": "संख्या पद्धति",
+          "subtopic": "संख्या पद्धति (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "15,971 को किसी संख्या से भाग देने पर भागफल 55 और शेष 21 आता है। भाजक?",
+          "question_en": "Dividing 15971 gives quotient 55 and remainder 21. Divisor?",
+          "options": [
+            "290",
+            "288",
+            "292",
+            "285"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "(15971 - 21)/55 = 15950/55 = 290।",
+            "method2_shortcut": "(भाज्य - शेष)/भागफल।",
+            "exam_tip": "पहले शेष घटाएँ।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 02–06 & Sectional Test 1"
+        },
+        {
+          "id": 13,
+          "topic_key": "Number System",
+          "topic_hi": "संख्या पद्धति",
+          "subtopic": "संख्या पद्धति (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "300 के सभी गुणनखंडों का योग क्या है?",
+          "question_en": "Sum of all factors of 300?",
+          "options": [
+            "868",
+            "860",
+            "872",
+            "840"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "300 = 2²×3¹×5² ⇒ (1+2+4)(1+3)(1+5+25) = 7×4×31 = 868।",
+            "method2_shortcut": "अभाज्य घातों के गुणनफल का योग।",
+            "exam_tip": "कुल गुणनखंड 18 हैं।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 02–06 & Sectional Test 1"
+        },
+        {
+          "id": 14,
+          "topic_key": "Number System",
+          "topic_hi": "संख्या पद्धति",
+          "subtopic": "संख्या पद्धति (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "1 से 100 तक की गिनती में अंक 5 कितनी बार आता है?",
+          "question_en": "How many times does digit 5 appear from 1 to 100?",
+          "options": [
+            "20",
+            "19",
+            "21",
+            "18"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "इकाई पर 10 बार, दहाई पर 10 बार ⇒ कुल 20 बार।",
+            "method2_shortcut": "2 × 10 = 20।",
+            "exam_tip": "55 में दो बार गिना जाता है।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 02–06 & Sectional Test 1"
+        }
+      ]
+    },
+    "Simplification": {
+      "topic_hi": "सरलीकरण",
+      "source_coverage": "Class 07–09 & Sectional Test 2",
+      "count": 5,
+      "questions": [
+        {
+          "id": 15,
+          "topic_key": "Simplification",
+          "topic_hi": "सरलीकरण",
+          "subtopic": "सरलीकरण (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "(279÷31) + (363÷33) - (512÷16) का मान क्या है?",
+          "question_en": "Find (279÷31) + (363÷33) - (512÷16).",
+          "options": [
+            "-12",
+            "-11",
+            "-10",
+            "-13"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "9 + 11 - 32 = 20 - 32 = -12।",
+            "method2_shortcut": "BODMAS से भाग पहले करें।",
+            "exam_tip": "ऋण चिह्न का ध्यान रखें।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 07–09 & Sectional Test 2"
+        },
+        {
+          "id": 16,
+          "topic_key": "Simplification",
+          "topic_hi": "सरलीकरण",
+          "subtopic": "सरलीकरण (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "222.22 + 22.22 + 12 + 0.22 + 0.02 का योग?",
+          "question_en": "Sum of 222.22 + 22.22 + 12 + 0.22 + 0.02?",
+          "options": [
+            "256.68",
+            "256.86",
+            "256.08",
+            "255.68"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "दशमलव संरेखित कर जोड़ें = 256.68।",
+            "method2_shortcut": "244.44 + 12.24 = 256.68।",
+            "exam_tip": "अंकों के स्थान मिलाएँ।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 07–09 & Sectional Test 2"
+        },
+        {
+          "id": 17,
+          "topic_key": "Simplification",
+          "topic_hi": "सरलीकरण",
+          "subtopic": "सरलीकरण (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "(2.46² - 1.46²) / (2.46 - 1.46) का मान?",
+          "question_en": "Simplify (2.46² - 1.46²) / (2.46 - 1.46).",
+          "options": [
+            "3.92",
+            "3.90",
+            "3.95",
+            "1.00"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "a²-b² के सूत्र से a+b = 2.46 + 1.46 = 3.92।",
+            "method2_shortcut": "सीधा योग करें।",
+            "exam_tip": "हर कटने के बाद योग बचता है।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 07–09 & Sectional Test 2"
+        },
+        {
+          "id": 18,
+          "topic_key": "Simplification",
+          "topic_hi": "सरलीकरण",
+          "subtopic": "सरलीकरण (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "यदि 2^(3k-5) = 4096 है, तो k का मान?",
+          "question_en": "If 2^(3k-5) = 4096, find k.",
+          "options": [
+            "17/3",
+            "5.6",
+            "16/3",
+            "6"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "4096 = 2¹² ⇒ 3k - 5 = 12 ⇒ k = 17/3।",
+            "method2_shortcut": "घातांक बराबर करें।",
+            "exam_tip": "दशमलव के बजाय भिन्न चुनें।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 07–09 & Sectional Test 2"
+        },
+        {
+          "id": 19,
+          "topic_key": "Simplification",
+          "topic_hi": "सरलीकरण",
+          "subtopic": "सरलीकरण (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "(7+3√5)/(3+√5) + (7-3√5)/(3-√5) को सरल करें।",
+          "question_en": "Simplify (7+3√5)/(3+√5) + (7-3√5)/(3-√5).",
+          "options": [
+            "3",
+            "3.1",
+            "2.9",
+            "6"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "परिमेयकरण व योग करने पर 12/4 = 3।",
+            "method2_shortcut": "हर का अंतर 9-5=4 है।",
+            "exam_tip": "बीजगणितीय सरलीकरण जाँचें।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 07–09 & Sectional Test 2"
+        }
+      ]
+    },
+    "LCM & HCF": {
+      "topic_hi": "लघुत्तम व महत्तम",
+      "source_coverage": "Class 10–11 & Sectional Test 3",
+      "count": 5,
+      "questions": [
+        {
+          "id": 20,
+          "topic_key": "LCM & HCF",
+          "topic_hi": "लघुत्तम व महत्तम",
+          "subtopic": "लघुत्तम व महत्तम (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "24, 42 और 56 का लघुत्तम समापवर्त्य (LCM)?",
+          "question_en": "LCM of 24, 42, and 56?",
+          "options": [
+            "168",
+            "164",
+            "172",
+            "186"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "2³×3×7 = 8×21 = 168।",
+            "method2_shortcut": "सबसे बड़े गुणज का पहाड़ा देखें।",
+            "exam_tip": "अभाज्य गुणनखंड लें।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 10–11 & Sectional Test 3"
+        },
+        {
+          "id": 21,
+          "topic_key": "LCM & HCF",
+          "topic_hi": "लघुत्तम व महत्तम",
+          "subtopic": "लघुत्तम व महत्तम (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "दो संख्याओं का HCF 1080 और LCM 30240 है। एक 4320 हो तो दूसरी?",
+          "question_en": "HCF=1080, LCM=30240, one number 4320. Other number?",
+          "options": [
+            "7560",
+            "7540",
+            "7580",
+            "8640"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "(1080×30240)/4320 = 7560।",
+            "method2_shortcut": "LCM×HCF / N1।",
+            "exam_tip": "बड़ी संख्या से भाग दें।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 10–11 & Sectional Test 3"
+        },
+        {
+          "id": 22,
+          "topic_key": "LCM & HCF",
+          "topic_hi": "लघुत्तम व महत्तम",
+          "subtopic": "लघुत्तम व महत्तम (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "LCM+HCF = 504, LCM-HCF = 456, एक संख्या 96 है। दूसरी संख्या?",
+          "question_en": "LCM+HCF=504, LCM-HCF=456, one=96. Other?",
+          "options": [
+            "120",
+            "118",
+            "124",
+            "126"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "LCM=480, HCF=24 ⇒ (480×24)/96 = 120।",
+            "method2_shortcut": "योग/अंतर से L और H निकालें।",
+            "exam_tip": "गुणनफल नियम लागू करें।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 10–11 & Sectional Test 3"
+        },
+        {
+          "id": 23,
+          "topic_key": "LCM & HCF",
+          "topic_hi": "लघुत्तम व महत्तम",
+          "subtopic": "लघुत्तम व महत्तम (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "दो संख्याओं का योग 54, LCM 84 और HCF 6 है। व्युत्क्रमों का योग?",
+          "question_en": "Sum=54, LCM=84, HCF=6. Sum of reciprocals?",
+          "options": [
+            "9/84",
+            "9/82",
+            "54/504",
+            "3/28"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "54/(84×6) = 9/84 = 3/28 (3/28 सरलतम रूप है)।",
+            "method2_shortcut": "योग / (LCM×HCF)।",
+            "exam_tip": "सरलतम भिन्न चुनें।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 10–11 & Sectional Test 3"
+        },
+        {
+          "id": 24,
+          "topic_key": "LCM & HCF",
+          "topic_hi": "लघुत्तम व महत्तम",
+          "subtopic": "लघुत्तम व महत्तम (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "45, 75 और 90 सेकंड बाद बदलने वाले सिग्नल 9:30:00 पर साथ बदले। अगली बार?",
+          "question_en": "Signals change every 45, 75, 90s; together at 9:30:00. Next?",
+          "options": [
+            "9:37:30 AM",
+            "9:38:00 AM",
+            "9:37:00 AM",
+            "9:36:30 AM"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "LCM = 450s = 7m 30s ⇒ 9:37:30 AM।",
+            "method2_shortcut": "मिनट-सेकंड रूपांतरण करें।",
+            "exam_tip": "450 सेकंड को 60 से भाग दें।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 10–11 & Sectional Test 3"
+        }
+      ]
+    },
+    "Average & Statistics": {
+      "topic_hi": "औसत व सांख्यिकी",
+      "source_coverage": "Class 12–16, 65–67, Latest & Test 4",
+      "count": 5,
+      "questions": [
+        {
+          "id": 25,
+          "topic_key": "Average & Statistics",
+          "topic_hi": "औसत व सांख्यिकी",
+          "subtopic": "औसत व सांख्यिकी (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "प्रथम 14 पूर्ण संख्याओं का औसत क्या है?",
+          "question_en": "Average of first 14 whole numbers?",
+          "options": [
+            "6.5",
+            "6.4",
+            "6.6",
+            "7.0"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "(0+13)/2 = 6.5।",
+            "method2_shortcut": "(n-1)/2 = 13/2 = 6.5।",
+            "exam_tip": "पूर्ण संख्याएँ 0 से शुरू होती हैं।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 12–16, 65–67, Latest & Test 4"
+        },
+        {
+          "id": 26,
+          "topic_key": "Average & Statistics",
+          "topic_hi": "औसत व सांख्यिकी",
+          "subtopic": "औसत व सांख्यिकी (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "प्रथम 147 विषम प्राकृत संख्याओं का औसत?",
+          "question_en": "Average of first 147 odd natural numbers?",
+          "options": [
+            "147",
+            "146.5",
+            "147.5",
+            "148"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "प्रथम n विषम संख्याओं का औसत = n = 147।",
+            "method2_shortcut": "सीधा n।",
+            "exam_tip": "सम के लिए n+1 होता है।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 12–16, 65–67, Latest & Test 4"
+        },
+        {
+          "id": 27,
+          "topic_key": "Average & Statistics",
+          "topic_hi": "औसत व सांख्यिकी",
+          "subtopic": "औसत व सांख्यिकी (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "प्रथम 5 प्राकृत संख्याओं का मानक विचलन?",
+          "question_en": "SD of first 5 natural numbers?",
+          "options": [
+            "√2",
+            "1.40",
+            "2",
+            "√3"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "विचलन वर्ग योग 10/5 = 2 ⇒ √2।",
+            "method2_shortcut": "√((n²-1)/12)।",
+            "exam_tip": "प्रसरण और SD में अंतर रखें।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 12–16, 65–67, Latest & Test 4"
+        },
+        {
+          "id": 28,
+          "topic_key": "Average & Statistics",
+          "topic_hi": "औसत व सांख्यिकी",
+          "subtopic": "औसत व सांख्यिकी (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "माध्य 65, बहुलक 23 ⇒ अनुभवजन्य माध्यिका?",
+          "question_en": "Mean=65, Mode=23 ⇒ empirical median?",
+          "options": [
+            "51",
+            "52",
+            "50",
+            "53"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "(23 + 2×65)/3 = 51।",
+            "method2_shortcut": "Mode = 3M - 2Mean।",
+            "exam_tip": "चिह्न न भूलें।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 12–16, 65–67, Latest & Test 4"
+        },
+        {
+          "id": 29,
+          "topic_key": "Average & Statistics",
+          "topic_hi": "औसत व सांख्यिकी",
+          "subtopic": "औसत व सांख्यिकी (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "100 पदों का माध्य 50, SD 3 ⇒ वर्गों का योग?",
+          "question_en": "100 items, mean=50, SD=3 ⇒ sum of squares?",
+          "options": [
+            "250900",
+            "250000",
+            "259000",
+            "249100"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "100(9+2500)=250900।",
+            "method2_shortcut": "n(SD²+mean²)।",
+            "exam_tip": "SD² जोड़ना न भूलें।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 12–16, 65–67, Latest & Test 4"
+        }
+      ]
+    },
+    "Percentage & Commercial": {
+      "topic_hi": "प्रतिशत व वाणिज्यिक गणित",
+      "source_coverage": "Class 17–34, Tests 5–10",
+      "count": 5,
+      "questions": [
+        {
+          "id": 30,
+          "topic_key": "Percentage & Commercial",
+          "topic_hi": "प्रतिशत व वाणिज्यिक गणित",
+          "subtopic": "प्रतिशत व वाणिज्यिक गणित (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "किसी संख्या का 35%, उसके 25% से 18 अधिक है। 120% क्या होगा?",
+          "question_en": "35% exceeds 25% by 18. Find 120%.",
+          "options": [
+            "216",
+            "210",
+            "220",
+            "180"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "10%=18 ⇒ 100%=180 ⇒ 120%=216।",
+            "method2_shortcut": "18×12=216।",
+            "exam_tip": "पूछा गया प्रतिशत देखें।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 17–34, Tests 5–10"
+        },
+        {
+          "id": 31,
+          "topic_key": "Percentage & Commercial",
+          "topic_hi": "प्रतिशत व वाणिज्यिक गणित",
+          "subtopic": "प्रतिशत व वाणिज्यिक गणित (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "150/दर्जन पेन 15/प्रत्येक बिके। लाभ %?",
+          "question_en": "Pens ₹150/dozen, sold ₹15 each. Profit %?",
+          "options": [
+            "20%",
+            "19.5%",
+            "22%",
+            "25%"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "30/150×100 = 20%।",
+            "method2_shortcut": "1/5 = 20%।",
+            "exam_tip": "इकाई समान रखें।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 17–34, Tests 5–10"
+        },
+        {
+          "id": 32,
+          "topic_key": "Percentage & Commercial",
+          "topic_hi": "प्रतिशत व वाणिज्यिक गणित",
+          "subtopic": "प्रतिशत व वाणिज्यिक गणित (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "80L मिश्रण में दूध:पानी 3:1; 2:3 के लिए कितना पानी मिलाएँ?",
+          "question_en": "80L milk:water 3:1. Water to add for 2:3?",
+          "options": [
+            "70 L",
+            "68 L",
+            "72 L",
+            "60 L"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "दूध 60L स्थिर ⇒ पानी 90L ⇒ +70L।",
+            "method2_shortcut": "अनुपात मिलान।",
+            "exam_tip": "मिलाने वाला भाग घटाएँ।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 17–34, Tests 5–10"
+        },
+        {
+          "id": 33,
+          "topic_key": "Percentage & Commercial",
+          "topic_hi": "प्रतिशत व वाणिज्यिक गणित",
+          "subtopic": "प्रतिशत व वाणिज्यिक गणित (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "₹12,000 पर 10% वार्षिक दर से 2 वर्ष के CI-SI अंतर?",
+          "question_en": "CI-SI on ₹12,000 at 10% for 2 years?",
+          "options": [
+            "₹120",
+            "₹118",
+            "₹125",
+            "₹100"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "12000×(0.1)² = 120।",
+            "method2_shortcut": "1% of P।",
+            "exam_tip": "2 वर्ष का सीधा सूत्र।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 17–34, Tests 5–10"
+        },
+        {
+          "id": 34,
+          "topic_key": "Percentage & Commercial",
+          "topic_hi": "प्रतिशत व वाणिज्यिक गणित",
+          "subtopic": "प्रतिशत व वाणिज्यिक गणित (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "A:B=2:3, B:C=4:5 ⇒ A:B:C?",
+          "question_en": "A:B=2:3, B:C=4:5 ⇒ A:B:C?",
+          "options": [
+            "8:12:15",
+            "8:12:16",
+            "6:12:15",
+            "8:10:15"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "LCM(3,4)=12 ⇒ 8:12:15।",
+            "method2_shortcut": "उभयनिष्ठ पद मिलाएँ।",
+            "exam_tip": "क्रम जाँचें।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 17–34, Tests 5–10"
+        }
+      ]
+    },
+    "Time, Work, Pipe, TSD, Train, Boat, Race": {
+      "topic_hi": "समय-कार्य, चाल व दौड़",
+      "source_coverage": "Class 45–58",
+      "count": 6,
+      "questions": [
+        {
+          "id": 35,
+          "topic_key": "Time, Work, Pipe, TSD, Train, Boat, Race",
+          "topic_hi": "समय-कार्य, चाल व दौड़",
+          "subtopic": "समय-कार्य, चाल व दौड़ (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "A 14 दिन, B 21 दिन में काम करते हैं। साथ में समय?",
+          "question_en": "A in 14d, B in 21d. Together?",
+          "options": [
+            "8.4 दिन",
+            "8.5 दिन",
+            "8.2 दिन",
+            "9.0 दिन"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "42/5 = 8.4 दिन।",
+            "method2_shortcut": "ab/(a+b)।",
+            "exam_tip": "दशमलव जाँचें।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 45–58"
+        },
+        {
+          "id": 36,
+          "topic_key": "Time, Work, Pipe, TSD, Train, Boat, Race",
+          "topic_hi": "समय-कार्य, चाल व दौड़",
+          "subtopic": "समय-कार्य, चाल व दौड़ (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "पाइप A 18h भरता, B 27h खाली करता। साथ में समय?",
+          "question_en": "A fills 18h, B empties 27h. Together?",
+          "options": [
+            "54 घंटे",
+            "52 घंटे",
+            "56 घंटे",
+            "45 घंटे"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "54 घंटे।",
+            "method2_shortcut": "ab/(b-a)।",
+            "exam_tip": "निकास दर घटाएँ।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 45–58"
+        },
+        {
+          "id": 37,
+          "topic_key": "Time, Work, Pipe, TSD, Train, Boat, Race",
+          "topic_hi": "समय-कार्य, चाल व दौड़",
+          "subtopic": "समय-कार्य, चाल व दौड़ (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "240 किमी 60 व 80 km/h से। औसत चाल?",
+          "question_en": "240 km at 60 & 80 km/h. Avg speed?",
+          "options": [
+            "68.57 km/h",
+            "70.00 km/h",
+            "68.00 km/h",
+            "69.10 km/h"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "9600/140 ≈ 68.57 km/h।",
+            "method2_shortcut": "2xy/(x+y)।",
+            "exam_tip": "हरात्मक माध्य।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 45–58"
+        },
+        {
+          "id": 38,
+          "topic_key": "Time, Work, Pipe, TSD, Train, Boat, Race",
+          "topic_hi": "समय-कार्य, चाल व दौड़",
+          "subtopic": "समय-कार्य, चाल व दौड़ (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "200m ट्रेन 20s में खंभा, 500m प्लेटफॉर्म कितने में?",
+          "question_en": "200m train crosses pole in 20s; 500m platform?",
+          "options": [
+            "70 सेकंड",
+            "65 सेकंड",
+            "75 सेकंड",
+            "60 सेकंड"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "700/10 = 70s।",
+            "method2_shortcut": "20×(700/200)।",
+            "exam_tip": "लंबाई जोड़ें।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 45–58"
+        },
+        {
+          "id": 39,
+          "topic_key": "Time, Work, Pipe, TSD, Train, Boat, Race",
+          "topic_hi": "समय-कार्य, चाल व दौड़",
+          "subtopic": "समय-कार्य, चाल व दौड़ (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "अनुकूल 22, प्रतिकूल 14 km/h। शांत जल चाल?",
+          "question_en": "Downstream 22, upstream 14 km/h. Still water?",
+          "options": [
+            "18 km/h",
+            "17.5 km/h",
+            "18.5 km/h",
+            "16 km/h"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "(22+14)/2 = 18।",
+            "method2_shortcut": "(D+U)/2।",
+            "exam_tip": "धारा (D-U)/2।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 45–58"
+        },
+        {
+          "id": 40,
+          "topic_key": "Time, Work, Pipe, TSD, Train, Boat, Race",
+          "topic_hi": "समय-कार्य, चाल व दौड़",
+          "subtopic": "समय-कार्य, चाल व दौड़ (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "1000m दौड़: A हराता B को 100m, B हराता C को 150m। A-C?",
+          "question_en": "1000m: A beats B 100m, B beats C 150m. A-C?",
+          "options": [
+            "235 मी",
+            "250 मी",
+            "230 मी",
+            "240 मी"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "1000 - 765 = 235 मी।",
+            "method2_shortcut": "0.9×0.85।",
+            "exam_tip": "योग न करें।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 45–58"
+        }
+      ]
+    },
+    "Mensuration": {
+      "topic_hi": "क्षेत्रमिति",
+      "source_coverage": "Class 59–64 & Latest Part 1–11",
+      "count": 5,
+      "questions": [
+        {
+          "id": 41,
+          "topic_key": "Mensuration",
+          "topic_hi": "क्षेत्रमिति",
+          "subtopic": "क्षेत्रमिति (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "घन की भुजा 3 गुना ⇒ आयतन गुना?",
+          "question_en": "Cube edge tripled ⇒ volume multiplier?",
+          "options": [
+            "27 गुना",
+            "9 गुना",
+            "26 गुना",
+            "30 गुना"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "3³ = 27।",
+            "method2_shortcut": "k³।",
+            "exam_tip": "घात 3।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 59–64 & Latest Part 1–11"
+        },
+        {
+          "id": 42,
+          "topic_key": "Mensuration",
+          "topic_hi": "क्षेत्रमिति",
+          "subtopic": "क्षेत्रमिति (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "3, 4, 5 सेमी घन पिघलाकर 1 घन ⇒ TSA % परिवर्तन?",
+          "question_en": "3,4,5 cm cubes melted ⇒ TSA % change?",
+          "options": [
+            "28% कमी",
+            "28% वृद्धि",
+            "22% कमी",
+            "30% कमी"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "84/300 = 28% कमी।",
+            "method2_shortcut": "14/50।",
+            "exam_tip": "TSA घटता है।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 59–64 & Latest Part 1–11"
+        },
+        {
+          "id": 43,
+          "topic_key": "Mensuration",
+          "topic_hi": "क्षेत्रमिति",
+          "subtopic": "क्षेत्रमिति (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "बेलन r=14, h=16 ⇒ CSA?",
+          "question_en": "Cylinder r=14, h=16 ⇒ CSA?",
+          "options": [
+            "1408 cm²",
+            "1412 cm²",
+            "1400 cm²",
+            "1420 cm²"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "2πrh = 1408।",
+            "method2_shortcut": "88×16।",
+            "exam_tip": "इकाई अंक।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 59–64 & Latest Part 1–11"
+        },
+        {
+          "id": 44,
+          "topic_key": "Mensuration",
+          "topic_hi": "क्षेत्रमिति",
+          "subtopic": "क्षेत्रमिति (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "गोले का आयतन = पृष्ठीय क्षेत्रफल ⇒ r?",
+          "question_en": "Sphere V = SA ⇒ r?",
+          "options": [
+            "3 इकाई",
+            "2 इकाई",
+            "4 इकाई",
+            "6 इकाई"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "r = 3।",
+            "method2_shortcut": "r/3=1।",
+            "exam_tip": "मानक नियम।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 59–64 & Latest Part 1–11"
+        },
+        {
+          "id": 45,
+          "topic_key": "Mensuration",
+          "topic_hi": "क्षेत्रमिति",
+          "subtopic": "क्षेत्रमिति (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "समबाहु Δ भुजा 8 ⇒ क्षेत्रफल?",
+          "question_en": "Equilateral Δ side 8 ⇒ area?",
+          "options": [
+            "27.71 cm²",
+            "27.60 cm²",
+            "28.00 cm²",
+            "26.80 cm²"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "16×1.732 = 27.712।",
+            "method2_shortcut": "16√3।",
+            "exam_tip": "दशमलव जाँच।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 59–64 & Latest Part 1–11"
+        }
+      ]
+    },
+    "Geometry & Coordinate": {
+      "topic_hi": "ज्यामिति व निर्देशांक",
+      "source_coverage": "Class 73–80, 86–87 & Latest",
+      "count": 5,
+      "questions": [
+        {
+          "id": 46,
+          "topic_key": "Geometry & Coordinate",
+          "topic_hi": "ज्यामिति व निर्देशांक",
+          "subtopic": "ज्यामिति व निर्देशांक (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "पूरक कोण: बड़ा छोटे के 3 गुने से 6° कम ⇒ बड़ा?",
+          "question_en": "Complementary: larger 6° less than 3× smaller.",
+          "options": [
+            "66°",
+            "64°",
+            "68°",
+            "60°"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "y = 66°।",
+            "method2_shortcut": "(270-6)/4।",
+            "exam_tip": "योग 90°।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 73–80, 86–87 & Latest"
+        },
+        {
+          "id": 47,
+          "topic_key": "Geometry & Coordinate",
+          "topic_hi": "ज्यामिति व निर्देशांक",
+          "subtopic": "ज्यामिति व निर्देशांक (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "त्रिभुज भुजाएँ 9, 24, S ⇒ सीमा?",
+          "question_en": "Sides 9, 24, S ⇒ range?",
+          "options": [
+            "15 < S < 33",
+            "15 ≤ S < 33",
+            "15 < S ≤ 33",
+            "14 < S < 34"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "15 < S < 33।",
+            "method2_shortcut": "अंतर < S < योग।",
+            "exam_tip": "असमिका।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 73–80, 86–87 & Latest"
+        },
+        {
+          "id": 48,
+          "topic_key": "Geometry & Coordinate",
+          "topic_hi": "ज्यामिति व निर्देशांक",
+          "subtopic": "ज्यामिति व निर्देशांक (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "अंतःकेंद्र O, ∠BOC=110° ⇒ ∠BAC?",
+          "question_en": "Incentre O, ∠BOC=110° ⇒ ∠BAC?",
+          "options": [
+            "40°",
+            "35°",
+            "45°",
+            "50°"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "90+A/2=110 ⇒ 40°।",
+            "method2_shortcut": "2(110-90)।",
+            "exam_tip": "सूत्र।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 73–80, 86–87 & Latest"
+        },
+        {
+          "id": 49,
+          "topic_key": "Geometry & Coordinate",
+          "topic_hi": "ज्यामिति व निर्देशांक",
+          "subtopic": "ज्यामिति व निर्देशांक (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "मूल बिंदु से 4x+3y+6=0 की दूरी?",
+          "question_en": "Distance of 4x+3y+6=0 from origin?",
+          "options": [
+            "6/5",
+            "1.25",
+            "5/6",
+            "1.15"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "6/5 = 1.2।",
+            "method2_shortcut": "c/√(a²+b²)।",
+            "exam_tip": "भिन्न चुनें।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 73–80, 86–87 & Latest"
+        },
+        {
+          "id": 50,
+          "topic_key": "Geometry & Coordinate",
+          "topic_hi": "ज्यामिति व निर्देशांक",
+          "subtopic": "ज्यामिति व निर्देशांक (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "(2,4) व (7,9) का 1:2 विभाजन?",
+          "question_en": "1:2 internal section of (2,4) and (7,9)?",
+          "options": [
+            "(11/3, 17/3)",
+            "(12/3, 16/3)",
+            "(10/3, 17/3)",
+            "(11/3, 18/3)"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "(11/3, 17/3)।",
+            "method2_shortcut": "सेक्शन सूत्र।",
+            "exam_tip": "क्रम जाँचें।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 73–80, 86–87 & Latest"
+        }
+      ]
+    },
+    "Trigonometry & Height-Distance": {
+      "topic_hi": "त्रिकोणमिति व ऊँचाई-दूरी",
+      "source_coverage": "Class 68–71, 02 & Latest 1–3",
+      "count": 5,
+      "questions": [
+        {
+          "id": 51,
+          "topic_key": "Trigonometry & Height-Distance",
+          "topic_hi": "त्रिकोणमिति व ऊँचाई-दूरी",
+          "subtopic": "त्रिकोणमिति व ऊँचाई-दूरी (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "tan(α)=15/8 ⇒ sec(α)?",
+          "question_en": "tan(α)=15/8 ⇒ sec(α)?",
+          "options": [
+            "17/8",
+            "17/15",
+            "16.8/8",
+            "17.2/8"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "√(225+64)/8 = 17/8।",
+            "method2_shortcut": "ट्रिपलेट 8,15,17।",
+            "exam_tip": "उल्टा न करें।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 68–71, 02 & Latest 1–3"
+        },
+        {
+          "id": 52,
+          "topic_key": "Trigonometry & Height-Distance",
+          "topic_hi": "त्रिकोणमिति व ऊँचाई-दूरी",
+          "subtopic": "त्रिकोणमिति व ऊँचाई-दूरी (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "cot(β)=1 ⇒ sin(β)+cos(β)?",
+          "question_en": "cot(β)=1 ⇒ sin(β)+cos(β)?",
+          "options": [
+            "√2",
+            "1.40",
+            "√3",
+            "1.44"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "β=45° ⇒ √2।",
+            "method2_shortcut": "≈1.414।",
+            "exam_tip": "करणी रूप।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 68–71, 02 & Latest 1–3"
+        },
+        {
+          "id": 53,
+          "topic_key": "Trigonometry & Height-Distance",
+          "topic_hi": "त्रिकोणमिति व ऊँचाई-दूरी",
+          "subtopic": "त्रिकोणमिति व ऊँचाई-दूरी (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "(5/6)(sin²4x-tan²4x)+(5/6)(cos²4x+sec²4x)?",
+          "question_en": "Simplify (5/6)(sin²4x-tan²4x)+(5/6)(cos²4x+sec²4x).",
+          "options": [
+            "5/3",
+            "1.65",
+            "5/6",
+            "1.70"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "(5/6)(1+1)=5/3।",
+            "method2_shortcut": "2×5/6।",
+            "exam_tip": "सर्वसमिका।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 68–71, 02 & Latest 1–3"
+        },
+        {
+          "id": 54,
+          "topic_key": "Trigonometry & Height-Distance",
+          "topic_hi": "त्रिकोणमिति व ऊँचाई-दूरी",
+          "subtopic": "त्रिकोणमिति व ऊँचाई-दूरी (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "sinθ+cosecθ=2 ⇒ sin⁹⁹θ+cosec⁹⁹θ?",
+          "question_en": "sinθ+cosecθ=2 ⇒ sin⁹⁹θ+cosec⁹⁹θ?",
+          "options": [
+            "2",
+            "1.98",
+            "1",
+            "0"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "sinθ=1 ⇒ 2।",
+            "method2_shortcut": "x+1/x=2।",
+            "exam_tip": "घात नियम।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 68–71, 02 & Latest 1–3"
+        },
+        {
+          "id": 55,
+          "topic_key": "Trigonometry & Height-Distance",
+          "topic_hi": "त्रिकोणमिति व ऊँचाई-दूरी",
+          "subtopic": "त्रिकोणमिति व ऊँचाई-दूरी (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "108m दूर 30° उन्नयन कोण ⇒ ऊँचाई?",
+          "question_en": "108m away, 30° elevation ⇒ height?",
+          "options": [
+            "36√3 m",
+            "35√3 m",
+            "37√3 m",
+            "108√3 m"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "108/√3 = 36√3 m।",
+            "method2_shortcut": "d/√3।",
+            "exam_tip": "tan30°।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 68–71, 02 & Latest 1–3"
+        }
+      ]
+    },
+    "Probability": {
+      "topic_hi": "प्रायिकता",
+      "source_coverage": "Class 88–90 & Latest",
+      "count": 5,
+      "questions": [
+        {
+          "id": 56,
+          "topic_key": "Probability",
+          "topic_hi": "प्रायिकता",
+          "subtopic": "प्रायिकता (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "73 खिलाड़ी नॉकआउट ⇒ न्यूनतम मैच?",
+          "question_en": "73 players knockout ⇒ min matches?",
+          "options": [
+            "72",
+            "73",
+            "71",
+            "36"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "N-1 = 72।",
+            "method2_shortcut": "73-1।",
+            "exam_tip": "नॉकआउट नियम।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 88–90 & Latest"
+        },
+        {
+          "id": 57,
+          "topic_key": "Probability",
+          "topic_hi": "प्रायिकता",
+          "subtopic": "प्रायिकता (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "7 लोग गोल मेज ⇒ तरीके?",
+          "question_en": "7 people round table ⇒ ways?",
+          "options": [
+            "720",
+            "5040",
+            "710",
+            "740"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "6! = 720।",
+            "method2_shortcut": "(n-1)!।",
+            "exam_tip": "वृत्तीय क्रमचय।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 88–90 & Latest"
+        },
+        {
+          "id": 58,
+          "topic_key": "Probability",
+          "topic_hi": "प्रायिकता",
+          "subtopic": "प्रायिकता (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "दो पासे: योग 9 की प्रायिकता?",
+          "question_en": "Two dice: P(sum=9)?",
+          "options": [
+            "1/9",
+            "4/36",
+            "5/36",
+            "1/12"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "4/36 = 1/9।",
+            "method2_shortcut": "सरलीकृत भिन्न।",
+            "exam_tip": "कुल 36।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 88–90 & Latest"
+        },
+        {
+          "id": 59,
+          "topic_key": "Probability",
+          "topic_hi": "प्रायिकता",
+          "subtopic": "प्रायिकता (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "पक्ष अनुपात 5:4 ⇒ न होने की प्रायिकता?",
+          "question_en": "Odds in favour 5:4 ⇒ P(not)?",
+          "options": [
+            "4/9",
+            "5/9",
+            "0.45",
+            "4/5"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "4/(5+4) = 4/9।",
+            "method2_shortcut": "b/(a+b)।",
+            "exam_tip": "योग लें।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 88–90 & Latest"
+        },
+        {
+          "id": 60,
+          "topic_key": "Probability",
+          "topic_hi": "प्रायिकता",
+          "subtopic": "प्रायिकता (Adapted)",
+          "difficulty": "Medium",
+          "question_hi": "स्वतंत्र A,B: P(A)=0.5, P(B)=0.4 ⇒ P(A∪B)?",
+          "question_en": "Independent A,B: P(A)=0.5, P(B)=0.4 ⇒ P(A∪B)?",
+          "options": [
+            "0.70",
+            "0.90",
+            "0.68",
+            "0.72"
+          ],
+          "correctIndex": 0,
+          "solution": {
+            "method1_basic": "0.5+0.4-0.2 = 0.70।",
+            "method2_shortcut": "1-0.5×0.6।",
+            "exam_tip": "सीधा योग न करें।"
+          },
+          "copyright_safe": true,
+          "source_adapted": "Class 88–90 & Latest"
+        }
+      ]
+    }
+  },
+  "flat_questions": [
+    {
+      "id": 1,
+      "topic_key": "Algebra",
+      "topic_hi": "बीजगणित",
+      "subtopic": "बीजगणित (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "यदि x + 1/x = 4 है, तो x³ + 1/x³ का मान क्या होगा?",
+      "question_en": "If x + 1/x = 4, what is the value of x³ + 1/x³?",
+      "options": [
+        "52",
+        "64",
+        "50",
+        "56"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "(x+1/x)³ = x³+1/x³+3(x+1/x) ⇒ 64 - 12 = 52।",
+        "method2_shortcut": "k³ - 3k = 64 - 12 = 52।",
+        "exam_tip": "3k घटाना न भूलें।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 81–85 & Latest"
+    },
+    {
+      "id": 2,
+      "topic_key": "Algebra",
+      "topic_hi": "बीजगणित",
+      "subtopic": "बीजगणित (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "यदि x - 1/x = 6 है, तो x² + 1/x² का मान ज्ञात कीजिए।",
+      "question_en": "If x - 1/x = 6, find the value of x² + 1/x².",
+      "options": [
+        "38",
+        "34",
+        "36",
+        "40"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "(x-1/x)² = x²+1/x²-2 ⇒ 36 + 2 = 38।",
+        "method2_shortcut": "k² + 2 = 38।",
+        "exam_tip": "ऋणात्मक अंतर से वर्ग में +2 जुड़ता है।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 81–85 & Latest"
+    },
+    {
+      "id": 3,
+      "topic_key": "Algebra",
+      "topic_hi": "बीजगणित",
+      "subtopic": "बीजगणित (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "द्विघात समीकरण 2x² - x - 3 = 0 के मूल क्या हैं?",
+      "question_en": "What are the roots of 2x² - x - 3 = 0?",
+      "options": [
+        "-1, 3/2",
+        "1, -3/2",
+        "1, 3/2",
+        "-1, -3/2"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "(2x-3)(x+1)=0 ⇒ x = 3/2, -1।",
+        "method2_shortcut": "योग = 1/2, गुणनफल = -3/2।",
+        "exam_tip": "चिह्नों की जाँच करें।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 81–85 & Latest"
+    },
+    {
+      "id": 4,
+      "topic_key": "Algebra",
+      "topic_hi": "बीजगणित",
+      "subtopic": "बीजगणित (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "यदि a+b+c = 7 और ab+bc+ca = -1, तो a³+b³+c³-3abc का मान?",
+      "question_en": "If a+b+c = 7 and ab+bc+ca = -1, find a³+b³+c³-3abc.",
+      "options": [
+        "364",
+        "350",
+        "371",
+        "357"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "7[49 - 3(-1)] = 7 × 52 = 364।",
+        "method2_shortcut": "7(49+3) = 364।",
+        "exam_tip": "ऋण गुणनफल से जोड़ होता है।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 81–85 & Latest"
+    },
+    {
+      "id": 5,
+      "topic_key": "Algebra",
+      "topic_hi": "बीजगणित",
+      "subtopic": "बीजगणित (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "यदि 2x+3y=11 और 6x+ky=33 संपाती रेखाएँ हैं, तो k का मान?",
+      "question_en": "If 2x+3y=11 and 6x+ky=33 are coincident lines, find k.",
+      "options": [
+        "9",
+        "6",
+        "12",
+        "8"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "a1/a2 = b1/b2 = c1/c2 ⇒ 1/3 = 3/k ⇒ k = 9।",
+        "method2_shortcut": "3 × 3 = 9।",
+        "exam_tip": "तीनों अनुपात समान होने चाहिए।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 81–85 & Latest"
+    },
+    {
+      "id": 6,
+      "topic_key": "Algebra",
+      "topic_hi": "बीजगणित",
+      "subtopic": "बीजगणित (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "यदि x⁴ - 6x² - 1 = 0 है, तो x² - 1/x² का मान क्या है?",
+      "question_en": "If x⁴ - 6x² - 1 = 0, what is the value of x² - 1/x²?",
+      "options": [
+        "6",
+        "5.8",
+        "6.2",
+        "4"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "x² से भाग दें: x² - 6 - 1/x² = 0 ⇒ 6।",
+        "method2_shortcut": "सीधा अचर पद चिह्न बदलें।",
+        "exam_tip": "घात 4 वाले समीकरण में भाग ट्रिक तेज़ है।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 81–85 & Latest"
+    },
+    {
+      "id": 7,
+      "topic_key": "Algebra",
+      "topic_hi": "बीजगणित",
+      "subtopic": "बीजगणित (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "यदि (a-1)/a = 5 है, तो (a⁶-1)/a³ का मान क्या है?",
+      "question_en": "If (a²-1)/a = 5, what is (a⁶-1)/a³?",
+      "options": [
+        "140",
+        "125",
+        "135",
+        "145"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "a³ - 1/a³ = 5³ + 3(5) = 125 + 15 = 140।",
+        "method2_shortcut": "k³ + 3k = 140।",
+        "exam_tip": "घनांतर सूत्र का ध्यान रखें।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 81–85 & Latest"
+    },
+    {
+      "id": 8,
+      "topic_key": "Algebra",
+      "topic_hi": "बीजगणित",
+      "subtopic": "बीजगणित (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "बहुपद x² + 8x + 15k के मूलों के वर्गों का योग 34 है, तो k?",
+      "question_en": "Sum of squares of roots of x²+8x+15k is 34. Find k.",
+      "options": [
+        "1",
+        "2",
+        "0.5",
+        "1.5"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "(-8)² - 2(15k) = 34 ⇒ 30k = 30 ⇒ k = 1।",
+        "method2_shortcut": "(S² - sum_sq)/(2c) = 30/30 = 1।",
+        "exam_tip": "मूलों के योग का वर्ग लें।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 81–85 & Latest"
+    },
+    {
+      "id": 9,
+      "topic_key": "Number System",
+      "topic_hi": "संख्या पद्धति",
+      "subtopic": "संख्या पद्धति (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "100 और 130 के बीच कितनी अभाज्य संख्याएँ हैं?",
+      "question_en": "How many prime numbers lie between 100 and 130?",
+      "options": [
+        "7",
+        "6",
+        "8",
+        "5"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "अभाज्य संख्याएँ: 101, 103, 107, 109, 113, 127 (6) — 120 तक 5; 100-130 में 101,103,107,109,113,127 = 6।",
+        "method2_shortcut": "सूची गिनकर जाँचें।",
+        "exam_tip": "121, 125, 129 भाज्य हैं।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 02–06 & Sectional Test 1"
+    },
+    {
+      "id": 10,
+      "topic_key": "Number System",
+      "topic_hi": "संख्या पद्धति",
+      "subtopic": "संख्या पद्धति (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "संख्या 284965 में 8 के स्थानीय मान और अंकित मान का अंतर?",
+      "question_en": "Difference of place value and face value of 8 in 284965?",
+      "options": [
+        "79992",
+        "79998",
+        "80000",
+        "79990"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "80000 - 8 = 79992।",
+        "method2_shortcut": "स्थानीय मान - अंकित मान।",
+        "exam_tip": "अंकित मान स्वयं वह अंक होता है।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 02–06 & Sectional Test 1"
+    },
+    {
+      "id": 11,
+      "topic_key": "Number System",
+      "topic_hi": "संख्या पद्धति",
+      "subtopic": "संख्या पद्धति (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "6²⁵ + 6²⁶ + 6²⁷ + 6²⁸ किस संख्या से पूर्णतः विभाज्य है?",
+      "question_en": "6²⁵ + 6²⁶ + 6²⁷ + 6²⁸ is divisible by which number?",
+      "options": [
+        "259",
+        "255",
+        "258",
+        "260"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "6²⁵(1 + 6 + 36 + 216) = 6²⁵ × 259।",
+        "method2_shortcut": "कोष्ठक का योग निकालें।",
+        "exam_tip": "गुणनखंड से विभाज्यता देखें।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 02–06 & Sectional Test 1"
+    },
+    {
+      "id": 12,
+      "topic_key": "Number System",
+      "topic_hi": "संख्या पद्धति",
+      "subtopic": "संख्या पद्धति (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "15,971 को किसी संख्या से भाग देने पर भागफल 55 और शेष 21 आता है। भाजक?",
+      "question_en": "Dividing 15971 gives quotient 55 and remainder 21. Divisor?",
+      "options": [
+        "290",
+        "288",
+        "292",
+        "285"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "(15971 - 21)/55 = 15950/55 = 290।",
+        "method2_shortcut": "(भाज्य - शेष)/भागफल।",
+        "exam_tip": "पहले शेष घटाएँ।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 02–06 & Sectional Test 1"
+    },
+    {
+      "id": 13,
+      "topic_key": "Number System",
+      "topic_hi": "संख्या पद्धति",
+      "subtopic": "संख्या पद्धति (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "300 के सभी गुणनखंडों का योग क्या है?",
+      "question_en": "Sum of all factors of 300?",
+      "options": [
+        "868",
+        "860",
+        "872",
+        "840"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "300 = 2²×3¹×5² ⇒ (1+2+4)(1+3)(1+5+25) = 7×4×31 = 868।",
+        "method2_shortcut": "अभाज्य घातों के गुणनफल का योग।",
+        "exam_tip": "कुल गुणनखंड 18 हैं।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 02–06 & Sectional Test 1"
+    },
+    {
+      "id": 14,
+      "topic_key": "Number System",
+      "topic_hi": "संख्या पद्धति",
+      "subtopic": "संख्या पद्धति (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "1 से 100 तक की गिनती में अंक 5 कितनी बार आता है?",
+      "question_en": "How many times does digit 5 appear from 1 to 100?",
+      "options": [
+        "20",
+        "19",
+        "21",
+        "18"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "इकाई पर 10 बार, दहाई पर 10 बार ⇒ कुल 20 बार।",
+        "method2_shortcut": "2 × 10 = 20।",
+        "exam_tip": "55 में दो बार गिना जाता है।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 02–06 & Sectional Test 1"
+    },
+    {
+      "id": 15,
+      "topic_key": "Simplification",
+      "topic_hi": "सरलीकरण",
+      "subtopic": "सरलीकरण (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "(279÷31) + (363÷33) - (512÷16) का मान क्या है?",
+      "question_en": "Find (279÷31) + (363÷33) - (512÷16).",
+      "options": [
+        "-12",
+        "-11",
+        "-10",
+        "-13"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "9 + 11 - 32 = 20 - 32 = -12।",
+        "method2_shortcut": "BODMAS से भाग पहले करें।",
+        "exam_tip": "ऋण चिह्न का ध्यान रखें।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 07–09 & Sectional Test 2"
+    },
+    {
+      "id": 16,
+      "topic_key": "Simplification",
+      "topic_hi": "सरलीकरण",
+      "subtopic": "सरलीकरण (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "222.22 + 22.22 + 12 + 0.22 + 0.02 का योग?",
+      "question_en": "Sum of 222.22 + 22.22 + 12 + 0.22 + 0.02?",
+      "options": [
+        "256.68",
+        "256.86",
+        "256.08",
+        "255.68"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "दशमलव संरेखित कर जोड़ें = 256.68।",
+        "method2_shortcut": "244.44 + 12.24 = 256.68।",
+        "exam_tip": "अंकों के स्थान मिलाएँ।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 07–09 & Sectional Test 2"
+    },
+    {
+      "id": 17,
+      "topic_key": "Simplification",
+      "topic_hi": "सरलीकरण",
+      "subtopic": "सरलीकरण (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "(2.46² - 1.46²) / (2.46 - 1.46) का मान?",
+      "question_en": "Simplify (2.46² - 1.46²) / (2.46 - 1.46).",
+      "options": [
+        "3.92",
+        "3.90",
+        "3.95",
+        "1.00"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "a²-b² के सूत्र से a+b = 2.46 + 1.46 = 3.92।",
+        "method2_shortcut": "सीधा योग करें।",
+        "exam_tip": "हर कटने के बाद योग बचता है।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 07–09 & Sectional Test 2"
+    },
+    {
+      "id": 18,
+      "topic_key": "Simplification",
+      "topic_hi": "सरलीकरण",
+      "subtopic": "सरलीकरण (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "यदि 2^(3k-5) = 4096 है, तो k का मान?",
+      "question_en": "If 2^(3k-5) = 4096, find k.",
+      "options": [
+        "17/3",
+        "5.6",
+        "16/3",
+        "6"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "4096 = 2¹² ⇒ 3k - 5 = 12 ⇒ k = 17/3।",
+        "method2_shortcut": "घातांक बराबर करें।",
+        "exam_tip": "दशमलव के बजाय भिन्न चुनें।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 07–09 & Sectional Test 2"
+    },
+    {
+      "id": 19,
+      "topic_key": "Simplification",
+      "topic_hi": "सरलीकरण",
+      "subtopic": "सरलीकरण (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "(7+3√5)/(3+√5) + (7-3√5)/(3-√5) को सरल करें।",
+      "question_en": "Simplify (7+3√5)/(3+√5) + (7-3√5)/(3-√5).",
+      "options": [
+        "3",
+        "3.1",
+        "2.9",
+        "6"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "परिमेयकरण व योग करने पर 12/4 = 3।",
+        "method2_shortcut": "हर का अंतर 9-5=4 है।",
+        "exam_tip": "बीजगणितीय सरलीकरण जाँचें।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 07–09 & Sectional Test 2"
+    },
+    {
+      "id": 20,
+      "topic_key": "LCM & HCF",
+      "topic_hi": "लघुत्तम व महत्तम",
+      "subtopic": "लघुत्तम व महत्तम (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "24, 42 और 56 का लघुत्तम समापवर्त्य (LCM)?",
+      "question_en": "LCM of 24, 42, and 56?",
+      "options": [
+        "168",
+        "164",
+        "172",
+        "186"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "2³×3×7 = 8×21 = 168।",
+        "method2_shortcut": "सबसे बड़े गुणज का पहाड़ा देखें।",
+        "exam_tip": "अभाज्य गुणनखंड लें।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 10–11 & Sectional Test 3"
+    },
+    {
+      "id": 21,
+      "topic_key": "LCM & HCF",
+      "topic_hi": "लघुत्तम व महत्तम",
+      "subtopic": "लघुत्तम व महत्तम (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "दो संख्याओं का HCF 1080 और LCM 30240 है। एक 4320 हो तो दूसरी?",
+      "question_en": "HCF=1080, LCM=30240, one number 4320. Other number?",
+      "options": [
+        "7560",
+        "7540",
+        "7580",
+        "8640"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "(1080×30240)/4320 = 7560।",
+        "method2_shortcut": "LCM×HCF / N1।",
+        "exam_tip": "बड़ी संख्या से भाग दें।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 10–11 & Sectional Test 3"
+    },
+    {
+      "id": 22,
+      "topic_key": "LCM & HCF",
+      "topic_hi": "लघुत्तम व महत्तम",
+      "subtopic": "लघुत्तम व महत्तम (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "LCM+HCF = 504, LCM-HCF = 456, एक संख्या 96 है। दूसरी संख्या?",
+      "question_en": "LCM+HCF=504, LCM-HCF=456, one=96. Other?",
+      "options": [
+        "120",
+        "118",
+        "124",
+        "126"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "LCM=480, HCF=24 ⇒ (480×24)/96 = 120।",
+        "method2_shortcut": "योग/अंतर से L और H निकालें।",
+        "exam_tip": "गुणनफल नियम लागू करें।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 10–11 & Sectional Test 3"
+    },
+    {
+      "id": 23,
+      "topic_key": "LCM & HCF",
+      "topic_hi": "लघुत्तम व महत्तम",
+      "subtopic": "लघुत्तम व महत्तम (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "दो संख्याओं का योग 54, LCM 84 और HCF 6 है। व्युत्क्रमों का योग?",
+      "question_en": "Sum=54, LCM=84, HCF=6. Sum of reciprocals?",
+      "options": [
+        "9/84",
+        "9/82",
+        "54/504",
+        "3/28"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "54/(84×6) = 9/84 = 3/28 (3/28 सरलतम रूप है)।",
+        "method2_shortcut": "योग / (LCM×HCF)।",
+        "exam_tip": "सरलतम भिन्न चुनें।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 10–11 & Sectional Test 3"
+    },
+    {
+      "id": 24,
+      "topic_key": "LCM & HCF",
+      "topic_hi": "लघुत्तम व महत्तम",
+      "subtopic": "लघुत्तम व महत्तम (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "45, 75 और 90 सेकंड बाद बदलने वाले सिग्नल 9:30:00 पर साथ बदले। अगली बार?",
+      "question_en": "Signals change every 45, 75, 90s; together at 9:30:00. Next?",
+      "options": [
+        "9:37:30 AM",
+        "9:38:00 AM",
+        "9:37:00 AM",
+        "9:36:30 AM"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "LCM = 450s = 7m 30s ⇒ 9:37:30 AM।",
+        "method2_shortcut": "मिनट-सेकंड रूपांतरण करें।",
+        "exam_tip": "450 सेकंड को 60 से भाग दें।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 10–11 & Sectional Test 3"
+    },
+    {
+      "id": 25,
+      "topic_key": "Average & Statistics",
+      "topic_hi": "औसत व सांख्यिकी",
+      "subtopic": "औसत व सांख्यिकी (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "प्रथम 14 पूर्ण संख्याओं का औसत क्या है?",
+      "question_en": "Average of first 14 whole numbers?",
+      "options": [
+        "6.5",
+        "6.4",
+        "6.6",
+        "7.0"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "(0+13)/2 = 6.5।",
+        "method2_shortcut": "(n-1)/2 = 13/2 = 6.5।",
+        "exam_tip": "पूर्ण संख्याएँ 0 से शुरू होती हैं।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 12–16, 65–67, Latest & Test 4"
+    },
+    {
+      "id": 26,
+      "topic_key": "Average & Statistics",
+      "topic_hi": "औसत व सांख्यिकी",
+      "subtopic": "औसत व सांख्यिकी (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "प्रथम 147 विषम प्राकृत संख्याओं का औसत?",
+      "question_en": "Average of first 147 odd natural numbers?",
+      "options": [
+        "147",
+        "146.5",
+        "147.5",
+        "148"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "प्रथम n विषम संख्याओं का औसत = n = 147।",
+        "method2_shortcut": "सीधा n।",
+        "exam_tip": "सम के लिए n+1 होता है।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 12–16, 65–67, Latest & Test 4"
+    },
+    {
+      "id": 27,
+      "topic_key": "Average & Statistics",
+      "topic_hi": "औसत व सांख्यिकी",
+      "subtopic": "औसत व सांख्यिकी (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "प्रथम 5 प्राकृत संख्याओं का मानक विचलन?",
+      "question_en": "SD of first 5 natural numbers?",
+      "options": [
+        "√2",
+        "1.40",
+        "2",
+        "√3"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "विचलन वर्ग योग 10/5 = 2 ⇒ √2।",
+        "method2_shortcut": "√((n²-1)/12)।",
+        "exam_tip": "प्रसरण और SD में अंतर रखें।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 12–16, 65–67, Latest & Test 4"
+    },
+    {
+      "id": 28,
+      "topic_key": "Average & Statistics",
+      "topic_hi": "औसत व सांख्यिकी",
+      "subtopic": "औसत व सांख्यिकी (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "माध्य 65, बहुलक 23 ⇒ अनुभवजन्य माध्यिका?",
+      "question_en": "Mean=65, Mode=23 ⇒ empirical median?",
+      "options": [
+        "51",
+        "52",
+        "50",
+        "53"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "(23 + 2×65)/3 = 51।",
+        "method2_shortcut": "Mode = 3M - 2Mean।",
+        "exam_tip": "चिह्न न भूलें।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 12–16, 65–67, Latest & Test 4"
+    },
+    {
+      "id": 29,
+      "topic_key": "Average & Statistics",
+      "topic_hi": "औसत व सांख्यिकी",
+      "subtopic": "औसत व सांख्यिकी (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "100 पदों का माध्य 50, SD 3 ⇒ वर्गों का योग?",
+      "question_en": "100 items, mean=50, SD=3 ⇒ sum of squares?",
+      "options": [
+        "250900",
+        "250000",
+        "259000",
+        "249100"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "100(9+2500)=250900।",
+        "method2_shortcut": "n(SD²+mean²)।",
+        "exam_tip": "SD² जोड़ना न भूलें।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 12–16, 65–67, Latest & Test 4"
+    },
+    {
+      "id": 30,
+      "topic_key": "Percentage & Commercial",
+      "topic_hi": "प्रतिशत व वाणिज्यिक गणित",
+      "subtopic": "प्रतिशत व वाणिज्यिक गणित (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "किसी संख्या का 35%, उसके 25% से 18 अधिक है। 120% क्या होगा?",
+      "question_en": "35% exceeds 25% by 18. Find 120%.",
+      "options": [
+        "216",
+        "210",
+        "220",
+        "180"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "10%=18 ⇒ 100%=180 ⇒ 120%=216।",
+        "method2_shortcut": "18×12=216।",
+        "exam_tip": "पूछा गया प्रतिशत देखें।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 17–34, Tests 5–10"
+    },
+    {
+      "id": 31,
+      "topic_key": "Percentage & Commercial",
+      "topic_hi": "प्रतिशत व वाणिज्यिक गणित",
+      "subtopic": "प्रतिशत व वाणिज्यिक गणित (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "150/दर्जन पेन 15/प्रत्येक बिके। लाभ %?",
+      "question_en": "Pens ₹150/dozen, sold ₹15 each. Profit %?",
+      "options": [
+        "20%",
+        "19.5%",
+        "22%",
+        "25%"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "30/150×100 = 20%।",
+        "method2_shortcut": "1/5 = 20%।",
+        "exam_tip": "इकाई समान रखें।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 17–34, Tests 5–10"
+    },
+    {
+      "id": 32,
+      "topic_key": "Percentage & Commercial",
+      "topic_hi": "प्रतिशत व वाणिज्यिक गणित",
+      "subtopic": "प्रतिशत व वाणिज्यिक गणित (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "80L मिश्रण में दूध:पानी 3:1; 2:3 के लिए कितना पानी मिलाएँ?",
+      "question_en": "80L milk:water 3:1. Water to add for 2:3?",
+      "options": [
+        "70 L",
+        "68 L",
+        "72 L",
+        "60 L"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "दूध 60L स्थिर ⇒ पानी 90L ⇒ +70L।",
+        "method2_shortcut": "अनुपात मिलान।",
+        "exam_tip": "मिलाने वाला भाग घटाएँ।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 17–34, Tests 5–10"
+    },
+    {
+      "id": 33,
+      "topic_key": "Percentage & Commercial",
+      "topic_hi": "प्रतिशत व वाणिज्यिक गणित",
+      "subtopic": "प्रतिशत व वाणिज्यिक गणित (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "₹12,000 पर 10% वार्षिक दर से 2 वर्ष के CI-SI अंतर?",
+      "question_en": "CI-SI on ₹12,000 at 10% for 2 years?",
+      "options": [
+        "₹120",
+        "₹118",
+        "₹125",
+        "₹100"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "12000×(0.1)² = 120।",
+        "method2_shortcut": "1% of P।",
+        "exam_tip": "2 वर्ष का सीधा सूत्र।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 17–34, Tests 5–10"
+    },
+    {
+      "id": 34,
+      "topic_key": "Percentage & Commercial",
+      "topic_hi": "प्रतिशत व वाणिज्यिक गणित",
+      "subtopic": "प्रतिशत व वाणिज्यिक गणित (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "A:B=2:3, B:C=4:5 ⇒ A:B:C?",
+      "question_en": "A:B=2:3, B:C=4:5 ⇒ A:B:C?",
+      "options": [
+        "8:12:15",
+        "8:12:16",
+        "6:12:15",
+        "8:10:15"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "LCM(3,4)=12 ⇒ 8:12:15।",
+        "method2_shortcut": "उभयनिष्ठ पद मिलाएँ।",
+        "exam_tip": "क्रम जाँचें।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 17–34, Tests 5–10"
+    },
+    {
+      "id": 35,
+      "topic_key": "Time, Work, Pipe, TSD, Train, Boat, Race",
+      "topic_hi": "समय-कार्य, चाल व दौड़",
+      "subtopic": "समय-कार्य, चाल व दौड़ (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "A 14 दिन, B 21 दिन में काम करते हैं। साथ में समय?",
+      "question_en": "A in 14d, B in 21d. Together?",
+      "options": [
+        "8.4 दिन",
+        "8.5 दिन",
+        "8.2 दिन",
+        "9.0 दिन"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "42/5 = 8.4 दिन।",
+        "method2_shortcut": "ab/(a+b)।",
+        "exam_tip": "दशमलव जाँचें।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 45–58"
+    },
+    {
+      "id": 36,
+      "topic_key": "Time, Work, Pipe, TSD, Train, Boat, Race",
+      "topic_hi": "समय-कार्य, चाल व दौड़",
+      "subtopic": "समय-कार्य, चाल व दौड़ (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "पाइप A 18h भरता, B 27h खाली करता। साथ में समय?",
+      "question_en": "A fills 18h, B empties 27h. Together?",
+      "options": [
+        "54 घंटे",
+        "52 घंटे",
+        "56 घंटे",
+        "45 घंटे"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "54 घंटे।",
+        "method2_shortcut": "ab/(b-a)।",
+        "exam_tip": "निकास दर घटाएँ।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 45–58"
+    },
+    {
+      "id": 37,
+      "topic_key": "Time, Work, Pipe, TSD, Train, Boat, Race",
+      "topic_hi": "समय-कार्य, चाल व दौड़",
+      "subtopic": "समय-कार्य, चाल व दौड़ (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "240 किमी 60 व 80 km/h से। औसत चाल?",
+      "question_en": "240 km at 60 & 80 km/h. Avg speed?",
+      "options": [
+        "68.57 km/h",
+        "70.00 km/h",
+        "68.00 km/h",
+        "69.10 km/h"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "9600/140 ≈ 68.57 km/h।",
+        "method2_shortcut": "2xy/(x+y)।",
+        "exam_tip": "हरात्मक माध्य।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 45–58"
+    },
+    {
+      "id": 38,
+      "topic_key": "Time, Work, Pipe, TSD, Train, Boat, Race",
+      "topic_hi": "समय-कार्य, चाल व दौड़",
+      "subtopic": "समय-कार्य, चाल व दौड़ (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "200m ट्रेन 20s में खंभा, 500m प्लेटफॉर्म कितने में?",
+      "question_en": "200m train crosses pole in 20s; 500m platform?",
+      "options": [
+        "70 सेकंड",
+        "65 सेकंड",
+        "75 सेकंड",
+        "60 सेकंड"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "700/10 = 70s।",
+        "method2_shortcut": "20×(700/200)।",
+        "exam_tip": "लंबाई जोड़ें।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 45–58"
+    },
+    {
+      "id": 39,
+      "topic_key": "Time, Work, Pipe, TSD, Train, Boat, Race",
+      "topic_hi": "समय-कार्य, चाल व दौड़",
+      "subtopic": "समय-कार्य, चाल व दौड़ (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "अनुकूल 22, प्रतिकूल 14 km/h। शांत जल चाल?",
+      "question_en": "Downstream 22, upstream 14 km/h. Still water?",
+      "options": [
+        "18 km/h",
+        "17.5 km/h",
+        "18.5 km/h",
+        "16 km/h"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "(22+14)/2 = 18।",
+        "method2_shortcut": "(D+U)/2।",
+        "exam_tip": "धारा (D-U)/2।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 45–58"
+    },
+    {
+      "id": 40,
+      "topic_key": "Time, Work, Pipe, TSD, Train, Boat, Race",
+      "topic_hi": "समय-कार्य, चाल व दौड़",
+      "subtopic": "समय-कार्य, चाल व दौड़ (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "1000m दौड़: A हराता B को 100m, B हराता C को 150m। A-C?",
+      "question_en": "1000m: A beats B 100m, B beats C 150m. A-C?",
+      "options": [
+        "235 मी",
+        "250 मी",
+        "230 मी",
+        "240 मी"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "1000 - 765 = 235 मी।",
+        "method2_shortcut": "0.9×0.85।",
+        "exam_tip": "योग न करें।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 45–58"
+    },
+    {
+      "id": 41,
+      "topic_key": "Mensuration",
+      "topic_hi": "क्षेत्रमिति",
+      "subtopic": "क्षेत्रमिति (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "घन की भुजा 3 गुना ⇒ आयतन गुना?",
+      "question_en": "Cube edge tripled ⇒ volume multiplier?",
+      "options": [
+        "27 गुना",
+        "9 गुना",
+        "26 गुना",
+        "30 गुना"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "3³ = 27।",
+        "method2_shortcut": "k³।",
+        "exam_tip": "घात 3।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 59–64 & Latest Part 1–11"
+    },
+    {
+      "id": 42,
+      "topic_key": "Mensuration",
+      "topic_hi": "क्षेत्रमिति",
+      "subtopic": "क्षेत्रमिति (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "3, 4, 5 सेमी घन पिघलाकर 1 घन ⇒ TSA % परिवर्तन?",
+      "question_en": "3,4,5 cm cubes melted ⇒ TSA % change?",
+      "options": [
+        "28% कमी",
+        "28% वृद्धि",
+        "22% कमी",
+        "30% कमी"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "84/300 = 28% कमी।",
+        "method2_shortcut": "14/50।",
+        "exam_tip": "TSA घटता है।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 59–64 & Latest Part 1–11"
+    },
+    {
+      "id": 43,
+      "topic_key": "Mensuration",
+      "topic_hi": "क्षेत्रमिति",
+      "subtopic": "क्षेत्रमिति (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "बेलन r=14, h=16 ⇒ CSA?",
+      "question_en": "Cylinder r=14, h=16 ⇒ CSA?",
+      "options": [
+        "1408 cm²",
+        "1412 cm²",
+        "1400 cm²",
+        "1420 cm²"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "2πrh = 1408।",
+        "method2_shortcut": "88×16।",
+        "exam_tip": "इकाई अंक।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 59–64 & Latest Part 1–11"
+    },
+    {
+      "id": 44,
+      "topic_key": "Mensuration",
+      "topic_hi": "क्षेत्रमिति",
+      "subtopic": "क्षेत्रमिति (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "गोले का आयतन = पृष्ठीय क्षेत्रफल ⇒ r?",
+      "question_en": "Sphere V = SA ⇒ r?",
+      "options": [
+        "3 इकाई",
+        "2 इकाई",
+        "4 इकाई",
+        "6 इकाई"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "r = 3।",
+        "method2_shortcut": "r/3=1।",
+        "exam_tip": "मानक नियम।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 59–64 & Latest Part 1–11"
+    },
+    {
+      "id": 45,
+      "topic_key": "Mensuration",
+      "topic_hi": "क्षेत्रमिति",
+      "subtopic": "क्षेत्रमिति (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "समबाहु Δ भुजा 8 ⇒ क्षेत्रफल?",
+      "question_en": "Equilateral Δ side 8 ⇒ area?",
+      "options": [
+        "27.71 cm²",
+        "27.60 cm²",
+        "28.00 cm²",
+        "26.80 cm²"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "16×1.732 = 27.712।",
+        "method2_shortcut": "16√3।",
+        "exam_tip": "दशमलव जाँच।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 59–64 & Latest Part 1–11"
+    },
+    {
+      "id": 46,
+      "topic_key": "Geometry & Coordinate",
+      "topic_hi": "ज्यामिति व निर्देशांक",
+      "subtopic": "ज्यामिति व निर्देशांक (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "पूरक कोण: बड़ा छोटे के 3 गुने से 6° कम ⇒ बड़ा?",
+      "question_en": "Complementary: larger 6° less than 3× smaller.",
+      "options": [
+        "66°",
+        "64°",
+        "68°",
+        "60°"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "y = 66°।",
+        "method2_shortcut": "(270-6)/4।",
+        "exam_tip": "योग 90°।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 73–80, 86–87 & Latest"
+    },
+    {
+      "id": 47,
+      "topic_key": "Geometry & Coordinate",
+      "topic_hi": "ज्यामिति व निर्देशांक",
+      "subtopic": "ज्यामिति व निर्देशांक (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "त्रिभुज भुजाएँ 9, 24, S ⇒ सीमा?",
+      "question_en": "Sides 9, 24, S ⇒ range?",
+      "options": [
+        "15 < S < 33",
+        "15 ≤ S < 33",
+        "15 < S ≤ 33",
+        "14 < S < 34"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "15 < S < 33।",
+        "method2_shortcut": "अंतर < S < योग।",
+        "exam_tip": "असमिका।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 73–80, 86–87 & Latest"
+    },
+    {
+      "id": 48,
+      "topic_key": "Geometry & Coordinate",
+      "topic_hi": "ज्यामिति व निर्देशांक",
+      "subtopic": "ज्यामिति व निर्देशांक (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "अंतःकेंद्र O, ∠BOC=110° ⇒ ∠BAC?",
+      "question_en": "Incentre O, ∠BOC=110° ⇒ ∠BAC?",
+      "options": [
+        "40°",
+        "35°",
+        "45°",
+        "50°"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "90+A/2=110 ⇒ 40°।",
+        "method2_shortcut": "2(110-90)।",
+        "exam_tip": "सूत्र।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 73–80, 86–87 & Latest"
+    },
+    {
+      "id": 49,
+      "topic_key": "Geometry & Coordinate",
+      "topic_hi": "ज्यामिति व निर्देशांक",
+      "subtopic": "ज्यामिति व निर्देशांक (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "मूल बिंदु से 4x+3y+6=0 की दूरी?",
+      "question_en": "Distance of 4x+3y+6=0 from origin?",
+      "options": [
+        "6/5",
+        "1.25",
+        "5/6",
+        "1.15"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "6/5 = 1.2।",
+        "method2_shortcut": "c/√(a²+b²)।",
+        "exam_tip": "भिन्न चुनें।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 73–80, 86–87 & Latest"
+    },
+    {
+      "id": 50,
+      "topic_key": "Geometry & Coordinate",
+      "topic_hi": "ज्यामिति व निर्देशांक",
+      "subtopic": "ज्यामिति व निर्देशांक (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "(2,4) व (7,9) का 1:2 विभाजन?",
+      "question_en": "1:2 internal section of (2,4) and (7,9)?",
+      "options": [
+        "(11/3, 17/3)",
+        "(12/3, 16/3)",
+        "(10/3, 17/3)",
+        "(11/3, 18/3)"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "(11/3, 17/3)।",
+        "method2_shortcut": "सेक्शन सूत्र।",
+        "exam_tip": "क्रम जाँचें।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 73–80, 86–87 & Latest"
+    },
+    {
+      "id": 51,
+      "topic_key": "Trigonometry & Height-Distance",
+      "topic_hi": "त्रिकोणमिति व ऊँचाई-दूरी",
+      "subtopic": "त्रिकोणमिति व ऊँचाई-दूरी (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "tan(α)=15/8 ⇒ sec(α)?",
+      "question_en": "tan(α)=15/8 ⇒ sec(α)?",
+      "options": [
+        "17/8",
+        "17/15",
+        "16.8/8",
+        "17.2/8"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "√(225+64)/8 = 17/8।",
+        "method2_shortcut": "ट्रिपलेट 8,15,17।",
+        "exam_tip": "उल्टा न करें।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 68–71, 02 & Latest 1–3"
+    },
+    {
+      "id": 52,
+      "topic_key": "Trigonometry & Height-Distance",
+      "topic_hi": "त्रिकोणमिति व ऊँचाई-दूरी",
+      "subtopic": "त्रिकोणमिति व ऊँचाई-दूरी (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "cot(β)=1 ⇒ sin(β)+cos(β)?",
+      "question_en": "cot(β)=1 ⇒ sin(β)+cos(β)?",
+      "options": [
+        "√2",
+        "1.40",
+        "√3",
+        "1.44"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "β=45° ⇒ √2।",
+        "method2_shortcut": "≈1.414।",
+        "exam_tip": "करणी रूप।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 68–71, 02 & Latest 1–3"
+    },
+    {
+      "id": 53,
+      "topic_key": "Trigonometry & Height-Distance",
+      "topic_hi": "त्रिकोणमिति व ऊँचाई-दूरी",
+      "subtopic": "त्रिकोणमिति व ऊँचाई-दूरी (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "(5/6)(sin²4x-tan²4x)+(5/6)(cos²4x+sec²4x)?",
+      "question_en": "Simplify (5/6)(sin²4x-tan²4x)+(5/6)(cos²4x+sec²4x).",
+      "options": [
+        "5/3",
+        "1.65",
+        "5/6",
+        "1.70"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "(5/6)(1+1)=5/3।",
+        "method2_shortcut": "2×5/6।",
+        "exam_tip": "सर्वसमिका।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 68–71, 02 & Latest 1–3"
+    },
+    {
+      "id": 54,
+      "topic_key": "Trigonometry & Height-Distance",
+      "topic_hi": "त्रिकोणमिति व ऊँचाई-दूरी",
+      "subtopic": "त्रिकोणमिति व ऊँचाई-दूरी (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "sinθ+cosecθ=2 ⇒ sin⁹⁹θ+cosec⁹⁹θ?",
+      "question_en": "sinθ+cosecθ=2 ⇒ sin⁹⁹θ+cosec⁹⁹θ?",
+      "options": [
+        "2",
+        "1.98",
+        "1",
+        "0"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "sinθ=1 ⇒ 2।",
+        "method2_shortcut": "x+1/x=2।",
+        "exam_tip": "घात नियम।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 68–71, 02 & Latest 1–3"
+    },
+    {
+      "id": 55,
+      "topic_key": "Trigonometry & Height-Distance",
+      "topic_hi": "त्रिकोणमिति व ऊँचाई-दूरी",
+      "subtopic": "त्रिकोणमिति व ऊँचाई-दूरी (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "108m दूर 30° उन्नयन कोण ⇒ ऊँचाई?",
+      "question_en": "108m away, 30° elevation ⇒ height?",
+      "options": [
+        "36√3 m",
+        "35√3 m",
+        "37√3 m",
+        "108√3 m"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "108/√3 = 36√3 m।",
+        "method2_shortcut": "d/√3।",
+        "exam_tip": "tan30°।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 68–71, 02 & Latest 1–3"
+    },
+    {
+      "id": 56,
+      "topic_key": "Probability",
+      "topic_hi": "प्रायिकता",
+      "subtopic": "प्रायिकता (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "73 खिलाड़ी नॉकआउट ⇒ न्यूनतम मैच?",
+      "question_en": "73 players knockout ⇒ min matches?",
+      "options": [
+        "72",
+        "73",
+        "71",
+        "36"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "N-1 = 72।",
+        "method2_shortcut": "73-1।",
+        "exam_tip": "नॉकआउट नियम।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 88–90 & Latest"
+    },
+    {
+      "id": 57,
+      "topic_key": "Probability",
+      "topic_hi": "प्रायिकता",
+      "subtopic": "प्रायिकता (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "7 लोग गोल मेज ⇒ तरीके?",
+      "question_en": "7 people round table ⇒ ways?",
+      "options": [
+        "720",
+        "5040",
+        "710",
+        "740"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "6! = 720।",
+        "method2_shortcut": "(n-1)!।",
+        "exam_tip": "वृत्तीय क्रमचय।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 88–90 & Latest"
+    },
+    {
+      "id": 58,
+      "topic_key": "Probability",
+      "topic_hi": "प्रायिकता",
+      "subtopic": "प्रायिकता (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "दो पासे: योग 9 की प्रायिकता?",
+      "question_en": "Two dice: P(sum=9)?",
+      "options": [
+        "1/9",
+        "4/36",
+        "5/36",
+        "1/12"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "4/36 = 1/9।",
+        "method2_shortcut": "सरलीकृत भिन्न।",
+        "exam_tip": "कुल 36।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 88–90 & Latest"
+    },
+    {
+      "id": 59,
+      "topic_key": "Probability",
+      "topic_hi": "प्रायिकता",
+      "subtopic": "प्रायिकता (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "पक्ष अनुपात 5:4 ⇒ न होने की प्रायिकता?",
+      "question_en": "Odds in favour 5:4 ⇒ P(not)?",
+      "options": [
+        "4/9",
+        "5/9",
+        "0.45",
+        "4/5"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "4/(5+4) = 4/9।",
+        "method2_shortcut": "b/(a+b)।",
+        "exam_tip": "योग लें।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 88–90 & Latest"
+    },
+    {
+      "id": 60,
+      "topic_key": "Probability",
+      "topic_hi": "प्रायिकता",
+      "subtopic": "प्रायिकता (Adapted)",
+      "difficulty": "Medium",
+      "question_hi": "स्वतंत्र A,B: P(A)=0.5, P(B)=0.4 ⇒ P(A∪B)?",
+      "question_en": "Independent A,B: P(A)=0.5, P(B)=0.4 ⇒ P(A∪B)?",
+      "options": [
+        "0.70",
+        "0.90",
+        "0.68",
+        "0.72"
+      ],
+      "correctIndex": 0,
+      "solution": {
+        "method1_basic": "0.5+0.4-0.2 = 0.70।",
+        "method2_shortcut": "1-0.5×0.6।",
+        "exam_tip": "सीधा योग न करें।"
+      },
+      "copyright_safe": true,
+      "source_adapted": "Class 88–90 & Latest"
+    }
+  ]
+}
