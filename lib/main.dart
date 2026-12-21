@@ -14,11 +14,53 @@ class RailwayPrepApp extends StatelessWidget {
       title: 'Railway Mock Tests',
       debugShowCheckedModeBanner: false,
       theme: ThemeData.dark().copyWith(
-        scaffoldBackgroundColor: const Color(0xFF121826),
-        primaryColor: const Color(0xFF1E2638),
+        scaffoldBackgroundColor: const Color(0xFF0B1020),
+        primaryColor: const Color(0xFF55D6FF),
         colorScheme: const ColorScheme.dark(
-          primary: Colors.blueAccent,
-          secondary: Colors.orangeAccent,
+          primary: Color(0xFF55D6FF),
+          secondary: Color(0xFFFFB454),
+          surface: Color(0xFF17213D),
+          error: Color(0xFFFF647C),
+        ),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Color(0xFF151D36),
+          foregroundColor: Colors.white,
+          elevation: 0,
+          centerTitle: false,
+        ),
+        elevatedButtonTheme: ElevatedButtonThemeData(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: const Color(0xFF536DFE),
+            foregroundColor: Colors.white,
+            elevation: 2,
+            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 13),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(14))),
+          ),
+        ),
+        inputDecorationTheme: InputDecorationTheme(
+          labelStyle: const TextStyle(color: Color(0xFFB8C7E8)),
+          prefixIconColor: const Color(0xFF55D6FF),
+          filled: true,
+          fillColor: const Color(0xFF1B2746),
+          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(15), borderSide: BorderSide.none),
+          enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(15), borderSide: const BorderSide(color: Color(0xFF35466F))),
+          focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(15), borderSide: const BorderSide(color: Color(0xFF55D6FF), width: 1.7)),
+        ),
+        bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+          backgroundColor: Color(0xFF151D36),
+          selectedItemColor: Color(0xFF55D6FF),
+          unselectedItemColor: Color(0xFF8290B2),
+          type: BottomNavigationBarType.fixed,
+          showUnselectedLabels: true,
+        ),
+        chipTheme: ThemeData.dark().chipTheme.copyWith(
+          backgroundColor: const Color(0xFF263455),
+          selectedColor: const Color(0xFF536DFE),
+          side: const BorderSide(color: Color(0xFF536DFE)),
+          labelStyle: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600),
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16), side: const BorderSide(color: Color(0xFF2B3A60))),
         ),
       ),
       home: const LoginScreen(),
@@ -84,6 +126,7 @@ class QuestionItem {
   final List<String> optionsEn;
   final int correctIndex;
   final String solution;
+  final String solutionEn;
 
   const QuestionItem({
     required this.exam,
@@ -98,6 +141,7 @@ class QuestionItem {
     this.optionsEn = const [],
     required this.correctIndex,
     required this.solution,
+    this.solutionEn = '',
   });
 }
 
@@ -115,6 +159,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Spiral galaxy', 'Electrical galaxy', 'Irregular galaxy', 'Elliptical galaxy'],
     correctIndex: 0,
     solution: 'सरल समझ: हमारी आकाशगंगा (मंदाकिनी या दुग्ध मेखला) सर्पिलाकार (Spiral) आकार की है और इसमें अरबों तारे हैं। अतिरिक्त तथ्य: एंड्रोमेडा हमारी आकाशगंगा के सबसे निकट की बड़ी आकाशगंगा है।',
+    solutionEn: 'Simple understanding: Our galaxy (the Milky Way) is spiral in shape and contains billions of stars. Extra fact: Andromeda is the nearest large galaxy to the Milky Way.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -129,6 +174,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Arunachal Pradesh', 'Himachal Pradesh', 'Uttar Pradesh', 'Andhra Pradesh'],
     correctIndex: 1,
     solution: 'सरल समझ: जनगणना 2011 के अनुसार ग्रामीण भारत में महिला कार्यबल भागीदारी दर हिमाचल प्रदेश में सर्वाधिक रही। अतिरिक्त तथ्य: 2011 की जनगणना भारत की 15वीं जनगणना थी।',
+    solutionEn: 'Simple understanding: As per Census 2011, Himachal Pradesh had the highest female workforce participation rate in rural India. Extra fact: The 2011 Census was India\'s 15th census.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -143,6 +189,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['British Constitution', 'Government of India Act, 1935', 'Irish Constitution', 'Japanese Constitution'],
     correctIndex: 1,
     solution: 'सरल समझ: संविधान में आपातकालीन प्रावधानों की पृष्ठभूमि भारत सरकार अधिनियम, 1935 से जुड़ी है। अतिरिक्त तथ्य: आपातकाल के दौरान मूल अधिकारों के निलंबन पर जर्मनी के वाइमर संविधान का प्रभाव भी देखा जाता है।',
+    solutionEn: 'Simple understanding: The background of the emergency provisions in the Constitution is linked to the Government of India Act, 1935. Extra fact: The suspension of Fundamental Rights during an emergency is also seen as influenced by Germany\'s Weimar Constitution.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -157,6 +204,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Avogadro', 'Dalton', 'Newton', 'Pascal'],
     correctIndex: 1,
     solution: 'सरल समझ: जॉन डाल्टन ने परमाणु सिद्धांत दिया कि पदार्थ सूक्ष्म परमाणुओं से बना है। अतिरिक्त तथ्य: डाल्टन के अनुसार परमाणु अविभाज्य कण हैं।',
+    solutionEn: 'Simple understanding: John Dalton gave the atomic theory that matter is made of tiny atoms. Extra fact: According to Dalton, atoms are indivisible particles.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -171,6 +219,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Rectilinear', 'Curvilinear', 'Periodic', 'Oscillatory'],
     correctIndex: 1,
     solution: 'सरल समझ: भाला वक्र/परवलयाकार पथ पर चलता है, इसलिए यह वक्र्रीय गति का उदाहरण है। अतिरिक्त तथ्य: इसे प्रक्षेप्य गति भी कहते हैं।',
+    solutionEn: 'Simple understanding: A javelin moves along a curved/parabolic path, so it is an example of curvilinear motion. Extra fact: This is also called projectile motion.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -185,6 +234,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Thallophyta', 'Bryophyta', 'Pteridophyta', 'None'],
     correctIndex: 0,
     solution: 'सरल समझ: थैलोफाइटा (जैसे शैवाल) मुख्यतः जलीय होते हैं और इनका शरीर जड़-तने-पत्ती में बँटा नहीं होता। अतिरिक्त तथ्य: इनमें क्लोरोफिल पाया जाता है।',
+    solutionEn: 'Simple understanding: Thallophyta (such as algae) are mainly aquatic, and their body is not differentiated into root, stem and leaf. Extra fact: They contain chlorophyll.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -199,6 +249,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Biotic components', 'Landform components', 'Abiotic components', 'All of the above'],
     correctIndex: 3,
     solution: 'सरल समझ: जैविक और अजैविक सभी घटकों से मिलकर पर्यावरण बनता है। अतिरिक्त तथ्य: सजीव जैविक और हवा-पानी-मिट्टी अजैविक घटक हैं।',
+    solutionEn: 'Simple understanding: The environment is made up of all biotic and abiotic components together. Extra fact: Living things are biotic components, while air, water and soil are abiotic components.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -213,6 +264,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Manipur', 'Madhya Pradesh', 'Tamil Nadu', 'Andhra Pradesh'],
     correctIndex: 3,
     solution: 'सरल समझ: कुचिपुड़ी आंध्र प्रदेश का शास्त्रीय नृत्य है। अतिरिक्त तथ्य: भारत में 8 शास्त्रीय नृत्य मान्यता प्राप्त हैं।',
+    solutionEn: 'Simple understanding: Kuchipudi is the classical dance of Andhra Pradesh. Extra fact: 8 classical dances are recognised in India.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -227,6 +279,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Chandrasekhar limit', 'Eddington limit', 'Hoyle limit', 'Fowler limit'],
     correctIndex: 0,
     solution: 'सरल समझ: सुब्रह्मण्यम चंद्रशेखर ने 1.44 सौर द्रव्यमान की वह सीमा बताई जिसके ऊपर के तारे श्वेत वामन न रहकर न्यूट्रॉन तारे या ब्लैक होल बनते हैं; इसे चंद्रशेखर सीमा कहते हैं। अतिरिक्त तथ्य: इस योगदान के लिए उन्हें नोबेल पुरस्कार मिला।',
+    solutionEn: 'Simple understanding: Subrahmanyan Chandrasekhar gave the limit of 1.44 solar masses above which stars no longer remain white dwarfs but become neutron stars or black holes; this is called the Chandrasekhar limit. Extra fact: He received the Nobel Prize for this contribution.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -241,6 +294,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Monopoly', 'Oligopoly', 'Monopsony', 'Perfect competition'],
     correctIndex: 2,
     solution: 'सरल समझ: जहाँ कई विक्रेता हों और खरीदने वाला एक ही प्रमुख क्रेता हो, उसे \'एकक्रेता बाजार\' (Monopsony) कहते हैं। अतिरिक्त तथ्य: एक विक्रेता होने पर एकाधिकार (Monopoly) होता है।',
+    solutionEn: 'Simple understanding: A market with many sellers but only one major buyer is called a \'Monopsony\'. Extra fact: When there is only one seller, it is a Monopoly.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -255,6 +309,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Year 1935', 'Year 1937', 'Year 1936', 'Year 1938'],
     correctIndex: 1,
     solution: 'सरल समझ: भारत सरकार अधिनियम, 1935 के तहत वर्ष 1937 में पहली बार प्रांतों में चुनाव हुए। अतिरिक्त तथ्य: इन चुनावों के बाद प्रांतों में लोकप्रिय सरकारें बनीं।',
+    solutionEn: 'Simple understanding: Under the Government of India Act, 1935, elections were held in the provinces for the first time in 1937. Extra fact: Popular governments were formed in the provinces after these elections.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -269,6 +324,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['6.012×10²³', '6.022×10²³', '6.032×10²³', '6.020×10²³'],
     correctIndex: 1,
     solution: 'सरल समझ: किसी पदार्थ के 1 मोल में कणों की संख्या लगभग 6.022 × 10²³ होती है। अतिरिक्त तथ्य: इसे Nₐ से दर्शाते हैं।',
+    solutionEn: 'Simple understanding: The number of particles in 1 mole of a substance is about 6.022 × 10²³. Extra fact: It is denoted by Nₐ.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -283,6 +339,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Sum of bodies', 'Sum of forces', 'Difference of bodies', 'Difference of magnitude of forces'],
     correctIndex: 3,
     solution: 'सरल समझ: विपरीत दिशाओं में कार्य करने वाले बलों का परिणामी उनके परिमाणों के अंतर के बराबर होता है। अतिरिक्त तथ्य: समान दिशा में होने पर बल जुड़ जाते हैं।',
+    solutionEn: 'Simple understanding: The resultant of forces acting in opposite directions equals the difference of their magnitudes. Extra fact: Forces add up when they act in the same direction.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -297,6 +354,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['William Paley', 'Charles Darwin', 'Carl Woese', 'Robert Whittaker'],
     correctIndex: 3,
     solution: 'सरल समझ: आर. एच. व्हिटेकर ने 1969 में पाँच जगत वर्गीकरण दिया। अतिरिक्त तथ्य: ये मोनेरा, प्रोटिस्टा, कवक, पादप और जन्तु हैं।',
+    solutionEn: 'Simple understanding: R. H. Whittaker gave the five-kingdom classification in 1969. Extra fact: The kingdoms are Monera, Protista, Fungi, Plantae and Animalia.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -311,6 +369,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['First climate report', 'Our Common Future', 'Second climate report', 'Fifth assessment'],
     correctIndex: 1,
     solution: 'सरल समझ: 1987 की \'अवर कॉमन फ्यूचर\' (ब्रंटलैंड रिपोर्ट) में धारणीय विकास की अवधारणा प्रमुखता से आई। अतिरिक्त तथ्य: इसका अर्थ भविष्य की पीढ़ियों का ध्यान रखते हुए विकास करना है।',
+    solutionEn: 'Simple understanding: The concept of sustainable development came into prominence in the 1987 report \'Our Common Future\' (Brundtland Report). Extra fact: It means development that takes care of future generations.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -325,6 +384,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Banaras', 'Jaipur', 'Lucknow', 'Raigarh'],
     correctIndex: 2,
     solution: 'सरल समझ: ईश्वरी प्रसाद को कथक के लखनऊ घराने की शुरुआत से जोड़ा जाता है। अतिरिक्त तथ्य: कथक उत्तर भारत का शास्त्रीय नृत्य है।',
+    solutionEn: 'Simple understanding: Ishwari Prasad is associated with the beginning of the Lucknow gharana of Kathak. Extra fact: Kathak is a classical dance of North India.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -339,6 +399,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Earth and Jupiter', 'Jupiter and Saturn', 'Saturn and Earth', 'Saturn and Uranus'],
     correctIndex: 1,
     solution: 'सरल समझ: सूर्य से ग्रहों का क्रम बुध, शुक्र, पृथ्वी, मंगल, बृहस्पति, शनि, अरुण (यूरेनस) और वरुण है; इसलिए मंगल और यूरेनस के बीच बृहस्पति और शनि आते हैं। अतिरिक्त तथ्य: बृहस्पति सबसे बड़ा ग्रह है और शनि के चारों ओर वलय हैं।',
+    solutionEn: 'Simple understanding: The order of planets from the Sun is Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune; so Jupiter and Saturn lie between Mars and Uranus. Extra fact: Jupiter is the largest planet and Saturn has rings around it.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -353,6 +414,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Perfect competition', 'Monopoly', 'Oligopoly', 'Monopolistic competition'],
     correctIndex: 2,
     solution: 'सरल समझ: जब बाजार में कुछ ही बड़ी फर्मों का दबदबा हो, तो उसे \'अल्पाधिकार\' (Oligopoly) कहते हैं। अतिरिक्त तथ्य: इसमें फर्मों के बीच कीमत व उत्पाद रणनीति पर कड़ी नजर रहती है।',
+    solutionEn: 'Simple understanding: When a few large firms dominate the market, it is called an \'Oligopoly\'. Extra fact: In it, firms closely watch each other\'s price and product strategies.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -367,6 +429,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Unitary', 'Parliamentary', 'Monarchical', 'Presidential'],
     correctIndex: 1,
     solution: 'सरल समझ: भारत में संसदीय शासन प्रणाली है, जहाँ कार्यपालिका विधायिका के प्रति उत्तरदायी होती है। अतिरिक्त तथ्य: भारत एक गणराज्य भी है।',
+    solutionEn: 'Simple understanding: India has a parliamentary system of government, where the executive is accountable to the legislature. Extra fact: India is also a republic.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -381,6 +444,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['10⁻¹⁰ cm', '10⁻¹³ cm', '10⁻¹⁵ cm', '10⁻⁸ cm'],
     correctIndex: 1,
     solution: 'सरल समझ: नाभिक की त्रिज्या लगभग 10⁻¹³ सेमी (10⁻¹⁵ मीटर) होती है। अतिरिक्त तथ्य: परमाणु की त्रिज्या नाभिक से बहुत बड़ी होती है।',
+    solutionEn: 'Simple understanding: The radius of a nucleus is about 10⁻¹³ cm (10⁻¹⁵ m). Extra fact: The radius of an atom is much larger than that of its nucleus.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -395,6 +459,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Volume', 'Area', 'Density', 'Mass'],
     correctIndex: 1,
     solution: 'सरल समझ: दाब = प्रणोद (बल) ÷ क्षेत्रफल। अतिरिक्त तथ्य: दाब का SI मात्रक पास्कल (Pa) है।',
+    solutionEn: 'Simple understanding: Pressure = Thrust (force) ÷ Area. Extra fact: The SI unit of pressure is the pascal (Pa).',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -409,6 +474,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Meristematic', 'Sclerenchyma', 'Parenchyma', 'Collenchyma'],
     correctIndex: 3,
     solution: 'सरल समझ: कोलेन्काइमा ऊतक पौधों के अंगों को लचीलापन और सहारा देता है। अतिरिक्त तथ्य: यह जीवित कोशिकाओं से बना होता है।',
+    solutionEn: 'Simple understanding: Collenchyma tissue gives flexibility and support to plant organs. Extra fact: It is made of living cells.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -423,6 +489,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Year 1980', 'Year 1986', 'Year 1992', 'Year 1994'],
     correctIndex: 1,
     solution: 'सरल समझ: भारत में पर्यावरण (संरक्षण) अधिनियम 1986 में पारित हुआ। अतिरिक्त तथ्य: इसे छाता विधान भी कहा जाता है।',
+    solutionEn: 'Simple understanding: The Environment (Protection) Act was passed in India in 1986. Extra fact: It is also called an umbrella legislation.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -437,6 +504,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Manipur', 'Bihar', 'Karnataka', 'Tamil Nadu'],
     correctIndex: 3,
     solution: 'सरल समझ: भरतनाट्यम तमिलनाडु का प्रसिद्ध शास्त्रीय नृत्य है। अतिरिक्त तथ्य: इसे दासीअट्टम भी कहा जाता था।',
+    solutionEn: 'Simple understanding: Bharatanatyam is the famous classical dance of Tamil Nadu. Extra fact: It was earlier also known as Dasiattam.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -451,6 +519,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Ionization', 'Nuclear fusion', 'Nuclear fission', 'Oxidation'],
     correctIndex: 1,
     solution: 'सरल समझ: सूर्य के केंद्र में हाइड्रोजन नाभिक जुड़कर हीलियम बनाते हैं, जिसे \'नाभिकीय संलयन\' कहते हैं और इसी से ऊर्जा निकलती है। अतिरिक्त तथ्य: सूर्य का प्रकाश पृथ्वी तक आने में लगभग 8 मिनट 20 सेकंड लगता है।',
+    solutionEn: 'Simple understanding: At the Sun\'s core, hydrogen nuclei fuse to form helium, which is called \'nuclear fusion\', and energy is released from it. Extra fact: Sunlight takes about 8 minutes 20 seconds to reach the Earth.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -465,6 +534,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Proportional', 'Inverse', 'No relation', 'Direct'],
     correctIndex: 1,
     solution: 'सरल समझ: ब्याज दर ऊँची होने पर लोग नकद रखने के बजाय बचत/निवेश को प्राथमिकता देते हैं, इसलिए यह \'प्रतिलोम\' (उल्टा) संबंध है। अतिरिक्त तथ्य: यह मौद्रिक अर्थशास्त्र का मूल सिद्धांत है।',
+    solutionEn: 'Simple understanding: When the interest rate is high, people prefer saving/investing over holding cash, so the relationship is \'inverse\'. Extra fact: This is a basic principle of monetary economics.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -479,6 +549,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['M. V. Pylee', 'Gunnar Myrdal', 'A. V. Dicey', 'K. C. Wheare'],
     correctIndex: 3,
     solution: 'सरल समझ: के. सी. व्हीयर ने भारतीय संविधान को अर्द्धसंघीय (Quasi-federal) कहा था। अतिरिक्त तथ्य: इसमें संघीय और एकात्मक दोनों विशेषताएँ मिलती हैं।',
+    solutionEn: 'Simple understanding: K. C. Wheare called the Indian Constitution quasi-federal. Extra fact: It has both federal and unitary features.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -493,6 +564,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Translational', 'Rotational', 'Orbital', 'Vibrational'],
     correctIndex: 2,
     solution: 'सरल समझ: इलेक्ट्रॉन नाभिक के चारों ओर निश्चित कक्षाओं में कक्षीय गति करते हैं। अतिरिक्त तथ्य: इलेक्ट्रॉन ऋणावेशित कण है।',
+    solutionEn: 'Simple understanding: Electrons revolve around the nucleus in fixed orbits. Extra fact: The electron is a negatively charged particle.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -507,6 +579,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Velocity', 'Acceleration', 'Mass', 'Weight'],
     correctIndex: 2,
     solution: 'सरल समझ: किसी वस्तु का जड़त्व उसके द्रव्यमान के समानुपाती होता है। अतिरिक्त तथ्य: अधिक द्रव्यमान का जड़त्व भी अधिक होता है।',
+    solutionEn: 'Simple understanding: The inertia of an object is proportional to its mass. Extra fact: An object with greater mass has greater inertia.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -521,6 +594,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Onion peel', 'Thin cork slices', 'Pond water', 'None'],
     correctIndex: 1,
     solution: 'सरल समझ: रॉबर्ट हुक ने 1665 में कॉर्क की पतली काट में कोशिकाएँ देखी थीं। अतिरिक्त तथ्य: वे मृत कोशिकाएँ थीं।',
+    solutionEn: 'Simple understanding: Robert Hooke observed cells in a thin slice of cork in 1665. Extra fact: They were dead cells.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -535,6 +609,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Highest quality', 'Environmentally safe products', 'Exported goods', 'Imported goods'],
     correctIndex: 1,
     solution: 'सरल समझ: इकोमार्क पर्यावरण के अनुकूल/सुरक्षित उत्पादों को दिया जाता है। अतिरिक्त तथ्य: इसे BIS द्वारा 1991 से दिया जा रहा है।',
+    solutionEn: 'Simple understanding: The Ecomark is given to environment-friendly/safe products. Extra fact: It has been awarded by the BIS since 1991.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -549,6 +624,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Samapadam', 'Lasya style', 'Tribhanga', 'Chowk'],
     correctIndex: 1,
     solution: 'सरल समझ: केरल का मोहिनीअट्टम भावपूर्ण लास्य शैली से जुड़ा है। अतिरिक्त तथ्य: कथकली भी केरल का शास्त्रीय नृत्य है।',
+    solutionEn: 'Simple understanding: Mohiniyattam of Kerala is associated with the graceful, expressive Lasya style. Extra fact: Kathakali is also a classical dance of Kerala.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -563,6 +639,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Mars', 'Jupiter', 'Venus', 'Saturn'],
     correctIndex: 2,
     solution: 'सरल समझ: शुक्र शाम को पश्चिम और सुबह पूर्व में चमकीला दिखता है, इसलिए इसे सांझ का तारा व भोर का तारा कहते हैं। अतिरिक्त तथ्य: यह पूर्व से पश्चिम दिशा में घूमता है।',
+    solutionEn: 'Simple understanding: Venus shines brightly in the west in the evening and in the east in the morning, so it is called the evening star and the morning star. Extra fact: It rotates from east to west.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -577,6 +654,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['More than 183 days', 'Eight months', 'Less than 183 days', '83 days'],
     correctIndex: 2,
     solution: 'सरल समझ: जनगणना के अनुसार साल में 183 दिन से कम काम करने वाला व्यक्ति \'सीमांत श्रमिक\' कहलाता है। अतिरिक्त तथ्य: 183 दिन या अधिक काम करने वाला मुख्य श्रमिक होता है।',
+    solutionEn: 'Simple understanding: As per the Census, a person who works for less than 183 days in a year is called a \'marginal worker\'. Extra fact: A person who works 183 days or more is a main worker.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -591,6 +669,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Act of 1909', 'Act of 1919', 'Government of India Act, 1935', 'Charter Act of 1813'],
     correctIndex: 2,
     solution: 'सरल समझ: भारत सरकार अधिनियम, 1935 ने प्रांतों में द्वैध शासन समाप्त कर प्रांतीय स्वायत्तता दी। अतिरिक्त तथ्य: इसी अधिनियम से अखिल भारतीय संघ की परिकल्पना की गई थी।',
+    solutionEn: 'Simple understanding: The Government of India Act, 1935 abolished dyarchy in the provinces and gave provincial autonomy. Extra fact: The idea of an All-India Federation was also proposed through this Act.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -605,6 +684,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['12 grams', '120 grams', '1.2 grams', '0.12 grams'],
     correctIndex: 0,
     solution: 'सरल समझ: कार्बन-12 के 1 मोल परमाणुओं का द्रव्यमान 12 ग्राम होता है। अतिरिक्त तथ्य: मोलर द्रव्यमान ग्राम प्रति मोल में व्यक्त होता है।',
+    solutionEn: 'Simple understanding: The mass of 1 mole of carbon-12 atoms is 12 grams. Extra fact: Molar mass is expressed in grams per mole.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -619,6 +699,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Drag', 'Buoyancy', 'Upthrust', 'Convection'],
     correctIndex: 0,
     solution: 'सरल समझ: तरल/द्रव के भीतर गति करने पर लगने वाला घर्षण बल \'अवरोध\' (Drag) कहलाता है। अतिरिक्त तथ्य: धारा-रेखित आकार इसे कम करता है।',
+    solutionEn: 'Simple understanding: The frictional force acting on an object moving through a fluid/liquid is called \'drag\'. Extra fact: A streamlined shape reduces it.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -633,6 +714,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Golgi body', 'Mitochondria', 'Ribosome', 'Lysosome'],
     correctIndex: 1,
     solution: 'सरल समझ: माइटोकॉन्ड्रिया ATP के रूप में ऊर्जा बनाता है, इसलिए इसे पावर हाउस कहते हैं। अतिरिक्त तथ्य: इसमें स्वयं का DNA होता है।',
+    solutionEn: 'Simple understanding: Mitochondria produce energy in the form of ATP, so they are called the powerhouse of the cell. Extra fact: They have their own DNA.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -647,6 +729,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['21 March', '23 September', '5 June', '25 May'],
     correctIndex: 2,
     solution: 'सरल समझ: प्रतिवर्ष 5 जून को विश्व पर्यावरण दिवस मनाया जाता है। अतिरिक्त तथ्य: इसकी शुरुआत 1972 के स्टॉकहोम सम्मेलन से जुड़ी है।',
+    solutionEn: 'Simple understanding: World Environment Day is celebrated every year on 5 June. Extra fact: Its beginning is linked to the 1972 Stockholm Conference.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -661,6 +744,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['1954', '1969', '1961', '1964'],
     correctIndex: 3,
     solution: 'सरल समझ: राष्ट्रीय कथक नृत्य संस्थान की स्थापना 1964 में नई दिल्ली में हुई। अतिरिक्त तथ्य: बिरजू महाराज इसके प्रसिद्ध कलाकारों में रहे हैं।',
+    solutionEn: 'Simple understanding: The National Institute of Kathak Dance was established in New Delhi in 1964. Extra fact: Birju Maharaj was among its famous artists.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -675,6 +759,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Mercury', 'Venus', 'Mars', 'Pluto'],
     correctIndex: 1,
     solution: 'सरल समझ: आकार और द्रव्यमान में शुक्र लगभग पृथ्वी के समान है, इसलिए इसे पृथ्वी की जुड़वाँ बहन कहते हैं। अतिरिक्त तथ्य: CO₂ की अधिकता के कारण यह सबसे गर्म ग्रह है।',
+    solutionEn: 'Simple understanding: Venus is almost similar to the Earth in size and mass, so it is called Earth\'s twin sister. Extra fact: It is the hottest planet because of its abundant CO₂.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -689,6 +774,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Consumer durable', 'Capital good', 'Intermediate good', 'Final good'],
     correctIndex: 2,
     solution: 'सरल समझ: मध्यवर्ती वस्तुएँ आगे के उत्पादन में कच्चे/अर्ध-तैयार माल के रूप में इस्तेमाल होती हैं। अतिरिक्त तथ्य: अंतिम माल सीधे उपभोग या पूँजी निर्माण के लिए तैयार होता है।',
+    solutionEn: 'Simple understanding: Intermediate goods are used as raw/semi-finished material in further production. Extra fact: Final goods are ready for direct consumption or capital formation.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -703,6 +789,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Asserted Parliament\'s right to legislate for India', 'Separated legislature from executive', 'Separated judiciary from executive', 'Centralized law making'],
     correctIndex: 0,
     solution: 'सरल समझ: 1773 के रेगुलेटिंग एक्ट ने कंपनी के शासन पर ब्रिटिश संसद के नियंत्रण की शुरुआत की। अतिरिक्त तथ्य: इसी के तहत 1774 में कलकत्ता में सर्वोच्च न्यायालय बना।',
+    solutionEn: 'Simple understanding: The Regulating Act of 1773 began British Parliament\'s control over the Company\'s rule. Extra fact: Under it, the Supreme Court was set up at Calcutta in 1774.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -717,6 +804,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Proton', 'Positively charged helium ion', 'Negatively charged helium ion', 'Alpha particle'],
     correctIndex: 1,
     solution: 'सरल समझ: इलेक्ट्रॉन त्यागने पर परमाणु पर धन आवेश आता है, जिससे धनावेशित हीलियम आयन बनता है। अतिरिक्त तथ्य: आयन आवेशित परमाणु या समूह होते हैं।',
+    solutionEn: 'Simple understanding: When an atom loses an electron, it gains a positive charge, forming a positively charged helium ion. Extra fact: Ions are charged atoms or groups of atoms.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -731,6 +819,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['m s⁻¹', 'm s⁻²', 'm s', 'm s'],
     correctIndex: 1,
     solution: 'सरल समझ: वेग परिवर्तन प्रति सेकंड को त्वरण कहते हैं, जिसका SI मात्रक m/s² (m s⁻²) है। अतिरिक्त तथ्य: यह सदिश राशि है।',
+    solutionEn: 'Simple understanding: The change in velocity per second is called acceleration, whose SI unit is m/s² (m s⁻²). Extra fact: It is a vector quantity.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -745,6 +834,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Cellulose', 'Glucose', 'Fructose', 'Sucrose'],
     correctIndex: 0,
     solution: 'सरल समझ: पादप कोशिका भित्ति मुख्यतः सेल्यूलोज से बनी होती है। अतिरिक्त तथ्य: यह कोशिका को संरचनात्मक मजबूती देती है।',
+    solutionEn: 'Simple understanding: The plant cell wall is mainly made of cellulose. Extra fact: It gives structural strength to the cell.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -759,6 +849,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Atmospheric warming due to greenhouse gases', 'Vegetable production at high temp', 'Crops in glasshouse', 'None'],
     correctIndex: 0,
     solution: 'सरल समझ: ग्रीनहाउस गैसों के कारण ऊष्मा रुकने से पृथ्वी का तापमान बढ़ना हरित गृह प्रभाव है। अतिरिक्त तथ्य: CO₂ और मीथेन प्रमुख ग्रीनहाउस गैसें हैं।',
+    solutionEn: 'Simple understanding: The rise in Earth\'s temperature due to heat trapped by greenhouse gases is the greenhouse effect. Extra fact: CO₂ and methane are the main greenhouse gases.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -773,6 +864,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Kerala', 'Uttar Pradesh', 'Manipur', 'Assam'],
     correctIndex: 0,
     solution: 'सरल समझ: कथकली केरल का शास्त्रीय नृत्य है। अतिरिक्त तथ्य: इसमें चेहरे के भाव व हस्त मुद्राएँ प्रमुख होती हैं।',
+    solutionEn: 'Simple understanding: Kathakali is the classical dance of Kerala. Extra fact: Facial expressions and hand gestures (mudras) are its main features.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -787,6 +879,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['21 June and 23 September', '21 March and 21 June', '21 March and 23 September', '23 September and 22 December'],
     correctIndex: 2,
     solution: 'सरल समझ: 21 मार्च और 23 सितंबर को सूर्य विषुवत रेखा पर सीधा चमकता है और दिन-रात बराबर होते हैं। अतिरिक्त तथ्य: 21 मार्च को बसंत विषुव और 23 सितंबर को शरद विषुव कहते हैं।',
+    solutionEn: 'Simple understanding: On 21 March and 23 September the Sun shines directly over the equator and day and night are equal. Extra fact: 21 March is called the spring (vernal) equinox and 23 September the autumn equinox.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -801,6 +894,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['1 January 2015', '2 January 2017', '3 January 2012', '4 January 2013'],
     correctIndex: 0,
     solution: 'सरल समझ: भारत में राष्ट्रीय लेखा मानकों के अद्यतन के अंतर्गत जनवरी 2015 में GVA की अवधारणा अपनाई गई। अतिरिक्त तथ्य: GVA उत्पादन क्षेत्र में जोड़े गए मूल्य को दर्शाता है।',
+    solutionEn: 'Simple understanding: In India, the concept of GVA was adopted in January 2015 as part of the update of the national accounts standards. Extra fact: GVA shows the value added in the production sector.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -815,6 +909,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Charter Act 1813', 'Charter Act 1833', 'Act 1909', 'Act 1919'],
     correctIndex: 1,
     solution: 'सरल समझ: 1833 के चार्टर अधिनियम से बंगाल का गवर्नर-जनरल भारत का गवर्नर-जनरल कहलाया। अतिरिक्त तथ्य: लॉर्ड विलियम बैंटिक भारत के प्रथम गवर्नर-जनरल थे।',
+    solutionEn: 'Simple understanding: By the Charter Act of 1833, the Governor-General of Bengal became the Governor-General of India. Extra fact: Lord William Bentinck was the first Governor-General of India.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -829,6 +924,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Gaining electrons', 'Losing electrons', 'Gaining protons', 'Losing protons'],
     correctIndex: 1,
     solution: 'सरल समझ: परमाणु द्वारा इलेक्ट्रॉन त्यागने से प्रोटॉन अधिक हो जाते हैं और धनायन बनता है। अतिरिक्त तथ्य: इलेक्ट्रॉन लेने से ऋणायन बनता है।',
+    solutionEn: 'Simple understanding: When an atom loses electrons, protons exceed electrons and a cation is formed. Extra fact: Gaining electrons forms an anion.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -843,6 +939,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Newton\'s first law', 'Second law', 'Third law', 'None'],
     correctIndex: 0,
     solution: 'सरल समझ: न्यूटन का प्रथम नियम जड़त्व का नियम है। अतिरिक्त तथ्य: यह बाहरी बल न होने पर अवस्था की स्थिरता बताता है।',
+    solutionEn: 'Simple understanding: Newton\'s first law is the law of inertia. Extra fact: It states that a body keeps its state of rest or motion when no external force acts.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -857,6 +954,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Robert Hooke', 'Robert Brown', 'J. E. Purkinje', 'M. Schleiden'],
     correctIndex: 2,
     solution: 'सरल समझ: कोशिका के जीवित तरल पदार्थ को \'जीवद्रव्य\' नाम पुरकिंजे ने दिया। अतिरिक्त तथ्य: इसमें कोशिका द्रव्य व केंद्रक द्रव्य आते हैं।',
+    solutionEn: 'Simple understanding: The living fluid of the cell was named \'protoplasm\' by Purkinje. Extra fact: It includes the cytoplasm and the nucleoplasm.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -871,6 +969,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Mesosphere', 'Troposphere', 'Stratosphere', 'Thermosphere'],
     correctIndex: 2,
     solution: 'सरल समझ: ओजोन परत समताप मंडल (Stratosphere) में स्थित है और UV किरणों को रोकती है। अतिरिक्त तथ्य: विश्व ओजोन दिवस 16 सितंबर को मनाया जाता है।',
+    solutionEn: 'Simple understanding: The ozone layer lies in the stratosphere and blocks UV rays. Extra fact: World Ozone Day is observed on 16 September.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -885,6 +984,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Rabindranath Tagore, 1901', 'Rabindranath Tagore, 1905', 'Debendranath Tagore, 1915', 'Mahatma Gandhi, 1910'],
     correctIndex: 0,
     solution: 'सरल समझ: रवीन्द्रनाथ टैगोर ने 1901 में पश्चिम बंगाल में शांतिनिकेतन की स्थापना की। अतिरिक्त तथ्य: यह यूनेस्को विश्व धरोहर स्थल है।',
+    solutionEn: 'Simple understanding: Rabindranath Tagore founded Santiniketan in West Bengal in 1901. Extra fact: It is a UNESCO World Heritage Site.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -899,6 +999,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['21', '23', '27', '25'],
     correctIndex: 2,
     solution: 'सरल समझ: चंद्रमा लगभग 27 दिन (27 दिन 7 घंटे 43 मिनट) में पृथ्वी की परिक्रमा पूरी करता है। अतिरिक्त तथ्य: इसका गुरुत्वाकर्षण पृथ्वी के गुरुत्वाकर्षण का लगभग 1/6 भाग है।',
+    solutionEn: 'Simple understanding: The Moon completes one revolution around the Earth in about 27 days (27 days 7 hours 43 minutes). Extra fact: Its gravity is about 1/6 of Earth\'s gravity.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -913,6 +1014,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Sum of all investments', 'Gross capital investment - indirect tax', 'Gross capital investment - depreciation', 'Gross investment + depreciation'],
     correctIndex: 2,
     solution: 'सरल समझ: कुल निवेश में से मूल्यह्रास (घिसावट) घटाने पर शुद्ध निवेश प्राप्त होता है। अतिरिक्त तथ्य: शुद्ध निवेश से पूँजी स्टॉक में वास्तविक वृद्धि का पता चलता है।',
+    solutionEn: 'Simple understanding: Subtracting depreciation (wear and tear) from gross investment gives net investment. Extra fact: Net investment shows the actual increase in the capital stock.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -927,6 +1029,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Indian Councils Act, 1909', 'Act 1919', 'Act 1861', 'Act 1862'],
     correctIndex: 0,
     solution: 'सरल समझ: 1909 के मार्ले-मिंटो सुधार अधिनियम द्वारा मुसलमानों के लिए पृथक निर्वाचन क्षेत्र शुरू किया गया। अतिरिक्त तथ्य: इसे भारतीय परिषद अधिनियम, 1909 कहते हैं।',
+    solutionEn: 'Simple understanding: The Morley-Minto Reforms Act of 1909 introduced separate electorates for Muslims. Extra fact: It is called the Indian Councils Act, 1909.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -941,6 +1044,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Different Z & A', 'Different Z & same A', 'Same Z but different A', 'Same Z & same A'],
     correctIndex: 2,
     solution: 'सरल समझ: समस्थानिकों का परमाणु क्रमांक समान और परमाणु द्रव्यमान भिन्न होता है। अतिरिक्त तथ्य: न्यूट्रॉनों की संख्या अलग होने से द्रव्यमान बदलता है।',
+    solutionEn: 'Simple understanding: Isotopes have the same atomic number but different mass numbers. Extra fact: The mass changes because the number of neutrons differs.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -955,6 +1059,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Remains same', 'Decreases', 'Increases', 'None'],
     correctIndex: 2,
     solution: 'सरल समझ: ध्रुवों की ओर जाने पर गुरुत्वीय त्वरण \'g\' का मान बढ़ता है। अतिरिक्त तथ्य: ध्रुवों पर g अधिकतम और विषुवत रेखा पर न्यूनतम होता है।',
+    solutionEn: 'Simple understanding: The value of acceleration due to gravity \'g\' increases as we move towards the poles. Extra fact: g is maximum at the poles and minimum at the equator.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -969,6 +1074,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Golgi apparatus', 'Cytoplasm', 'Chloroplast', 'Protoplasm'],
     correctIndex: 1,
     solution: 'सरल समझ: ग्लाइकोलाइसिस में ग्लूकोज का पायरुवेट में विखंडन कोशिकाद्रव्य में होता है। अतिरिक्त तथ्य: यह श्वसन का पहला चरण है।',
+    solutionEn: 'Simple understanding: In glycolysis, glucose is broken down into pyruvate in the cytoplasm. Extra fact: It is the first stage of respiration.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -983,6 +1089,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Preventing ozone depletion', 'Global warming', 'Acid rain', 'Photochemical smog'],
     correctIndex: 0,
     solution: 'सरल समझ: मॉन्ट्रियल प्रोटोकॉल ओजोन परत को नुकसान पहुँचाने वाले पदार्थों को नियंत्रित करने से जुड़ा है। अतिरिक्त तथ्य: यह 16 सितंबर 1987 को अपनाया गया था।',
+    solutionEn: 'Simple understanding: The Montreal Protocol is related to controlling substances that damage the ozone layer. Extra fact: It was adopted on 16 September 1987.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -997,6 +1104,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Mohiniyattam', 'Bharatanatyam', 'Odissi', 'Sattriya'],
     correctIndex: 1,
     solution: 'सरल समझ: यामिनी कृष्णमूर्ति भरतनाट्यम और कुचिपुड़ी की प्रसिद्ध नृत्यांगना हैं। अतिरिक्त तथ्य: उन्हें पद्म विभूषण मिल चुका है।',
+    solutionEn: 'Simple understanding: Yamini Krishnamurthy is a famous dancer of Bharatanatyam and Kuchipudi. Extra fact: She has received the Padma Vibhushan.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1011,6 +1119,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Africa', 'Asia', 'North America', 'South America'],
     correctIndex: 0,
     solution: 'सरल समझ: अफ्रीका महाद्वीप से विषुवत रेखा, कर्क रेखा और मकर रेखा—तीनों गुजरती हैं। अतिरिक्त तथ्य: यह विश्व का दूसरा सबसे बड़ा महाद्वीप है।',
+    solutionEn: 'Simple understanding: The Equator, the Tropic of Cancer and the Tropic of Capricorn all pass through the continent of Africa. Extra fact: It is the second largest continent in the world.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1025,6 +1134,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Subsidy', 'Net factor income from abroad', 'Depreciation', 'Net indirect taxes'],
     correctIndex: 2,
     solution: 'सरल समझ: GDP में से मूल्यह्रास (Depreciation) घटाने पर NDP (शुद्ध घरेलू उत्पाद) मिलता है। अतिरिक्त तथ्य: NDP = GDP - मूल्यह्रास।',
+    solutionEn: 'Simple understanding: Subtracting depreciation from GDP gives NDP (Net Domestic Product). Extra fact: NDP = GDP − Depreciation.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1039,6 +1149,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['End use of religion', 'End untouchability', 'No suspension of liberty', 'Basic Structure doctrine'],
     correctIndex: 3,
     solution: 'सरल समझ: केशवानंद भारती वाद (1973) ने \'मूल ढाँचे\' का सिद्धांत दिया कि संशोधन से मूल ढाँचा नहीं बदल सकता। अतिरिक्त तथ्य: इसमें 13 न्यायाधीशों की पीठ बैठी थी।',
+    solutionEn: 'Simple understanding: The Kesavananda Bharati case (1973) gave the \'basic structure\' doctrine, that an amendment cannot alter the basic structure. Extra fact: A bench of 13 judges heard the case.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1053,6 +1164,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Hund rule', 'No two electrons have identical 4 quantum numbers', 'Uncertainty principle', 'Avogadro law'],
     correctIndex: 1,
     solution: 'सरल समझ: एक ही परमाणु के दो इलेक्ट्रॉनों की चारों क्वांटम संख्याएँ समान नहीं हो सकतीं। अतिरिक्त तथ्य: चक्रण क्वांटम संख्या विपरीत (+1/2 व -1/2) होती है।',
+    solutionEn: 'Simple understanding: No two electrons in the same atom can have all four quantum numbers the same (Pauli exclusion principle). Extra fact: The spin quantum numbers are opposite (+1/2 and −1/2).',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1067,6 +1179,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Gravitational force', 'Electrostatic force', 'Magnetic force', 'Nuclear force'],
     correctIndex: 0,
     solution: 'सरल समझ: प्रकृति के मूल बलों में गुरुत्वाकर्षण बल सबसे कमजोर है। अतिरिक्त तथ्य: प्रबल नाभिकीय बल सबसे मजबूत होता है।',
+    solutionEn: 'Simple understanding: Among the fundamental forces of nature, the gravitational force is the weakest. Extra fact: The strong nuclear force is the strongest.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1081,6 +1194,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Phospholipid', 'Lipoprotein', 'Protein', 'Phosphoprotein'],
     correctIndex: 0,
     solution: 'सरल समझ: प्लाज्मा झिल्ली मुख्यतः फॉस्फोलिपिड द्विपरत से बनी होती है। अतिरिक्त तथ्य: यह अर्धपारगम्य होती है।',
+    solutionEn: 'Simple understanding: The plasma membrane is mainly made of a phospholipid bilayer. Extra fact: It is semi-permeable.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1095,6 +1209,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Dhanbad', 'Nagpur', 'New Delhi', 'Chennai'],
     correctIndex: 1,
     solution: 'सरल समझ: राष्ट्रीय पर्यावरण अभियांत्रिकी शोध संस्थान (NEERI) नागपुर में स्थित है। अतिरिक्त तथ्य: इसकी स्थापना 1958 में हुई थी।',
+    solutionEn: 'Simple understanding: The National Environmental Engineering Research Institute (NEERI) is located in Nagpur. Extra fact: It was established in 1958.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1109,6 +1224,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Alarmel Valli', 'Mrinalini Sarabhai', 'Yamini Krishnamurthy', 'Rukmini Devi Arundale'],
     correctIndex: 3,
     solution: 'सरल समझ: रुक्मिणी देवी अरुंडेल ने 1936 में चेन्नई में कलाक्षेत्र फाउंडेशन की स्थापना की। अतिरिक्त तथ्य: वे भरतनाट्यम से जुड़ी थीं।',
+    solutionEn: 'Simple understanding: Rukmini Devi Arundale founded the Kalakshetra Foundation in Chennai in 1936. Extra fact: She was associated with Bharatanatyam.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1123,6 +1239,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Spiral galaxy', 'Electrical galaxy', 'Irregular galaxy', 'Elliptical galaxy'],
     correctIndex: 0,
     solution: 'सरल समझ: हमारी आकाशगंगा (मंदाकिनी या दुग्ध मेखला) सर्पिलाकार (Spiral) आकार की है और इसमें अरबों तारे हैं। अतिरिक्त तथ्य: एंड्रोमेडा हमारी आकाशगंगा के सबसे निकट की बड़ी आकाशगंगा है।',
+    solutionEn: 'Simple understanding: Our galaxy (the Milky Way) is spiral in shape and contains billions of stars. Extra fact: Andromeda is the nearest large galaxy to the Milky Way.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1137,6 +1254,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Arunachal Pradesh', 'Himachal Pradesh', 'Uttar Pradesh', 'Andhra Pradesh'],
     correctIndex: 1,
     solution: 'सरल समझ: जनगणना 2011 के अनुसार ग्रामीण भारत में महिला कार्यबल भागीदारी दर हिमाचल प्रदेश में सर्वाधिक रही। अतिरिक्त तथ्य: 2011 की जनगणना भारत की 15वीं जनगणना थी।',
+    solutionEn: 'Simple understanding: As per Census 2011, Himachal Pradesh had the highest female workforce participation rate in rural India. Extra fact: The 2011 Census was India\'s 15th census.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1151,6 +1269,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['British Constitution', 'Government of India Act, 1935', 'Irish Constitution', 'Japanese Constitution'],
     correctIndex: 1,
     solution: 'सरल समझ: संविधान में आपातकालीन प्रावधानों की पृष्ठभूमि भारत सरकार अधिनियम, 1935 से जुड़ी है। अतिरिक्त तथ्य: आपातकाल के दौरान मूल अधिकारों के निलंबन पर जर्मनी के वाइमर संविधान का प्रभाव भी देखा जाता है।',
+    solutionEn: 'Simple understanding: The background of the emergency provisions in the Constitution is linked to the Government of India Act, 1935. Extra fact: The suspension of Fundamental Rights during an emergency is also seen as influenced by Germany\'s Weimar Constitution.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1165,6 +1284,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Avogadro', 'Dalton', 'Newton', 'Pascal'],
     correctIndex: 1,
     solution: 'सरल समझ: जॉन डाल्टन ने परमाणु सिद्धांत दिया कि पदार्थ सूक्ष्म परमाणुओं से बना है। अतिरिक्त तथ्य: डाल्टन के अनुसार परमाणु अविभाज्य कण हैं।',
+    solutionEn: 'Simple understanding: John Dalton gave the atomic theory that matter is made of tiny atoms. Extra fact: According to Dalton, atoms are indivisible particles.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1179,6 +1299,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Rectilinear', 'Curvilinear', 'Periodic', 'Oscillatory'],
     correctIndex: 1,
     solution: 'सरल समझ: भाला वक्र/परवलयाकार पथ पर चलता है, इसलिए यह वक्र्रीय गति का उदाहरण है। अतिरिक्त तथ्य: इसे प्रक्षेप्य गति भी कहते हैं।',
+    solutionEn: 'Simple understanding: A javelin moves along a curved/parabolic path, so it is an example of curvilinear motion. Extra fact: This is also called projectile motion.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1193,6 +1314,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Thallophyta', 'Bryophyta', 'Pteridophyta', 'None'],
     correctIndex: 0,
     solution: 'सरल समझ: थैलोफाइटा (जैसे शैवाल) मुख्यतः जलीय होते हैं और इनका शरीर जड़-तने-पत्ती में बँटा नहीं होता। अतिरिक्त तथ्य: इनमें क्लोरोफिल पाया जाता है।',
+    solutionEn: 'Simple understanding: Thallophyta (such as algae) are mainly aquatic, and their body is not differentiated into root, stem and leaf. Extra fact: They contain chlorophyll.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1207,6 +1329,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Biotic components', 'Landform components', 'Abiotic components', 'All of the above'],
     correctIndex: 3,
     solution: 'सरल समझ: जैविक और अजैविक सभी घटकों से मिलकर पर्यावरण बनता है। अतिरिक्त तथ्य: सजीव जैविक और हवा-पानी-मिट्टी अजैविक घटक हैं।',
+    solutionEn: 'Simple understanding: The environment is made up of all biotic and abiotic components together. Extra fact: Living things are biotic components, while air, water and soil are abiotic components.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1221,6 +1344,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Manipur', 'Madhya Pradesh', 'Tamil Nadu', 'Andhra Pradesh'],
     correctIndex: 3,
     solution: 'सरल समझ: कुचिपुड़ी आंध्र प्रदेश का शास्त्रीय नृत्य है। अतिरिक्त तथ्य: भारत में 8 शास्त्रीय नृत्य मान्यता प्राप्त हैं।',
+    solutionEn: 'Simple understanding: Kuchipudi is the classical dance of Andhra Pradesh. Extra fact: 8 classical dances are recognised in India.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1235,6 +1359,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Chandrasekhar limit', 'Eddington limit', 'Hoyle limit', 'Fowler limit'],
     correctIndex: 0,
     solution: 'सरल समझ: सुब्रह्मण्यम चंद्रशेखर ने 1.44 सौर द्रव्यमान की वह सीमा बताई जिसके ऊपर के तारे श्वेत वामन न रहकर न्यूट्रॉन तारे या ब्लैक होल बनते हैं; इसे चंद्रशेखर सीमा कहते हैं। अतिरिक्त तथ्य: इस योगदान के लिए उन्हें नोबेल पुरस्कार मिला।',
+    solutionEn: 'Simple understanding: Subrahmanyan Chandrasekhar gave the limit of 1.44 solar masses above which stars no longer remain white dwarfs but become neutron stars or black holes; this is called the Chandrasekhar limit. Extra fact: He received the Nobel Prize for this contribution.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1249,6 +1374,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Monopoly', 'Oligopoly', 'Monopsony', 'Perfect competition'],
     correctIndex: 2,
     solution: 'सरल समझ: जहाँ कई विक्रेता हों और खरीदने वाला एक ही प्रमुख क्रेता हो, उसे \'एकक्रेता बाजार\' (Monopsony) कहते हैं। अतिरिक्त तथ्य: एक विक्रेता होने पर एकाधिकार (Monopoly) होता है।',
+    solutionEn: 'Simple understanding: A market with many sellers but only one major buyer is called a \'Monopsony\'. Extra fact: When there is only one seller, it is a Monopoly.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1263,6 +1389,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Year 1935', 'Year 1937', 'Year 1936', 'Year 1938'],
     correctIndex: 1,
     solution: 'सरल समझ: भारत सरकार अधिनियम, 1935 के तहत वर्ष 1937 में पहली बार प्रांतों में चुनाव हुए। अतिरिक्त तथ्य: इन चुनावों के बाद प्रांतों में लोकप्रिय सरकारें बनीं।',
+    solutionEn: 'Simple understanding: Under the Government of India Act, 1935, elections were held in the provinces for the first time in 1937. Extra fact: Popular governments were formed in the provinces after these elections.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1277,6 +1404,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['6.012×10²³', '6.022×10²³', '6.032×10²³', '6.020×10²³'],
     correctIndex: 1,
     solution: 'सरल समझ: किसी पदार्थ के 1 मोल में कणों की संख्या लगभग 6.022 × 10²³ होती है। अतिरिक्त तथ्य: इसे Nₐ से दर्शाते हैं।',
+    solutionEn: 'Simple understanding: The number of particles in 1 mole of a substance is about 6.022 × 10²³. Extra fact: It is denoted by Nₐ.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1291,6 +1419,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Sum of bodies', 'Sum of forces', 'Difference of bodies', 'Difference of magnitude of forces'],
     correctIndex: 3,
     solution: 'सरल समझ: विपरीत दिशाओं में कार्य करने वाले बलों का परिणामी उनके परिमाणों के अंतर के बराबर होता है। अतिरिक्त तथ्य: समान दिशा में होने पर बल जुड़ जाते हैं।',
+    solutionEn: 'Simple understanding: The resultant of forces acting in opposite directions equals the difference of their magnitudes. Extra fact: Forces add up when they act in the same direction.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1305,6 +1434,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['William Paley', 'Charles Darwin', 'Carl Woese', 'Robert Whittaker'],
     correctIndex: 3,
     solution: 'सरल समझ: आर. एच. व्हिटेकर ने 1969 में पाँच जगत वर्गीकरण दिया। अतिरिक्त तथ्य: ये मोनेरा, प्रोटिस्टा, कवक, पादप और जन्तु हैं।',
+    solutionEn: 'Simple understanding: R. H. Whittaker gave the five-kingdom classification in 1969. Extra fact: The kingdoms are Monera, Protista, Fungi, Plantae and Animalia.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1319,6 +1449,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['First climate report', 'Our Common Future', 'Second climate report', 'Fifth assessment'],
     correctIndex: 1,
     solution: 'सरल समझ: 1987 की \'अवर कॉमन फ्यूचर\' (ब्रंटलैंड रिपोर्ट) में धारणीय विकास की अवधारणा प्रमुखता से आई। अतिरिक्त तथ्य: इसका अर्थ भविष्य की पीढ़ियों का ध्यान रखते हुए विकास करना है।',
+    solutionEn: 'Simple understanding: The concept of sustainable development came into prominence in the 1987 report \'Our Common Future\' (Brundtland Report). Extra fact: It means development that takes care of future generations.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1333,6 +1464,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Banaras', 'Jaipur', 'Lucknow', 'Raigarh'],
     correctIndex: 2,
     solution: 'सरल समझ: ईश्वरी प्रसाद को कथक के लखनऊ घराने की शुरुआत से जोड़ा जाता है। अतिरिक्त तथ्य: कथक उत्तर भारत का शास्त्रीय नृत्य है।',
+    solutionEn: 'Simple understanding: Ishwari Prasad is associated with the beginning of the Lucknow gharana of Kathak. Extra fact: Kathak is a classical dance of North India.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1347,6 +1479,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Earth and Jupiter', 'Jupiter and Saturn', 'Saturn and Earth', 'Saturn and Uranus'],
     correctIndex: 1,
     solution: 'सरल समझ: सूर्य से ग्रहों का क्रम बुध, शुक्र, पृथ्वी, मंगल, बृहस्पति, शनि, अरुण (यूरेनस) और वरुण है; इसलिए मंगल और यूरेनस के बीच बृहस्पति और शनि आते हैं। अतिरिक्त तथ्य: बृहस्पति सबसे बड़ा ग्रह है और शनि के चारों ओर वलय हैं।',
+    solutionEn: 'Simple understanding: The order of planets from the Sun is Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune; so Jupiter and Saturn lie between Mars and Uranus. Extra fact: Jupiter is the largest planet and Saturn has rings around it.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1361,6 +1494,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Perfect competition', 'Monopoly', 'Oligopoly', 'Monopolistic competition'],
     correctIndex: 2,
     solution: 'सरल समझ: जब बाजार में कुछ ही बड़ी फर्मों का दबदबा हो, तो उसे \'अल्पाधिकार\' (Oligopoly) कहते हैं। अतिरिक्त तथ्य: इसमें फर्मों के बीच कीमत व उत्पाद रणनीति पर कड़ी नजर रहती है।',
+    solutionEn: 'Simple understanding: When a few large firms dominate the market, it is called an \'Oligopoly\'. Extra fact: In it, firms closely watch each other\'s price and product strategies.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1375,6 +1509,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Unitary', 'Parliamentary', 'Monarchical', 'Presidential'],
     correctIndex: 1,
     solution: 'सरल समझ: भारत में संसदीय शासन प्रणाली है, जहाँ कार्यपालिका विधायिका के प्रति उत्तरदायी होती है। अतिरिक्त तथ्य: भारत एक गणराज्य भी है।',
+    solutionEn: 'Simple understanding: India has a parliamentary system of government, where the executive is accountable to the legislature. Extra fact: India is also a republic.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1389,6 +1524,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['10⁻¹⁰ cm', '10⁻¹³ cm', '10⁻¹⁵ cm', '10⁻⁸ cm'],
     correctIndex: 1,
     solution: 'सरल समझ: नाभिक की त्रिज्या लगभग 10⁻¹³ सेमी (10⁻¹⁵ मीटर) होती है। अतिरिक्त तथ्य: परमाणु की त्रिज्या नाभिक से बहुत बड़ी होती है।',
+    solutionEn: 'Simple understanding: The radius of a nucleus is about 10⁻¹³ cm (10⁻¹⁵ m). Extra fact: The radius of an atom is much larger than that of its nucleus.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1403,6 +1539,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Volume', 'Area', 'Density', 'Mass'],
     correctIndex: 1,
     solution: 'सरल समझ: दाब = प्रणोद (बल) ÷ क्षेत्रफल। अतिरिक्त तथ्य: दाब का SI मात्रक पास्कल (Pa) है।',
+    solutionEn: 'Simple understanding: Pressure = Thrust (force) ÷ Area. Extra fact: The SI unit of pressure is the pascal (Pa).',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1417,6 +1554,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Meristematic', 'Sclerenchyma', 'Parenchyma', 'Collenchyma'],
     correctIndex: 3,
     solution: 'सरल समझ: कोलेन्काइमा ऊतक पौधों के अंगों को लचीलापन और सहारा देता है। अतिरिक्त तथ्य: यह जीवित कोशिकाओं से बना होता है।',
+    solutionEn: 'Simple understanding: Collenchyma tissue gives flexibility and support to plant organs. Extra fact: It is made of living cells.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1431,6 +1569,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Year 1980', 'Year 1986', 'Year 1992', 'Year 1994'],
     correctIndex: 1,
     solution: 'सरल समझ: भारत में पर्यावरण (संरक्षण) अधिनियम 1986 में पारित हुआ। अतिरिक्त तथ्य: इसे छाता विधान भी कहा जाता है।',
+    solutionEn: 'Simple understanding: The Environment (Protection) Act was passed in India in 1986. Extra fact: It is also called an umbrella legislation.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1445,6 +1584,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Manipur', 'Bihar', 'Karnataka', 'Tamil Nadu'],
     correctIndex: 3,
     solution: 'सरल समझ: भरतनाट्यम तमिलनाडु का प्रसिद्ध शास्त्रीय नृत्य है। अतिरिक्त तथ्य: इसे दासीअट्टम भी कहा जाता था।',
+    solutionEn: 'Simple understanding: Bharatanatyam is the famous classical dance of Tamil Nadu. Extra fact: It was earlier also known as Dasiattam.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1459,6 +1599,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Ionization', 'Nuclear fusion', 'Nuclear fission', 'Oxidation'],
     correctIndex: 1,
     solution: 'सरल समझ: सूर्य के केंद्र में हाइड्रोजन नाभिक जुड़कर हीलियम बनाते हैं, जिसे \'नाभिकीय संलयन\' कहते हैं और इसी से ऊर्जा निकलती है। अतिरिक्त तथ्य: सूर्य का प्रकाश पृथ्वी तक आने में लगभग 8 मिनट 20 सेकंड लगता है।',
+    solutionEn: 'Simple understanding: At the Sun\'s core, hydrogen nuclei fuse to form helium, which is called \'nuclear fusion\', and energy is released from it. Extra fact: Sunlight takes about 8 minutes 20 seconds to reach the Earth.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1473,6 +1614,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Proportional', 'Inverse', 'No relation', 'Direct'],
     correctIndex: 1,
     solution: 'सरल समझ: ब्याज दर ऊँची होने पर लोग नकद रखने के बजाय बचत/निवेश को प्राथमिकता देते हैं, इसलिए यह \'प्रतिलोम\' (उल्टा) संबंध है। अतिरिक्त तथ्य: यह मौद्रिक अर्थशास्त्र का मूल सिद्धांत है।',
+    solutionEn: 'Simple understanding: When the interest rate is high, people prefer saving/investing over holding cash, so the relationship is \'inverse\'. Extra fact: This is a basic principle of monetary economics.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1487,6 +1629,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['M. V. Pylee', 'Gunnar Myrdal', 'A. V. Dicey', 'K. C. Wheare'],
     correctIndex: 3,
     solution: 'सरल समझ: के. सी. व्हीयर ने भारतीय संविधान को अर्द्धसंघीय (Quasi-federal) कहा था। अतिरिक्त तथ्य: इसमें संघीय और एकात्मक दोनों विशेषताएँ मिलती हैं।',
+    solutionEn: 'Simple understanding: K. C. Wheare called the Indian Constitution quasi-federal. Extra fact: It has both federal and unitary features.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1501,6 +1644,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Translational', 'Rotational', 'Orbital', 'Vibrational'],
     correctIndex: 2,
     solution: 'सरल समझ: इलेक्ट्रॉन नाभिक के चारों ओर निश्चित कक्षाओं में कक्षीय गति करते हैं। अतिरिक्त तथ्य: इलेक्ट्रॉन ऋणावेशित कण है।',
+    solutionEn: 'Simple understanding: Electrons revolve around the nucleus in fixed orbits. Extra fact: The electron is a negatively charged particle.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1515,6 +1659,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Velocity', 'Acceleration', 'Mass', 'Weight'],
     correctIndex: 2,
     solution: 'सरल समझ: किसी वस्तु का जड़त्व उसके द्रव्यमान के समानुपाती होता है। अतिरिक्त तथ्य: अधिक द्रव्यमान का जड़त्व भी अधिक होता है।',
+    solutionEn: 'Simple understanding: The inertia of an object is proportional to its mass. Extra fact: An object with greater mass has greater inertia.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1529,6 +1674,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Onion peel', 'Thin cork slices', 'Pond water', 'None'],
     correctIndex: 1,
     solution: 'सरल समझ: रॉबर्ट हुक ने 1665 में कॉर्क की पतली काट में कोशिकाएँ देखी थीं। अतिरिक्त तथ्य: वे मृत कोशिकाएँ थीं।',
+    solutionEn: 'Simple understanding: Robert Hooke observed cells in a thin slice of cork in 1665. Extra fact: They were dead cells.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1543,6 +1689,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Highest quality', 'Environmentally safe products', 'Exported goods', 'Imported goods'],
     correctIndex: 1,
     solution: 'सरल समझ: इकोमार्क पर्यावरण के अनुकूल/सुरक्षित उत्पादों को दिया जाता है। अतिरिक्त तथ्य: इसे BIS द्वारा 1991 से दिया जा रहा है।',
+    solutionEn: 'Simple understanding: The Ecomark is given to environment-friendly/safe products. Extra fact: It has been awarded by the BIS since 1991.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1557,6 +1704,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Samapadam', 'Lasya style', 'Tribhanga', 'Chowk'],
     correctIndex: 1,
     solution: 'सरल समझ: केरल का मोहिनीअट्टम भावपूर्ण लास्य शैली से जुड़ा है। अतिरिक्त तथ्य: कथकली भी केरल का शास्त्रीय नृत्य है।',
+    solutionEn: 'Simple understanding: Mohiniyattam of Kerala is associated with the graceful, expressive Lasya style. Extra fact: Kathakali is also a classical dance of Kerala.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1571,6 +1719,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Mars', 'Jupiter', 'Venus', 'Saturn'],
     correctIndex: 2,
     solution: 'सरल समझ: शुक्र शाम को पश्चिम और सुबह पूर्व में चमकीला दिखता है, इसलिए इसे सांझ का तारा व भोर का तारा कहते हैं। अतिरिक्त तथ्य: यह पूर्व से पश्चिम दिशा में घूमता है।',
+    solutionEn: 'Simple understanding: Venus shines brightly in the west in the evening and in the east in the morning, so it is called the evening star and the morning star. Extra fact: It rotates from east to west.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1585,6 +1734,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['More than 183 days', 'Eight months', 'Less than 183 days', '83 days'],
     correctIndex: 2,
     solution: 'सरल समझ: जनगणना के अनुसार साल में 183 दिन से कम काम करने वाला व्यक्ति \'सीमांत श्रमिक\' कहलाता है। अतिरिक्त तथ्य: 183 दिन या अधिक काम करने वाला मुख्य श्रमिक होता है।',
+    solutionEn: 'Simple understanding: As per the Census, a person who works for less than 183 days in a year is called a \'marginal worker\'. Extra fact: A person who works 183 days or more is a main worker.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1599,6 +1749,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Act of 1909', 'Act of 1919', 'Government of India Act, 1935', 'Charter Act of 1813'],
     correctIndex: 2,
     solution: 'सरल समझ: भारत सरकार अधिनियम, 1935 ने प्रांतों में द्वैध शासन समाप्त कर प्रांतीय स्वायत्तता दी। अतिरिक्त तथ्य: इसी अधिनियम से अखिल भारतीय संघ की परिकल्पना की गई थी।',
+    solutionEn: 'Simple understanding: The Government of India Act, 1935 abolished dyarchy in the provinces and gave provincial autonomy. Extra fact: The idea of an All-India Federation was also proposed through this Act.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1613,6 +1764,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['12 grams', '120 grams', '1.2 grams', '0.12 grams'],
     correctIndex: 0,
     solution: 'सरल समझ: कार्बन-12 के 1 मोल परमाणुओं का द्रव्यमान 12 ग्राम होता है। अतिरिक्त तथ्य: मोलर द्रव्यमान ग्राम प्रति मोल में व्यक्त होता है।',
+    solutionEn: 'Simple understanding: The mass of 1 mole of carbon-12 atoms is 12 grams. Extra fact: Molar mass is expressed in grams per mole.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1627,6 +1779,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Drag', 'Buoyancy', 'Upthrust', 'Convection'],
     correctIndex: 0,
     solution: 'सरल समझ: तरल/द्रव के भीतर गति करने पर लगने वाला घर्षण बल \'अवरोध\' (Drag) कहलाता है। अतिरिक्त तथ्य: धारा-रेखित आकार इसे कम करता है।',
+    solutionEn: 'Simple understanding: The frictional force acting on an object moving through a fluid/liquid is called \'drag\'. Extra fact: A streamlined shape reduces it.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1641,6 +1794,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Golgi body', 'Mitochondria', 'Ribosome', 'Lysosome'],
     correctIndex: 1,
     solution: 'सरल समझ: माइटोकॉन्ड्रिया ATP के रूप में ऊर्जा बनाता है, इसलिए इसे पावर हाउस कहते हैं। अतिरिक्त तथ्य: इसमें स्वयं का DNA होता है।',
+    solutionEn: 'Simple understanding: Mitochondria produce energy in the form of ATP, so they are called the powerhouse of the cell. Extra fact: They have their own DNA.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1655,6 +1809,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['21 March', '23 September', '5 June', '25 May'],
     correctIndex: 2,
     solution: 'सरल समझ: प्रतिवर्ष 5 जून को विश्व पर्यावरण दिवस मनाया जाता है। अतिरिक्त तथ्य: इसकी शुरुआत 1972 के स्टॉकहोम सम्मेलन से जुड़ी है।',
+    solutionEn: 'Simple understanding: World Environment Day is celebrated every year on 5 June. Extra fact: Its beginning is linked to the 1972 Stockholm Conference.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1669,6 +1824,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['1954', '1969', '1961', '1964'],
     correctIndex: 3,
     solution: 'सरल समझ: राष्ट्रीय कथक नृत्य संस्थान की स्थापना 1964 में नई दिल्ली में हुई। अतिरिक्त तथ्य: बिरजू महाराज इसके प्रसिद्ध कलाकारों में रहे हैं।',
+    solutionEn: 'Simple understanding: The National Institute of Kathak Dance was established in New Delhi in 1964. Extra fact: Birju Maharaj was among its famous artists.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1683,6 +1839,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Mercury', 'Venus', 'Mars', 'Pluto'],
     correctIndex: 1,
     solution: 'सरल समझ: आकार और द्रव्यमान में शुक्र लगभग पृथ्वी के समान है, इसलिए इसे पृथ्वी की जुड़वाँ बहन कहते हैं। अतिरिक्त तथ्य: CO₂ की अधिकता के कारण यह सबसे गर्म ग्रह है।',
+    solutionEn: 'Simple understanding: Venus is almost similar to the Earth in size and mass, so it is called Earth\'s twin sister. Extra fact: It is the hottest planet because of its abundant CO₂.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1697,6 +1854,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Consumer durable', 'Capital good', 'Intermediate good', 'Final good'],
     correctIndex: 2,
     solution: 'सरल समझ: मध्यवर्ती वस्तुएँ आगे के उत्पादन में कच्चे/अर्ध-तैयार माल के रूप में इस्तेमाल होती हैं। अतिरिक्त तथ्य: अंतिम माल सीधे उपभोग या पूँजी निर्माण के लिए तैयार होता है।',
+    solutionEn: 'Simple understanding: Intermediate goods are used as raw/semi-finished material in further production. Extra fact: Final goods are ready for direct consumption or capital formation.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1711,6 +1869,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Asserted Parliament\'s right to legislate for India', 'Separated legislature from executive', 'Separated judiciary from executive', 'Centralized law making'],
     correctIndex: 0,
     solution: 'सरल समझ: 1773 के रेगुलेटिंग एक्ट ने कंपनी के शासन पर ब्रिटिश संसद के नियंत्रण की शुरुआत की। अतिरिक्त तथ्य: इसी के तहत 1774 में कलकत्ता में सर्वोच्च न्यायालय बना।',
+    solutionEn: 'Simple understanding: The Regulating Act of 1773 began British Parliament\'s control over the Company\'s rule. Extra fact: Under it, the Supreme Court was set up at Calcutta in 1774.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1725,6 +1884,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Proton', 'Positively charged helium ion', 'Negatively charged helium ion', 'Alpha particle'],
     correctIndex: 1,
     solution: 'सरल समझ: इलेक्ट्रॉन त्यागने पर परमाणु पर धन आवेश आता है, जिससे धनावेशित हीलियम आयन बनता है। अतिरिक्त तथ्य: आयन आवेशित परमाणु या समूह होते हैं।',
+    solutionEn: 'Simple understanding: When an atom loses an electron, it gains a positive charge, forming a positively charged helium ion. Extra fact: Ions are charged atoms or groups of atoms.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1739,6 +1899,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['m s⁻¹', 'm s⁻²', 'm s', 'm s'],
     correctIndex: 1,
     solution: 'सरल समझ: वेग परिवर्तन प्रति सेकंड को त्वरण कहते हैं, जिसका SI मात्रक m/s² (m s⁻²) है। अतिरिक्त तथ्य: यह सदिश राशि है।',
+    solutionEn: 'Simple understanding: The change in velocity per second is called acceleration, whose SI unit is m/s² (m s⁻²). Extra fact: It is a vector quantity.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1753,6 +1914,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Cellulose', 'Glucose', 'Fructose', 'Sucrose'],
     correctIndex: 0,
     solution: 'सरल समझ: पादप कोशिका भित्ति मुख्यतः सेल्यूलोज से बनी होती है। अतिरिक्त तथ्य: यह कोशिका को संरचनात्मक मजबूती देती है।',
+    solutionEn: 'Simple understanding: The plant cell wall is mainly made of cellulose. Extra fact: It gives structural strength to the cell.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1767,6 +1929,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Atmospheric warming due to greenhouse gases', 'Vegetable production at high temp', 'Crops in glasshouse', 'None'],
     correctIndex: 0,
     solution: 'सरल समझ: ग्रीनहाउस गैसों के कारण ऊष्मा रुकने से पृथ्वी का तापमान बढ़ना हरित गृह प्रभाव है। अतिरिक्त तथ्य: CO₂ और मीथेन प्रमुख ग्रीनहाउस गैसें हैं।',
+    solutionEn: 'Simple understanding: The rise in Earth\'s temperature due to heat trapped by greenhouse gases is the greenhouse effect. Extra fact: CO₂ and methane are the main greenhouse gases.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1781,6 +1944,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Kerala', 'Uttar Pradesh', 'Manipur', 'Assam'],
     correctIndex: 0,
     solution: 'सरल समझ: कथकली केरल का शास्त्रीय नृत्य है। अतिरिक्त तथ्य: इसमें चेहरे के भाव व हस्त मुद्राएँ प्रमुख होती हैं।',
+    solutionEn: 'Simple understanding: Kathakali is the classical dance of Kerala. Extra fact: Facial expressions and hand gestures (mudras) are its main features.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1795,6 +1959,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['21 June and 23 September', '21 March and 21 June', '21 March and 23 September', '23 September and 22 December'],
     correctIndex: 2,
     solution: 'सरल समझ: 21 मार्च और 23 सितंबर को सूर्य विषुवत रेखा पर सीधा चमकता है और दिन-रात बराबर होते हैं। अतिरिक्त तथ्य: 21 मार्च को बसंत विषुव और 23 सितंबर को शरद विषुव कहते हैं।',
+    solutionEn: 'Simple understanding: On 21 March and 23 September the Sun shines directly over the equator and day and night are equal. Extra fact: 21 March is called the spring (vernal) equinox and 23 September the autumn equinox.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1809,6 +1974,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['1 January 2015', '2 January 2017', '3 January 2012', '4 January 2013'],
     correctIndex: 0,
     solution: 'सरल समझ: भारत में राष्ट्रीय लेखा मानकों के अद्यतन के अंतर्गत जनवरी 2015 में GVA की अवधारणा अपनाई गई। अतिरिक्त तथ्य: GVA उत्पादन क्षेत्र में जोड़े गए मूल्य को दर्शाता है।',
+    solutionEn: 'Simple understanding: In India, the concept of GVA was adopted in January 2015 as part of the update of the national accounts standards. Extra fact: GVA shows the value added in the production sector.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1823,6 +1989,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Charter Act 1813', 'Charter Act 1833', 'Act 1909', 'Act 1919'],
     correctIndex: 1,
     solution: 'सरल समझ: 1833 के चार्टर अधिनियम से बंगाल का गवर्नर-जनरल भारत का गवर्नर-जनरल कहलाया। अतिरिक्त तथ्य: लॉर्ड विलियम बैंटिक भारत के प्रथम गवर्नर-जनरल थे।',
+    solutionEn: 'Simple understanding: By the Charter Act of 1833, the Governor-General of Bengal became the Governor-General of India. Extra fact: Lord William Bentinck was the first Governor-General of India.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1837,6 +2004,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Gaining electrons', 'Losing electrons', 'Gaining protons', 'Losing protons'],
     correctIndex: 1,
     solution: 'सरल समझ: परमाणु द्वारा इलेक्ट्रॉन त्यागने से प्रोटॉन अधिक हो जाते हैं और धनायन बनता है। अतिरिक्त तथ्य: इलेक्ट्रॉन लेने से ऋणायन बनता है।',
+    solutionEn: 'Simple understanding: When an atom loses electrons, protons exceed electrons and a cation is formed. Extra fact: Gaining electrons forms an anion.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1851,6 +2019,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Newton\'s first law', 'Second law', 'Third law', 'None'],
     correctIndex: 0,
     solution: 'सरल समझ: न्यूटन का प्रथम नियम जड़त्व का नियम है। अतिरिक्त तथ्य: यह बाहरी बल न होने पर अवस्था की स्थिरता बताता है।',
+    solutionEn: 'Simple understanding: Newton\'s first law is the law of inertia. Extra fact: It states that a body keeps its state of rest or motion when no external force acts.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1865,6 +2034,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Robert Hooke', 'Robert Brown', 'J. E. Purkinje', 'M. Schleiden'],
     correctIndex: 2,
     solution: 'सरल समझ: कोशिका के जीवित तरल पदार्थ को \'जीवद्रव्य\' नाम पुरकिंजे ने दिया। अतिरिक्त तथ्य: इसमें कोशिका द्रव्य व केंद्रक द्रव्य आते हैं।',
+    solutionEn: 'Simple understanding: The living fluid of the cell was named \'protoplasm\' by Purkinje. Extra fact: It includes the cytoplasm and the nucleoplasm.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1879,6 +2049,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Mesosphere', 'Troposphere', 'Stratosphere', 'Thermosphere'],
     correctIndex: 2,
     solution: 'सरल समझ: ओजोन परत समताप मंडल (Stratosphere) में स्थित है और UV किरणों को रोकती है। अतिरिक्त तथ्य: विश्व ओजोन दिवस 16 सितंबर को मनाया जाता है।',
+    solutionEn: 'Simple understanding: The ozone layer lies in the stratosphere and blocks UV rays. Extra fact: World Ozone Day is observed on 16 September.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1893,6 +2064,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Rabindranath Tagore, 1901', 'Rabindranath Tagore, 1905', 'Debendranath Tagore, 1915', 'Mahatma Gandhi, 1910'],
     correctIndex: 0,
     solution: 'सरल समझ: रवीन्द्रनाथ टैगोर ने 1901 में पश्चिम बंगाल में शांतिनिकेतन की स्थापना की। अतिरिक्त तथ्य: यह यूनेस्को विश्व धरोहर स्थल है।',
+    solutionEn: 'Simple understanding: Rabindranath Tagore founded Santiniketan in West Bengal in 1901. Extra fact: It is a UNESCO World Heritage Site.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1907,6 +2079,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['21', '23', '27', '25'],
     correctIndex: 2,
     solution: 'सरल समझ: चंद्रमा लगभग 27 दिन (27 दिन 7 घंटे 43 मिनट) में पृथ्वी की परिक्रमा पूरी करता है। अतिरिक्त तथ्य: इसका गुरुत्वाकर्षण पृथ्वी के गुरुत्वाकर्षण का लगभग 1/6 भाग है।',
+    solutionEn: 'Simple understanding: The Moon completes one revolution around the Earth in about 27 days (27 days 7 hours 43 minutes). Extra fact: Its gravity is about 1/6 of Earth\'s gravity.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1921,6 +2094,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Sum of all investments', 'Gross capital investment - indirect tax', 'Gross capital investment - depreciation', 'Gross investment + depreciation'],
     correctIndex: 2,
     solution: 'सरल समझ: कुल निवेश में से मूल्यह्रास (घिसावट) घटाने पर शुद्ध निवेश प्राप्त होता है। अतिरिक्त तथ्य: शुद्ध निवेश से पूँजी स्टॉक में वास्तविक वृद्धि का पता चलता है।',
+    solutionEn: 'Simple understanding: Subtracting depreciation (wear and tear) from gross investment gives net investment. Extra fact: Net investment shows the actual increase in the capital stock.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1935,6 +2109,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Indian Councils Act, 1909', 'Act 1919', 'Act 1861', 'Act 1862'],
     correctIndex: 0,
     solution: 'सरल समझ: 1909 के मार्ले-मिंटो सुधार अधिनियम द्वारा मुसलमानों के लिए पृथक निर्वाचन क्षेत्र शुरू किया गया। अतिरिक्त तथ्य: इसे भारतीय परिषद अधिनियम, 1909 कहते हैं।',
+    solutionEn: 'Simple understanding: The Morley-Minto Reforms Act of 1909 introduced separate electorates for Muslims. Extra fact: It is called the Indian Councils Act, 1909.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1949,6 +2124,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Different Z & A', 'Different Z & same A', 'Same Z but different A', 'Same Z & same A'],
     correctIndex: 2,
     solution: 'सरल समझ: समस्थानिकों का परमाणु क्रमांक समान और परमाणु द्रव्यमान भिन्न होता है। अतिरिक्त तथ्य: न्यूट्रॉनों की संख्या अलग होने से द्रव्यमान बदलता है।',
+    solutionEn: 'Simple understanding: Isotopes have the same atomic number but different mass numbers. Extra fact: The mass changes because the number of neutrons differs.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1963,6 +2139,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Remains same', 'Decreases', 'Increases', 'None'],
     correctIndex: 2,
     solution: 'सरल समझ: ध्रुवों की ओर जाने पर गुरुत्वीय त्वरण \'g\' का मान बढ़ता है। अतिरिक्त तथ्य: ध्रुवों पर g अधिकतम और विषुवत रेखा पर न्यूनतम होता है।',
+    solutionEn: 'Simple understanding: The value of acceleration due to gravity \'g\' increases as we move towards the poles. Extra fact: g is maximum at the poles and minimum at the equator.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1977,6 +2154,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Golgi apparatus', 'Cytoplasm', 'Chloroplast', 'Protoplasm'],
     correctIndex: 1,
     solution: 'सरल समझ: ग्लाइकोलाइसिस में ग्लूकोज का पायरुवेट में विखंडन कोशिकाद्रव्य में होता है। अतिरिक्त तथ्य: यह श्वसन का पहला चरण है।',
+    solutionEn: 'Simple understanding: In glycolysis, glucose is broken down into pyruvate in the cytoplasm. Extra fact: It is the first stage of respiration.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -1991,6 +2169,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Preventing ozone depletion', 'Global warming', 'Acid rain', 'Photochemical smog'],
     correctIndex: 0,
     solution: 'सरल समझ: मॉन्ट्रियल प्रोटोकॉल ओजोन परत को नुकसान पहुँचाने वाले पदार्थों को नियंत्रित करने से जुड़ा है। अतिरिक्त तथ्य: यह 16 सितंबर 1987 को अपनाया गया था।',
+    solutionEn: 'Simple understanding: The Montreal Protocol is related to controlling substances that damage the ozone layer. Extra fact: It was adopted on 16 September 1987.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2005,6 +2184,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Mohiniyattam', 'Bharatanatyam', 'Odissi', 'Sattriya'],
     correctIndex: 1,
     solution: 'सरल समझ: यामिनी कृष्णमूर्ति भरतनाट्यम और कुचिपुड़ी की प्रसिद्ध नृत्यांगना हैं। अतिरिक्त तथ्य: उन्हें पद्म विभूषण मिल चुका है।',
+    solutionEn: 'Simple understanding: Yamini Krishnamurthy is a famous dancer of Bharatanatyam and Kuchipudi. Extra fact: She has received the Padma Vibhushan.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2019,6 +2199,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Africa', 'Asia', 'North America', 'South America'],
     correctIndex: 0,
     solution: 'सरल समझ: अफ्रीका महाद्वीप से विषुवत रेखा, कर्क रेखा और मकर रेखा—तीनों गुजरती हैं। अतिरिक्त तथ्य: यह विश्व का दूसरा सबसे बड़ा महाद्वीप है।',
+    solutionEn: 'Simple understanding: The Equator, the Tropic of Cancer and the Tropic of Capricorn all pass through the continent of Africa. Extra fact: It is the second largest continent in the world.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2033,6 +2214,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Subsidy', 'Net factor income from abroad', 'Depreciation', 'Net indirect taxes'],
     correctIndex: 2,
     solution: 'सरल समझ: GDP में से मूल्यह्रास (Depreciation) घटाने पर NDP (शुद्ध घरेलू उत्पाद) मिलता है। अतिरिक्त तथ्य: NDP = GDP - मूल्यह्रास।',
+    solutionEn: 'Simple understanding: Subtracting depreciation from GDP gives NDP (Net Domestic Product). Extra fact: NDP = GDP − Depreciation.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2047,6 +2229,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['End use of religion', 'End untouchability', 'No suspension of liberty', 'Basic Structure doctrine'],
     correctIndex: 3,
     solution: 'सरल समझ: केशवानंद भारती वाद (1973) ने \'मूल ढाँचे\' का सिद्धांत दिया कि संशोधन से मूल ढाँचा नहीं बदल सकता। अतिरिक्त तथ्य: इसमें 13 न्यायाधीशों की पीठ बैठी थी।',
+    solutionEn: 'Simple understanding: The Kesavananda Bharati case (1973) gave the \'basic structure\' doctrine, that an amendment cannot alter the basic structure. Extra fact: A bench of 13 judges heard the case.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2061,6 +2244,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Hund rule', 'No two electrons have identical 4 quantum numbers', 'Uncertainty principle', 'Avogadro law'],
     correctIndex: 1,
     solution: 'सरल समझ: एक ही परमाणु के दो इलेक्ट्रॉनों की चारों क्वांटम संख्याएँ समान नहीं हो सकतीं। अतिरिक्त तथ्य: चक्रण क्वांटम संख्या विपरीत (+1/2 व -1/2) होती है।',
+    solutionEn: 'Simple understanding: No two electrons in the same atom can have all four quantum numbers the same (Pauli exclusion principle). Extra fact: The spin quantum numbers are opposite (+1/2 and −1/2).',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2075,6 +2259,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Gravitational force', 'Electrostatic force', 'Magnetic force', 'Nuclear force'],
     correctIndex: 0,
     solution: 'सरल समझ: प्रकृति के मूल बलों में गुरुत्वाकर्षण बल सबसे कमजोर है। अतिरिक्त तथ्य: प्रबल नाभिकीय बल सबसे मजबूत होता है।',
+    solutionEn: 'Simple understanding: Among the fundamental forces of nature, the gravitational force is the weakest. Extra fact: The strong nuclear force is the strongest.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2089,6 +2274,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Phospholipid', 'Lipoprotein', 'Protein', 'Phosphoprotein'],
     correctIndex: 0,
     solution: 'सरल समझ: प्लाज्मा झिल्ली मुख्यतः फॉस्फोलिपिड द्विपरत से बनी होती है। अतिरिक्त तथ्य: यह अर्धपारगम्य होती है।',
+    solutionEn: 'Simple understanding: The plasma membrane is mainly made of a phospholipid bilayer. Extra fact: It is semi-permeable.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2103,6 +2289,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Dhanbad', 'Nagpur', 'New Delhi', 'Chennai'],
     correctIndex: 1,
     solution: 'सरल समझ: राष्ट्रीय पर्यावरण अभियांत्रिकी शोध संस्थान (NEERI) नागपुर में स्थित है। अतिरिक्त तथ्य: इसकी स्थापना 1958 में हुई थी।',
+    solutionEn: 'Simple understanding: The National Environmental Engineering Research Institute (NEERI) is located in Nagpur. Extra fact: It was established in 1958.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2117,6 +2304,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Alarmel Valli', 'Mrinalini Sarabhai', 'Yamini Krishnamurthy', 'Rukmini Devi Arundale'],
     correctIndex: 3,
     solution: 'सरल समझ: रुक्मिणी देवी अरुंडेल ने 1936 में चेन्नई में कलाक्षेत्र फाउंडेशन की स्थापना की। अतिरिक्त तथ्य: वे भरतनाट्यम से जुड़ी थीं।',
+    solutionEn: 'Simple understanding: Rukmini Devi Arundale founded the Kalakshetra Foundation in Chennai in 1936. Extra fact: She was associated with Bharatanatyam.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2131,6 +2319,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Spiral galaxy', 'Electrical galaxy', 'Irregular galaxy', 'Elliptical galaxy'],
     correctIndex: 0,
     solution: 'सरल समझ: हमारी आकाशगंगा (मंदाकिनी या दुग्ध मेखला) सर्पिलाकार (Spiral) आकार की है और इसमें अरबों तारे हैं। अतिरिक्त तथ्य: एंड्रोमेडा हमारी आकाशगंगा के सबसे निकट की बड़ी आकाशगंगा है।',
+    solutionEn: 'Simple understanding: Our galaxy (the Milky Way) is spiral in shape and contains billions of stars. Extra fact: Andromeda is the nearest large galaxy to the Milky Way.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2145,6 +2334,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Arunachal Pradesh', 'Himachal Pradesh', 'Uttar Pradesh', 'Andhra Pradesh'],
     correctIndex: 1,
     solution: 'सरल समझ: जनगणना 2011 के अनुसार ग्रामीण भारत में महिला कार्यबल भागीदारी दर हिमाचल प्रदेश में सर्वाधिक रही। अतिरिक्त तथ्य: 2011 की जनगणना भारत की 15वीं जनगणना थी।',
+    solutionEn: 'Simple understanding: As per Census 2011, Himachal Pradesh had the highest female workforce participation rate in rural India. Extra fact: The 2011 Census was India\'s 15th census.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2159,6 +2349,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['British Constitution', 'Government of India Act, 1935', 'Irish Constitution', 'Japanese Constitution'],
     correctIndex: 1,
     solution: 'सरल समझ: संविधान में आपातकालीन प्रावधानों की पृष्ठभूमि भारत सरकार अधिनियम, 1935 से जुड़ी है। अतिरिक्त तथ्य: आपातकाल के दौरान मूल अधिकारों के निलंबन पर जर्मनी के वाइमर संविधान का प्रभाव भी देखा जाता है।',
+    solutionEn: 'Simple understanding: The background of the emergency provisions in the Constitution is linked to the Government of India Act, 1935. Extra fact: The suspension of Fundamental Rights during an emergency is also seen as influenced by Germany\'s Weimar Constitution.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2173,6 +2364,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Avogadro', 'Dalton', 'Newton', 'Pascal'],
     correctIndex: 1,
     solution: 'सरल समझ: जॉन डाल्टन ने परमाणु सिद्धांत दिया कि पदार्थ सूक्ष्म परमाणुओं से बना है। अतिरिक्त तथ्य: डाल्टन के अनुसार परमाणु अविभाज्य कण हैं।',
+    solutionEn: 'Simple understanding: John Dalton gave the atomic theory that matter is made of tiny atoms. Extra fact: According to Dalton, atoms are indivisible particles.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2187,6 +2379,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Rectilinear', 'Curvilinear', 'Periodic', 'Oscillatory'],
     correctIndex: 1,
     solution: 'सरल समझ: भाला वक्र/परवलयाकार पथ पर चलता है, इसलिए यह वक्र्रीय गति का उदाहरण है। अतिरिक्त तथ्य: इसे प्रक्षेप्य गति भी कहते हैं।',
+    solutionEn: 'Simple understanding: A javelin moves along a curved/parabolic path, so it is an example of curvilinear motion. Extra fact: This is also called projectile motion.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2201,6 +2394,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Thallophyta', 'Bryophyta', 'Pteridophyta', 'None'],
     correctIndex: 0,
     solution: 'सरल समझ: थैलोफाइटा (जैसे शैवाल) मुख्यतः जलीय होते हैं और इनका शरीर जड़-तने-पत्ती में बँटा नहीं होता। अतिरिक्त तथ्य: इनमें क्लोरोफिल पाया जाता है।',
+    solutionEn: 'Simple understanding: Thallophyta (such as algae) are mainly aquatic, and their body is not differentiated into root, stem and leaf. Extra fact: They contain chlorophyll.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2215,6 +2409,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Biotic components', 'Landform components', 'Abiotic components', 'All of the above'],
     correctIndex: 3,
     solution: 'सरल समझ: जैविक और अजैविक सभी घटकों से मिलकर पर्यावरण बनता है। अतिरिक्त तथ्य: सजीव जैविक और हवा-पानी-मिट्टी अजैविक घटक हैं।',
+    solutionEn: 'Simple understanding: The environment is made up of all biotic and abiotic components together. Extra fact: Living things are biotic components, while air, water and soil are abiotic components.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2229,6 +2424,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Manipur', 'Madhya Pradesh', 'Tamil Nadu', 'Andhra Pradesh'],
     correctIndex: 3,
     solution: 'सरल समझ: कुचिपुड़ी आंध्र प्रदेश का शास्त्रीय नृत्य है। अतिरिक्त तथ्य: भारत में 8 शास्त्रीय नृत्य मान्यता प्राप्त हैं।',
+    solutionEn: 'Simple understanding: Kuchipudi is the classical dance of Andhra Pradesh. Extra fact: 8 classical dances are recognised in India.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2243,6 +2439,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Chandrasekhar limit', 'Eddington limit', 'Hoyle limit', 'Fowler limit'],
     correctIndex: 0,
     solution: 'सरल समझ: सुब्रह्मण्यम चंद्रशेखर ने 1.44 सौर द्रव्यमान की वह सीमा बताई जिसके ऊपर के तारे श्वेत वामन न रहकर न्यूट्रॉन तारे या ब्लैक होल बनते हैं; इसे चंद्रशेखर सीमा कहते हैं। अतिरिक्त तथ्य: इस योगदान के लिए उन्हें नोबेल पुरस्कार मिला।',
+    solutionEn: 'Simple understanding: Subrahmanyan Chandrasekhar gave the limit of 1.44 solar masses above which stars no longer remain white dwarfs but become neutron stars or black holes; this is called the Chandrasekhar limit. Extra fact: He received the Nobel Prize for this contribution.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2257,6 +2454,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Monopoly', 'Oligopoly', 'Monopsony', 'Perfect competition'],
     correctIndex: 2,
     solution: 'सरल समझ: जहाँ कई विक्रेता हों और खरीदने वाला एक ही प्रमुख क्रेता हो, उसे \'एकक्रेता बाजार\' (Monopsony) कहते हैं। अतिरिक्त तथ्य: एक विक्रेता होने पर एकाधिकार (Monopoly) होता है।',
+    solutionEn: 'Simple understanding: A market with many sellers but only one major buyer is called a \'Monopsony\'. Extra fact: When there is only one seller, it is a Monopoly.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2271,6 +2469,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Year 1935', 'Year 1937', 'Year 1936', 'Year 1938'],
     correctIndex: 1,
     solution: 'सरल समझ: भारत सरकार अधिनियम, 1935 के तहत वर्ष 1937 में पहली बार प्रांतों में चुनाव हुए। अतिरिक्त तथ्य: इन चुनावों के बाद प्रांतों में लोकप्रिय सरकारें बनीं।',
+    solutionEn: 'Simple understanding: Under the Government of India Act, 1935, elections were held in the provinces for the first time in 1937. Extra fact: Popular governments were formed in the provinces after these elections.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2285,6 +2484,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['6.012×10²³', '6.022×10²³', '6.032×10²³', '6.020×10²³'],
     correctIndex: 1,
     solution: 'सरल समझ: किसी पदार्थ के 1 मोल में कणों की संख्या लगभग 6.022 × 10²³ होती है। अतिरिक्त तथ्य: इसे Nₐ से दर्शाते हैं।',
+    solutionEn: 'Simple understanding: The number of particles in 1 mole of a substance is about 6.022 × 10²³. Extra fact: It is denoted by Nₐ.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2299,6 +2499,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Sum of bodies', 'Sum of forces', 'Difference of bodies', 'Difference of magnitude of forces'],
     correctIndex: 3,
     solution: 'सरल समझ: विपरीत दिशाओं में कार्य करने वाले बलों का परिणामी उनके परिमाणों के अंतर के बराबर होता है। अतिरिक्त तथ्य: समान दिशा में होने पर बल जुड़ जाते हैं।',
+    solutionEn: 'Simple understanding: The resultant of forces acting in opposite directions equals the difference of their magnitudes. Extra fact: Forces add up when they act in the same direction.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2313,6 +2514,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['William Paley', 'Charles Darwin', 'Carl Woese', 'Robert Whittaker'],
     correctIndex: 3,
     solution: 'सरल समझ: आर. एच. व्हिटेकर ने 1969 में पाँच जगत वर्गीकरण दिया। अतिरिक्त तथ्य: ये मोनेरा, प्रोटिस्टा, कवक, पादप और जन्तु हैं।',
+    solutionEn: 'Simple understanding: R. H. Whittaker gave the five-kingdom classification in 1969. Extra fact: The kingdoms are Monera, Protista, Fungi, Plantae and Animalia.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2327,6 +2529,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['First climate report', 'Our Common Future', 'Second climate report', 'Fifth assessment'],
     correctIndex: 1,
     solution: 'सरल समझ: 1987 की \'अवर कॉमन फ्यूचर\' (ब्रंटलैंड रिपोर्ट) में धारणीय विकास की अवधारणा प्रमुखता से आई। अतिरिक्त तथ्य: इसका अर्थ भविष्य की पीढ़ियों का ध्यान रखते हुए विकास करना है।',
+    solutionEn: 'Simple understanding: The concept of sustainable development came into prominence in the 1987 report \'Our Common Future\' (Brundtland Report). Extra fact: It means development that takes care of future generations.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2341,6 +2544,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Banaras', 'Jaipur', 'Lucknow', 'Raigarh'],
     correctIndex: 2,
     solution: 'सरल समझ: ईश्वरी प्रसाद को कथक के लखनऊ घराने की शुरुआत से जोड़ा जाता है। अतिरिक्त तथ्य: कथक उत्तर भारत का शास्त्रीय नृत्य है।',
+    solutionEn: 'Simple understanding: Ishwari Prasad is associated with the beginning of the Lucknow gharana of Kathak. Extra fact: Kathak is a classical dance of North India.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2355,6 +2559,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Earth and Jupiter', 'Jupiter and Saturn', 'Saturn and Earth', 'Saturn and Uranus'],
     correctIndex: 1,
     solution: 'सरल समझ: सूर्य से ग्रहों का क्रम बुध, शुक्र, पृथ्वी, मंगल, बृहस्पति, शनि, अरुण (यूरेनस) और वरुण है; इसलिए मंगल और यूरेनस के बीच बृहस्पति और शनि आते हैं। अतिरिक्त तथ्य: बृहस्पति सबसे बड़ा ग्रह है और शनि के चारों ओर वलय हैं।',
+    solutionEn: 'Simple understanding: The order of planets from the Sun is Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune; so Jupiter and Saturn lie between Mars and Uranus. Extra fact: Jupiter is the largest planet and Saturn has rings around it.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2369,6 +2574,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Perfect competition', 'Monopoly', 'Oligopoly', 'Monopolistic competition'],
     correctIndex: 2,
     solution: 'सरल समझ: जब बाजार में कुछ ही बड़ी फर्मों का दबदबा हो, तो उसे \'अल्पाधिकार\' (Oligopoly) कहते हैं। अतिरिक्त तथ्य: इसमें फर्मों के बीच कीमत व उत्पाद रणनीति पर कड़ी नजर रहती है।',
+    solutionEn: 'Simple understanding: When a few large firms dominate the market, it is called an \'Oligopoly\'. Extra fact: In it, firms closely watch each other\'s price and product strategies.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2383,6 +2589,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Unitary', 'Parliamentary', 'Monarchical', 'Presidential'],
     correctIndex: 1,
     solution: 'सरल समझ: भारत में संसदीय शासन प्रणाली है, जहाँ कार्यपालिका विधायिका के प्रति उत्तरदायी होती है। अतिरिक्त तथ्य: भारत एक गणराज्य भी है।',
+    solutionEn: 'Simple understanding: India has a parliamentary system of government, where the executive is accountable to the legislature. Extra fact: India is also a republic.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2397,6 +2604,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['10⁻¹⁰ cm', '10⁻¹³ cm', '10⁻¹⁵ cm', '10⁻⁸ cm'],
     correctIndex: 1,
     solution: 'सरल समझ: नाभिक की त्रिज्या लगभग 10⁻¹³ सेमी (10⁻¹⁵ मीटर) होती है। अतिरिक्त तथ्य: परमाणु की त्रिज्या नाभिक से बहुत बड़ी होती है।',
+    solutionEn: 'Simple understanding: The radius of a nucleus is about 10⁻¹³ cm (10⁻¹⁵ m). Extra fact: The radius of an atom is much larger than that of its nucleus.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2411,6 +2619,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Volume', 'Area', 'Density', 'Mass'],
     correctIndex: 1,
     solution: 'सरल समझ: दाब = प्रणोद (बल) ÷ क्षेत्रफल। अतिरिक्त तथ्य: दाब का SI मात्रक पास्कल (Pa) है।',
+    solutionEn: 'Simple understanding: Pressure = Thrust (force) ÷ Area. Extra fact: The SI unit of pressure is the pascal (Pa).',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2425,6 +2634,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Meristematic', 'Sclerenchyma', 'Parenchyma', 'Collenchyma'],
     correctIndex: 3,
     solution: 'सरल समझ: कोलेन्काइमा ऊतक पौधों के अंगों को लचीलापन और सहारा देता है। अतिरिक्त तथ्य: यह जीवित कोशिकाओं से बना होता है।',
+    solutionEn: 'Simple understanding: Collenchyma tissue gives flexibility and support to plant organs. Extra fact: It is made of living cells.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2439,6 +2649,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Year 1980', 'Year 1986', 'Year 1992', 'Year 1994'],
     correctIndex: 1,
     solution: 'सरल समझ: भारत में पर्यावरण (संरक्षण) अधिनियम 1986 में पारित हुआ। अतिरिक्त तथ्य: इसे छाता विधान भी कहा जाता है।',
+    solutionEn: 'Simple understanding: The Environment (Protection) Act was passed in India in 1986. Extra fact: It is also called an umbrella legislation.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2453,6 +2664,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Manipur', 'Bihar', 'Karnataka', 'Tamil Nadu'],
     correctIndex: 3,
     solution: 'सरल समझ: भरतनाट्यम तमिलनाडु का प्रसिद्ध शास्त्रीय नृत्य है। अतिरिक्त तथ्य: इसे दासीअट्टम भी कहा जाता था।',
+    solutionEn: 'Simple understanding: Bharatanatyam is the famous classical dance of Tamil Nadu. Extra fact: It was earlier also known as Dasiattam.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2467,6 +2679,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Ionization', 'Nuclear fusion', 'Nuclear fission', 'Oxidation'],
     correctIndex: 1,
     solution: 'सरल समझ: सूर्य के केंद्र में हाइड्रोजन नाभिक जुड़कर हीलियम बनाते हैं, जिसे \'नाभिकीय संलयन\' कहते हैं और इसी से ऊर्जा निकलती है। अतिरिक्त तथ्य: सूर्य का प्रकाश पृथ्वी तक आने में लगभग 8 मिनट 20 सेकंड लगता है।',
+    solutionEn: 'Simple understanding: At the Sun\'s core, hydrogen nuclei fuse to form helium, which is called \'nuclear fusion\', and energy is released from it. Extra fact: Sunlight takes about 8 minutes 20 seconds to reach the Earth.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2481,6 +2694,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Proportional', 'Inverse', 'No relation', 'Direct'],
     correctIndex: 1,
     solution: 'सरल समझ: ब्याज दर ऊँची होने पर लोग नकद रखने के बजाय बचत/निवेश को प्राथमिकता देते हैं, इसलिए यह \'प्रतिलोम\' (उल्टा) संबंध है। अतिरिक्त तथ्य: यह मौद्रिक अर्थशास्त्र का मूल सिद्धांत है।',
+    solutionEn: 'Simple understanding: When the interest rate is high, people prefer saving/investing over holding cash, so the relationship is \'inverse\'. Extra fact: This is a basic principle of monetary economics.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2495,6 +2709,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['M. V. Pylee', 'Gunnar Myrdal', 'A. V. Dicey', 'K. C. Wheare'],
     correctIndex: 3,
     solution: 'सरल समझ: के. सी. व्हीयर ने भारतीय संविधान को अर्द्धसंघीय (Quasi-federal) कहा था। अतिरिक्त तथ्य: इसमें संघीय और एकात्मक दोनों विशेषताएँ मिलती हैं।',
+    solutionEn: 'Simple understanding: K. C. Wheare called the Indian Constitution quasi-federal. Extra fact: It has both federal and unitary features.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2509,6 +2724,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Translational', 'Rotational', 'Orbital', 'Vibrational'],
     correctIndex: 2,
     solution: 'सरल समझ: इलेक्ट्रॉन नाभिक के चारों ओर निश्चित कक्षाओं में कक्षीय गति करते हैं। अतिरिक्त तथ्य: इलेक्ट्रॉन ऋणावेशित कण है।',
+    solutionEn: 'Simple understanding: Electrons revolve around the nucleus in fixed orbits. Extra fact: The electron is a negatively charged particle.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2523,6 +2739,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Velocity', 'Acceleration', 'Mass', 'Weight'],
     correctIndex: 2,
     solution: 'सरल समझ: किसी वस्तु का जड़त्व उसके द्रव्यमान के समानुपाती होता है। अतिरिक्त तथ्य: अधिक द्रव्यमान का जड़त्व भी अधिक होता है।',
+    solutionEn: 'Simple understanding: The inertia of an object is proportional to its mass. Extra fact: An object with greater mass has greater inertia.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2537,6 +2754,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Onion peel', 'Thin cork slices', 'Pond water', 'None'],
     correctIndex: 1,
     solution: 'सरल समझ: रॉबर्ट हुक ने 1665 में कॉर्क की पतली काट में कोशिकाएँ देखी थीं। अतिरिक्त तथ्य: वे मृत कोशिकाएँ थीं।',
+    solutionEn: 'Simple understanding: Robert Hooke observed cells in a thin slice of cork in 1665. Extra fact: They were dead cells.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2551,6 +2769,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Highest quality', 'Environmentally safe products', 'Exported goods', 'Imported goods'],
     correctIndex: 1,
     solution: 'सरल समझ: इकोमार्क पर्यावरण के अनुकूल/सुरक्षित उत्पादों को दिया जाता है। अतिरिक्त तथ्य: इसे BIS द्वारा 1991 से दिया जा रहा है।',
+    solutionEn: 'Simple understanding: The Ecomark is given to environment-friendly/safe products. Extra fact: It has been awarded by the BIS since 1991.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2565,6 +2784,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Samapadam', 'Lasya style', 'Tribhanga', 'Chowk'],
     correctIndex: 1,
     solution: 'सरल समझ: केरल का मोहिनीअट्टम भावपूर्ण लास्य शैली से जुड़ा है। अतिरिक्त तथ्य: कथकली भी केरल का शास्त्रीय नृत्य है।',
+    solutionEn: 'Simple understanding: Mohiniyattam of Kerala is associated with the graceful, expressive Lasya style. Extra fact: Kathakali is also a classical dance of Kerala.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2579,6 +2799,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Mars', 'Jupiter', 'Venus', 'Saturn'],
     correctIndex: 2,
     solution: 'सरल समझ: शुक्र शाम को पश्चिम और सुबह पूर्व में चमकीला दिखता है, इसलिए इसे सांझ का तारा व भोर का तारा कहते हैं। अतिरिक्त तथ्य: यह पूर्व से पश्चिम दिशा में घूमता है।',
+    solutionEn: 'Simple understanding: Venus shines brightly in the west in the evening and in the east in the morning, so it is called the evening star and the morning star. Extra fact: It rotates from east to west.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2593,6 +2814,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['More than 183 days', 'Eight months', 'Less than 183 days', '83 days'],
     correctIndex: 2,
     solution: 'सरल समझ: जनगणना के अनुसार साल में 183 दिन से कम काम करने वाला व्यक्ति \'सीमांत श्रमिक\' कहलाता है। अतिरिक्त तथ्य: 183 दिन या अधिक काम करने वाला मुख्य श्रमिक होता है।',
+    solutionEn: 'Simple understanding: As per the Census, a person who works for less than 183 days in a year is called a \'marginal worker\'. Extra fact: A person who works 183 days or more is a main worker.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2607,6 +2829,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Act of 1909', 'Act of 1919', 'Government of India Act, 1935', 'Charter Act of 1813'],
     correctIndex: 2,
     solution: 'सरल समझ: भारत सरकार अधिनियम, 1935 ने प्रांतों में द्वैध शासन समाप्त कर प्रांतीय स्वायत्तता दी। अतिरिक्त तथ्य: इसी अधिनियम से अखिल भारतीय संघ की परिकल्पना की गई थी।',
+    solutionEn: 'Simple understanding: The Government of India Act, 1935 abolished dyarchy in the provinces and gave provincial autonomy. Extra fact: The idea of an All-India Federation was also proposed through this Act.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2621,6 +2844,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['12 grams', '120 grams', '1.2 grams', '0.12 grams'],
     correctIndex: 0,
     solution: 'सरल समझ: कार्बन-12 के 1 मोल परमाणुओं का द्रव्यमान 12 ग्राम होता है। अतिरिक्त तथ्य: मोलर द्रव्यमान ग्राम प्रति मोल में व्यक्त होता है।',
+    solutionEn: 'Simple understanding: The mass of 1 mole of carbon-12 atoms is 12 grams. Extra fact: Molar mass is expressed in grams per mole.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2635,6 +2859,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Drag', 'Buoyancy', 'Upthrust', 'Convection'],
     correctIndex: 0,
     solution: 'सरल समझ: तरल/द्रव के भीतर गति करने पर लगने वाला घर्षण बल \'अवरोध\' (Drag) कहलाता है। अतिरिक्त तथ्य: धारा-रेखित आकार इसे कम करता है।',
+    solutionEn: 'Simple understanding: The frictional force acting on an object moving through a fluid/liquid is called \'drag\'. Extra fact: A streamlined shape reduces it.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2649,6 +2874,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Golgi body', 'Mitochondria', 'Ribosome', 'Lysosome'],
     correctIndex: 1,
     solution: 'सरल समझ: माइटोकॉन्ड्रिया ATP के रूप में ऊर्जा बनाता है, इसलिए इसे पावर हाउस कहते हैं। अतिरिक्त तथ्य: इसमें स्वयं का DNA होता है।',
+    solutionEn: 'Simple understanding: Mitochondria produce energy in the form of ATP, so they are called the powerhouse of the cell. Extra fact: They have their own DNA.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2663,6 +2889,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['21 March', '23 September', '5 June', '25 May'],
     correctIndex: 2,
     solution: 'सरल समझ: प्रतिवर्ष 5 जून को विश्व पर्यावरण दिवस मनाया जाता है। अतिरिक्त तथ्य: इसकी शुरुआत 1972 के स्टॉकहोम सम्मेलन से जुड़ी है।',
+    solutionEn: 'Simple understanding: World Environment Day is celebrated every year on 5 June. Extra fact: Its beginning is linked to the 1972 Stockholm Conference.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2677,6 +2904,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['1954', '1969', '1961', '1964'],
     correctIndex: 3,
     solution: 'सरल समझ: राष्ट्रीय कथक नृत्य संस्थान की स्थापना 1964 में नई दिल्ली में हुई। अतिरिक्त तथ्य: बिरजू महाराज इसके प्रसिद्ध कलाकारों में रहे हैं।',
+    solutionEn: 'Simple understanding: The National Institute of Kathak Dance was established in New Delhi in 1964. Extra fact: Birju Maharaj was among its famous artists.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2691,6 +2919,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Mercury', 'Venus', 'Mars', 'Pluto'],
     correctIndex: 1,
     solution: 'सरल समझ: आकार और द्रव्यमान में शुक्र लगभग पृथ्वी के समान है, इसलिए इसे पृथ्वी की जुड़वाँ बहन कहते हैं। अतिरिक्त तथ्य: CO₂ की अधिकता के कारण यह सबसे गर्म ग्रह है।',
+    solutionEn: 'Simple understanding: Venus is almost similar to the Earth in size and mass, so it is called Earth\'s twin sister. Extra fact: It is the hottest planet because of its abundant CO₂.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2705,6 +2934,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Consumer durable', 'Capital good', 'Intermediate good', 'Final good'],
     correctIndex: 2,
     solution: 'सरल समझ: मध्यवर्ती वस्तुएँ आगे के उत्पादन में कच्चे/अर्ध-तैयार माल के रूप में इस्तेमाल होती हैं। अतिरिक्त तथ्य: अंतिम माल सीधे उपभोग या पूँजी निर्माण के लिए तैयार होता है।',
+    solutionEn: 'Simple understanding: Intermediate goods are used as raw/semi-finished material in further production. Extra fact: Final goods are ready for direct consumption or capital formation.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2719,6 +2949,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Asserted Parliament\'s right to legislate for India', 'Separated legislature from executive', 'Separated judiciary from executive', 'Centralized law making'],
     correctIndex: 0,
     solution: 'सरल समझ: 1773 के रेगुलेटिंग एक्ट ने कंपनी के शासन पर ब्रिटिश संसद के नियंत्रण की शुरुआत की। अतिरिक्त तथ्य: इसी के तहत 1774 में कलकत्ता में सर्वोच्च न्यायालय बना।',
+    solutionEn: 'Simple understanding: The Regulating Act of 1773 began British Parliament\'s control over the Company\'s rule. Extra fact: Under it, the Supreme Court was set up at Calcutta in 1774.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2733,6 +2964,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Proton', 'Positively charged helium ion', 'Negatively charged helium ion', 'Alpha particle'],
     correctIndex: 1,
     solution: 'सरल समझ: इलेक्ट्रॉन त्यागने पर परमाणु पर धन आवेश आता है, जिससे धनावेशित हीलियम आयन बनता है। अतिरिक्त तथ्य: आयन आवेशित परमाणु या समूह होते हैं।',
+    solutionEn: 'Simple understanding: When an atom loses an electron, it gains a positive charge, forming a positively charged helium ion. Extra fact: Ions are charged atoms or groups of atoms.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2747,6 +2979,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['m s⁻¹', 'm s⁻²', 'm s', 'm s'],
     correctIndex: 1,
     solution: 'सरल समझ: वेग परिवर्तन प्रति सेकंड को त्वरण कहते हैं, जिसका SI मात्रक m/s² (m s⁻²) है। अतिरिक्त तथ्य: यह सदिश राशि है।',
+    solutionEn: 'Simple understanding: The change in velocity per second is called acceleration, whose SI unit is m/s² (m s⁻²). Extra fact: It is a vector quantity.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2761,6 +2994,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Cellulose', 'Glucose', 'Fructose', 'Sucrose'],
     correctIndex: 0,
     solution: 'सरल समझ: पादप कोशिका भित्ति मुख्यतः सेल्यूलोज से बनी होती है। अतिरिक्त तथ्य: यह कोशिका को संरचनात्मक मजबूती देती है।',
+    solutionEn: 'Simple understanding: The plant cell wall is mainly made of cellulose. Extra fact: It gives structural strength to the cell.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2775,6 +3009,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Atmospheric warming due to greenhouse gases', 'Vegetable production at high temp', 'Crops in glasshouse', 'None'],
     correctIndex: 0,
     solution: 'सरल समझ: ग्रीनहाउस गैसों के कारण ऊष्मा रुकने से पृथ्वी का तापमान बढ़ना हरित गृह प्रभाव है। अतिरिक्त तथ्य: CO₂ और मीथेन प्रमुख ग्रीनहाउस गैसें हैं।',
+    solutionEn: 'Simple understanding: The rise in Earth\'s temperature due to heat trapped by greenhouse gases is the greenhouse effect. Extra fact: CO₂ and methane are the main greenhouse gases.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2789,6 +3024,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Kerala', 'Uttar Pradesh', 'Manipur', 'Assam'],
     correctIndex: 0,
     solution: 'सरल समझ: कथकली केरल का शास्त्रीय नृत्य है। अतिरिक्त तथ्य: इसमें चेहरे के भाव व हस्त मुद्राएँ प्रमुख होती हैं।',
+    solutionEn: 'Simple understanding: Kathakali is the classical dance of Kerala. Extra fact: Facial expressions and hand gestures (mudras) are its main features.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2803,6 +3039,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['21 June and 23 September', '21 March and 21 June', '21 March and 23 September', '23 September and 22 December'],
     correctIndex: 2,
     solution: 'सरल समझ: 21 मार्च और 23 सितंबर को सूर्य विषुवत रेखा पर सीधा चमकता है और दिन-रात बराबर होते हैं। अतिरिक्त तथ्य: 21 मार्च को बसंत विषुव और 23 सितंबर को शरद विषुव कहते हैं।',
+    solutionEn: 'Simple understanding: On 21 March and 23 September the Sun shines directly over the equator and day and night are equal. Extra fact: 21 March is called the spring (vernal) equinox and 23 September the autumn equinox.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2817,6 +3054,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['1 January 2015', '2 January 2017', '3 January 2012', '4 January 2013'],
     correctIndex: 0,
     solution: 'सरल समझ: भारत में राष्ट्रीय लेखा मानकों के अद्यतन के अंतर्गत जनवरी 2015 में GVA की अवधारणा अपनाई गई। अतिरिक्त तथ्य: GVA उत्पादन क्षेत्र में जोड़े गए मूल्य को दर्शाता है।',
+    solutionEn: 'Simple understanding: In India, the concept of GVA was adopted in January 2015 as part of the update of the national accounts standards. Extra fact: GVA shows the value added in the production sector.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2831,6 +3069,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Charter Act 1813', 'Charter Act 1833', 'Act 1909', 'Act 1919'],
     correctIndex: 1,
     solution: 'सरल समझ: 1833 के चार्टर अधिनियम से बंगाल का गवर्नर-जनरल भारत का गवर्नर-जनरल कहलाया। अतिरिक्त तथ्य: लॉर्ड विलियम बैंटिक भारत के प्रथम गवर्नर-जनरल थे।',
+    solutionEn: 'Simple understanding: By the Charter Act of 1833, the Governor-General of Bengal became the Governor-General of India. Extra fact: Lord William Bentinck was the first Governor-General of India.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2845,6 +3084,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Gaining electrons', 'Losing electrons', 'Gaining protons', 'Losing protons'],
     correctIndex: 1,
     solution: 'सरल समझ: परमाणु द्वारा इलेक्ट्रॉन त्यागने से प्रोटॉन अधिक हो जाते हैं और धनायन बनता है। अतिरिक्त तथ्य: इलेक्ट्रॉन लेने से ऋणायन बनता है।',
+    solutionEn: 'Simple understanding: When an atom loses electrons, protons exceed electrons and a cation is formed. Extra fact: Gaining electrons forms an anion.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2859,6 +3099,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Newton\'s first law', 'Second law', 'Third law', 'None'],
     correctIndex: 0,
     solution: 'सरल समझ: न्यूटन का प्रथम नियम जड़त्व का नियम है। अतिरिक्त तथ्य: यह बाहरी बल न होने पर अवस्था की स्थिरता बताता है।',
+    solutionEn: 'Simple understanding: Newton\'s first law is the law of inertia. Extra fact: It states that a body keeps its state of rest or motion when no external force acts.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2873,6 +3114,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Robert Hooke', 'Robert Brown', 'J. E. Purkinje', 'M. Schleiden'],
     correctIndex: 2,
     solution: 'सरल समझ: कोशिका के जीवित तरल पदार्थ को \'जीवद्रव्य\' नाम पुरकिंजे ने दिया। अतिरिक्त तथ्य: इसमें कोशिका द्रव्य व केंद्रक द्रव्य आते हैं।',
+    solutionEn: 'Simple understanding: The living fluid of the cell was named \'protoplasm\' by Purkinje. Extra fact: It includes the cytoplasm and the nucleoplasm.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2887,6 +3129,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Mesosphere', 'Troposphere', 'Stratosphere', 'Thermosphere'],
     correctIndex: 2,
     solution: 'सरल समझ: ओजोन परत समताप मंडल (Stratosphere) में स्थित है और UV किरणों को रोकती है। अतिरिक्त तथ्य: विश्व ओजोन दिवस 16 सितंबर को मनाया जाता है।',
+    solutionEn: 'Simple understanding: The ozone layer lies in the stratosphere and blocks UV rays. Extra fact: World Ozone Day is observed on 16 September.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2901,6 +3144,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Rabindranath Tagore, 1901', 'Rabindranath Tagore, 1905', 'Debendranath Tagore, 1915', 'Mahatma Gandhi, 1910'],
     correctIndex: 0,
     solution: 'सरल समझ: रवीन्द्रनाथ टैगोर ने 1901 में पश्चिम बंगाल में शांतिनिकेतन की स्थापना की। अतिरिक्त तथ्य: यह यूनेस्को विश्व धरोहर स्थल है।',
+    solutionEn: 'Simple understanding: Rabindranath Tagore founded Santiniketan in West Bengal in 1901. Extra fact: It is a UNESCO World Heritage Site.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2915,6 +3159,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['21', '23', '27', '25'],
     correctIndex: 2,
     solution: 'सरल समझ: चंद्रमा लगभग 27 दिन (27 दिन 7 घंटे 43 मिनट) में पृथ्वी की परिक्रमा पूरी करता है। अतिरिक्त तथ्य: इसका गुरुत्वाकर्षण पृथ्वी के गुरुत्वाकर्षण का लगभग 1/6 भाग है।',
+    solutionEn: 'Simple understanding: The Moon completes one revolution around the Earth in about 27 days (27 days 7 hours 43 minutes). Extra fact: Its gravity is about 1/6 of Earth\'s gravity.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2929,6 +3174,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Sum of all investments', 'Gross capital investment - indirect tax', 'Gross capital investment - depreciation', 'Gross investment + depreciation'],
     correctIndex: 2,
     solution: 'सरल समझ: कुल निवेश में से मूल्यह्रास (घिसावट) घटाने पर शुद्ध निवेश प्राप्त होता है। अतिरिक्त तथ्य: शुद्ध निवेश से पूँजी स्टॉक में वास्तविक वृद्धि का पता चलता है।',
+    solutionEn: 'Simple understanding: Subtracting depreciation (wear and tear) from gross investment gives net investment. Extra fact: Net investment shows the actual increase in the capital stock.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2943,6 +3189,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Indian Councils Act, 1909', 'Act 1919', 'Act 1861', 'Act 1862'],
     correctIndex: 0,
     solution: 'सरल समझ: 1909 के मार्ले-मिंटो सुधार अधिनियम द्वारा मुसलमानों के लिए पृथक निर्वाचन क्षेत्र शुरू किया गया। अतिरिक्त तथ्य: इसे भारतीय परिषद अधिनियम, 1909 कहते हैं।',
+    solutionEn: 'Simple understanding: The Morley-Minto Reforms Act of 1909 introduced separate electorates for Muslims. Extra fact: It is called the Indian Councils Act, 1909.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2957,6 +3204,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Different Z & A', 'Different Z & same A', 'Same Z but different A', 'Same Z & same A'],
     correctIndex: 2,
     solution: 'सरल समझ: समस्थानिकों का परमाणु क्रमांक समान और परमाणु द्रव्यमान भिन्न होता है। अतिरिक्त तथ्य: न्यूट्रॉनों की संख्या अलग होने से द्रव्यमान बदलता है।',
+    solutionEn: 'Simple understanding: Isotopes have the same atomic number but different mass numbers. Extra fact: The mass changes because the number of neutrons differs.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2971,6 +3219,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Remains same', 'Decreases', 'Increases', 'None'],
     correctIndex: 2,
     solution: 'सरल समझ: ध्रुवों की ओर जाने पर गुरुत्वीय त्वरण \'g\' का मान बढ़ता है। अतिरिक्त तथ्य: ध्रुवों पर g अधिकतम और विषुवत रेखा पर न्यूनतम होता है।',
+    solutionEn: 'Simple understanding: The value of acceleration due to gravity \'g\' increases as we move towards the poles. Extra fact: g is maximum at the poles and minimum at the equator.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2985,6 +3234,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Golgi apparatus', 'Cytoplasm', 'Chloroplast', 'Protoplasm'],
     correctIndex: 1,
     solution: 'सरल समझ: ग्लाइकोलाइसिस में ग्लूकोज का पायरुवेट में विखंडन कोशिकाद्रव्य में होता है। अतिरिक्त तथ्य: यह श्वसन का पहला चरण है।',
+    solutionEn: 'Simple understanding: In glycolysis, glucose is broken down into pyruvate in the cytoplasm. Extra fact: It is the first stage of respiration.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -2999,6 +3249,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Preventing ozone depletion', 'Global warming', 'Acid rain', 'Photochemical smog'],
     correctIndex: 0,
     solution: 'सरल समझ: मॉन्ट्रियल प्रोटोकॉल ओजोन परत को नुकसान पहुँचाने वाले पदार्थों को नियंत्रित करने से जुड़ा है। अतिरिक्त तथ्य: यह 16 सितंबर 1987 को अपनाया गया था।',
+    solutionEn: 'Simple understanding: The Montreal Protocol is related to controlling substances that damage the ozone layer. Extra fact: It was adopted on 16 September 1987.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3013,6 +3264,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Mohiniyattam', 'Bharatanatyam', 'Odissi', 'Sattriya'],
     correctIndex: 1,
     solution: 'सरल समझ: यामिनी कृष्णमूर्ति भरतनाट्यम और कुचिपुड़ी की प्रसिद्ध नृत्यांगना हैं। अतिरिक्त तथ्य: उन्हें पद्म विभूषण मिल चुका है।',
+    solutionEn: 'Simple understanding: Yamini Krishnamurthy is a famous dancer of Bharatanatyam and Kuchipudi. Extra fact: She has received the Padma Vibhushan.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3027,6 +3279,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Africa', 'Asia', 'North America', 'South America'],
     correctIndex: 0,
     solution: 'सरल समझ: अफ्रीका महाद्वीप से विषुवत रेखा, कर्क रेखा और मकर रेखा—तीनों गुजरती हैं। अतिरिक्त तथ्य: यह विश्व का दूसरा सबसे बड़ा महाद्वीप है।',
+    solutionEn: 'Simple understanding: The Equator, the Tropic of Cancer and the Tropic of Capricorn all pass through the continent of Africa. Extra fact: It is the second largest continent in the world.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3041,6 +3294,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Subsidy', 'Net factor income from abroad', 'Depreciation', 'Net indirect taxes'],
     correctIndex: 2,
     solution: 'सरल समझ: GDP में से मूल्यह्रास (Depreciation) घटाने पर NDP (शुद्ध घरेलू उत्पाद) मिलता है। अतिरिक्त तथ्य: NDP = GDP - मूल्यह्रास।',
+    solutionEn: 'Simple understanding: Subtracting depreciation from GDP gives NDP (Net Domestic Product). Extra fact: NDP = GDP − Depreciation.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3055,6 +3309,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['End use of religion', 'End untouchability', 'No suspension of liberty', 'Basic Structure doctrine'],
     correctIndex: 3,
     solution: 'सरल समझ: केशवानंद भारती वाद (1973) ने \'मूल ढाँचे\' का सिद्धांत दिया कि संशोधन से मूल ढाँचा नहीं बदल सकता। अतिरिक्त तथ्य: इसमें 13 न्यायाधीशों की पीठ बैठी थी।',
+    solutionEn: 'Simple understanding: The Kesavananda Bharati case (1973) gave the \'basic structure\' doctrine, that an amendment cannot alter the basic structure. Extra fact: A bench of 13 judges heard the case.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3069,6 +3324,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Hund rule', 'No two electrons have identical 4 quantum numbers', 'Uncertainty principle', 'Avogadro law'],
     correctIndex: 1,
     solution: 'सरल समझ: एक ही परमाणु के दो इलेक्ट्रॉनों की चारों क्वांटम संख्याएँ समान नहीं हो सकतीं। अतिरिक्त तथ्य: चक्रण क्वांटम संख्या विपरीत (+1/2 व -1/2) होती है।',
+    solutionEn: 'Simple understanding: No two electrons in the same atom can have all four quantum numbers the same (Pauli exclusion principle). Extra fact: The spin quantum numbers are opposite (+1/2 and −1/2).',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3083,6 +3339,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Gravitational force', 'Electrostatic force', 'Magnetic force', 'Nuclear force'],
     correctIndex: 0,
     solution: 'सरल समझ: प्रकृति के मूल बलों में गुरुत्वाकर्षण बल सबसे कमजोर है। अतिरिक्त तथ्य: प्रबल नाभिकीय बल सबसे मजबूत होता है।',
+    solutionEn: 'Simple understanding: Among the fundamental forces of nature, the gravitational force is the weakest. Extra fact: The strong nuclear force is the strongest.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3097,6 +3354,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Phospholipid', 'Lipoprotein', 'Protein', 'Phosphoprotein'],
     correctIndex: 0,
     solution: 'सरल समझ: प्लाज्मा झिल्ली मुख्यतः फॉस्फोलिपिड द्विपरत से बनी होती है। अतिरिक्त तथ्य: यह अर्धपारगम्य होती है।',
+    solutionEn: 'Simple understanding: The plasma membrane is mainly made of a phospholipid bilayer. Extra fact: It is semi-permeable.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3111,6 +3369,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Dhanbad', 'Nagpur', 'New Delhi', 'Chennai'],
     correctIndex: 1,
     solution: 'सरल समझ: राष्ट्रीय पर्यावरण अभियांत्रिकी शोध संस्थान (NEERI) नागपुर में स्थित है। अतिरिक्त तथ्य: इसकी स्थापना 1958 में हुई थी।',
+    solutionEn: 'Simple understanding: The National Environmental Engineering Research Institute (NEERI) is located in Nagpur. Extra fact: It was established in 1958.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3125,6 +3384,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Alarmel Valli', 'Mrinalini Sarabhai', 'Yamini Krishnamurthy', 'Rukmini Devi Arundale'],
     correctIndex: 3,
     solution: 'सरल समझ: रुक्मिणी देवी अरुंडेल ने 1936 में चेन्नई में कलाक्षेत्र फाउंडेशन की स्थापना की। अतिरिक्त तथ्य: वे भरतनाट्यम से जुड़ी थीं।',
+    solutionEn: 'Simple understanding: Rukmini Devi Arundale founded the Kalakshetra Foundation in Chennai in 1936. Extra fact: She was associated with Bharatanatyam.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3139,6 +3399,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Spiral galaxy', 'Electrical galaxy', 'Irregular galaxy', 'Elliptical galaxy'],
     correctIndex: 0,
     solution: 'सरल समझ: हमारी आकाशगंगा (मंदाकिनी या दुग्ध मेखला) सर्पिलाकार (Spiral) आकार की है और इसमें अरबों तारे हैं। अतिरिक्त तथ्य: एंड्रोमेडा हमारी आकाशगंगा के सबसे निकट की बड़ी आकाशगंगा है।',
+    solutionEn: 'Simple understanding: Our galaxy (the Milky Way) is spiral in shape and contains billions of stars. Extra fact: Andromeda is the nearest large galaxy to the Milky Way.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3153,6 +3414,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Arunachal Pradesh', 'Himachal Pradesh', 'Uttar Pradesh', 'Andhra Pradesh'],
     correctIndex: 1,
     solution: 'सरल समझ: जनगणना 2011 के अनुसार ग्रामीण भारत में महिला कार्यबल भागीदारी दर हिमाचल प्रदेश में सर्वाधिक रही। अतिरिक्त तथ्य: 2011 की जनगणना भारत की 15वीं जनगणना थी।',
+    solutionEn: 'Simple understanding: As per Census 2011, Himachal Pradesh had the highest female workforce participation rate in rural India. Extra fact: The 2011 Census was India\'s 15th census.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3167,6 +3429,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['British Constitution', 'Government of India Act, 1935', 'Irish Constitution', 'Japanese Constitution'],
     correctIndex: 1,
     solution: 'सरल समझ: संविधान में आपातकालीन प्रावधानों की पृष्ठभूमि भारत सरकार अधिनियम, 1935 से जुड़ी है। अतिरिक्त तथ्य: आपातकाल के दौरान मूल अधिकारों के निलंबन पर जर्मनी के वाइमर संविधान का प्रभाव भी देखा जाता है।',
+    solutionEn: 'Simple understanding: The background of the emergency provisions in the Constitution is linked to the Government of India Act, 1935. Extra fact: The suspension of Fundamental Rights during an emergency is also seen as influenced by Germany\'s Weimar Constitution.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3181,6 +3444,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Avogadro', 'Dalton', 'Newton', 'Pascal'],
     correctIndex: 1,
     solution: 'सरल समझ: जॉन डाल्टन ने परमाणु सिद्धांत दिया कि पदार्थ सूक्ष्म परमाणुओं से बना है। अतिरिक्त तथ्य: डाल्टन के अनुसार परमाणु अविभाज्य कण हैं।',
+    solutionEn: 'Simple understanding: John Dalton gave the atomic theory that matter is made of tiny atoms. Extra fact: According to Dalton, atoms are indivisible particles.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3195,6 +3459,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Rectilinear', 'Curvilinear', 'Periodic', 'Oscillatory'],
     correctIndex: 1,
     solution: 'सरल समझ: भाला वक्र/परवलयाकार पथ पर चलता है, इसलिए यह वक्र्रीय गति का उदाहरण है। अतिरिक्त तथ्य: इसे प्रक्षेप्य गति भी कहते हैं।',
+    solutionEn: 'Simple understanding: A javelin moves along a curved/parabolic path, so it is an example of curvilinear motion. Extra fact: This is also called projectile motion.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3209,6 +3474,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Thallophyta', 'Bryophyta', 'Pteridophyta', 'None'],
     correctIndex: 0,
     solution: 'सरल समझ: थैलोफाइटा (जैसे शैवाल) मुख्यतः जलीय होते हैं और इनका शरीर जड़-तने-पत्ती में बँटा नहीं होता। अतिरिक्त तथ्य: इनमें क्लोरोफिल पाया जाता है।',
+    solutionEn: 'Simple understanding: Thallophyta (such as algae) are mainly aquatic, and their body is not differentiated into root, stem and leaf. Extra fact: They contain chlorophyll.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3223,6 +3489,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Biotic components', 'Landform components', 'Abiotic components', 'All of the above'],
     correctIndex: 3,
     solution: 'सरल समझ: जैविक और अजैविक सभी घटकों से मिलकर पर्यावरण बनता है। अतिरिक्त तथ्य: सजीव जैविक और हवा-पानी-मिट्टी अजैविक घटक हैं।',
+    solutionEn: 'Simple understanding: The environment is made up of all biotic and abiotic components together. Extra fact: Living things are biotic components, while air, water and soil are abiotic components.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3237,6 +3504,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Manipur', 'Madhya Pradesh', 'Tamil Nadu', 'Andhra Pradesh'],
     correctIndex: 3,
     solution: 'सरल समझ: कुचिपुड़ी आंध्र प्रदेश का शास्त्रीय नृत्य है। अतिरिक्त तथ्य: भारत में 8 शास्त्रीय नृत्य मान्यता प्राप्त हैं।',
+    solutionEn: 'Simple understanding: Kuchipudi is the classical dance of Andhra Pradesh. Extra fact: 8 classical dances are recognised in India.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3251,6 +3519,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Chandrasekhar limit', 'Eddington limit', 'Hoyle limit', 'Fowler limit'],
     correctIndex: 0,
     solution: 'सरल समझ: सुब्रह्मण्यम चंद्रशेखर ने 1.44 सौर द्रव्यमान की वह सीमा बताई जिसके ऊपर के तारे श्वेत वामन न रहकर न्यूट्रॉन तारे या ब्लैक होल बनते हैं; इसे चंद्रशेखर सीमा कहते हैं। अतिरिक्त तथ्य: इस योगदान के लिए उन्हें नोबेल पुरस्कार मिला।',
+    solutionEn: 'Simple understanding: Subrahmanyan Chandrasekhar gave the limit of 1.44 solar masses above which stars no longer remain white dwarfs but become neutron stars or black holes; this is called the Chandrasekhar limit. Extra fact: He received the Nobel Prize for this contribution.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3265,6 +3534,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Monopoly', 'Oligopoly', 'Monopsony', 'Perfect competition'],
     correctIndex: 2,
     solution: 'सरल समझ: जहाँ कई विक्रेता हों और खरीदने वाला एक ही प्रमुख क्रेता हो, उसे \'एकक्रेता बाजार\' (Monopsony) कहते हैं। अतिरिक्त तथ्य: एक विक्रेता होने पर एकाधिकार (Monopoly) होता है।',
+    solutionEn: 'Simple understanding: A market with many sellers but only one major buyer is called a \'Monopsony\'. Extra fact: When there is only one seller, it is a Monopoly.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3279,6 +3549,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Year 1935', 'Year 1937', 'Year 1936', 'Year 1938'],
     correctIndex: 1,
     solution: 'सरल समझ: भारत सरकार अधिनियम, 1935 के तहत वर्ष 1937 में पहली बार प्रांतों में चुनाव हुए। अतिरिक्त तथ्य: इन चुनावों के बाद प्रांतों में लोकप्रिय सरकारें बनीं।',
+    solutionEn: 'Simple understanding: Under the Government of India Act, 1935, elections were held in the provinces for the first time in 1937. Extra fact: Popular governments were formed in the provinces after these elections.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3293,6 +3564,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['6.012×10²³', '6.022×10²³', '6.032×10²³', '6.020×10²³'],
     correctIndex: 1,
     solution: 'सरल समझ: किसी पदार्थ के 1 मोल में कणों की संख्या लगभग 6.022 × 10²³ होती है। अतिरिक्त तथ्य: इसे Nₐ से दर्शाते हैं।',
+    solutionEn: 'Simple understanding: The number of particles in 1 mole of a substance is about 6.022 × 10²³. Extra fact: It is denoted by Nₐ.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3307,6 +3579,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Sum of bodies', 'Sum of forces', 'Difference of bodies', 'Difference of magnitude of forces'],
     correctIndex: 3,
     solution: 'सरल समझ: विपरीत दिशाओं में कार्य करने वाले बलों का परिणामी उनके परिमाणों के अंतर के बराबर होता है। अतिरिक्त तथ्य: समान दिशा में होने पर बल जुड़ जाते हैं।',
+    solutionEn: 'Simple understanding: The resultant of forces acting in opposite directions equals the difference of their magnitudes. Extra fact: Forces add up when they act in the same direction.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3321,6 +3594,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['William Paley', 'Charles Darwin', 'Carl Woese', 'Robert Whittaker'],
     correctIndex: 3,
     solution: 'सरल समझ: आर. एच. व्हिटेकर ने 1969 में पाँच जगत वर्गीकरण दिया। अतिरिक्त तथ्य: ये मोनेरा, प्रोटिस्टा, कवक, पादप और जन्तु हैं।',
+    solutionEn: 'Simple understanding: R. H. Whittaker gave the five-kingdom classification in 1969. Extra fact: The kingdoms are Monera, Protista, Fungi, Plantae and Animalia.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3335,6 +3609,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['First climate report', 'Our Common Future', 'Second climate report', 'Fifth assessment'],
     correctIndex: 1,
     solution: 'सरल समझ: 1987 की \'अवर कॉमन फ्यूचर\' (ब्रंटलैंड रिपोर्ट) में धारणीय विकास की अवधारणा प्रमुखता से आई। अतिरिक्त तथ्य: इसका अर्थ भविष्य की पीढ़ियों का ध्यान रखते हुए विकास करना है।',
+    solutionEn: 'Simple understanding: The concept of sustainable development came into prominence in the 1987 report \'Our Common Future\' (Brundtland Report). Extra fact: It means development that takes care of future generations.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3349,6 +3624,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Banaras', 'Jaipur', 'Lucknow', 'Raigarh'],
     correctIndex: 2,
     solution: 'सरल समझ: ईश्वरी प्रसाद को कथक के लखनऊ घराने की शुरुआत से जोड़ा जाता है। अतिरिक्त तथ्य: कथक उत्तर भारत का शास्त्रीय नृत्य है।',
+    solutionEn: 'Simple understanding: Ishwari Prasad is associated with the beginning of the Lucknow gharana of Kathak. Extra fact: Kathak is a classical dance of North India.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3363,6 +3639,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Earth and Jupiter', 'Jupiter and Saturn', 'Saturn and Earth', 'Saturn and Uranus'],
     correctIndex: 1,
     solution: 'सरल समझ: सूर्य से ग्रहों का क्रम बुध, शुक्र, पृथ्वी, मंगल, बृहस्पति, शनि, अरुण (यूरेनस) और वरुण है; इसलिए मंगल और यूरेनस के बीच बृहस्पति और शनि आते हैं। अतिरिक्त तथ्य: बृहस्पति सबसे बड़ा ग्रह है और शनि के चारों ओर वलय हैं।',
+    solutionEn: 'Simple understanding: The order of planets from the Sun is Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune; so Jupiter and Saturn lie between Mars and Uranus. Extra fact: Jupiter is the largest planet and Saturn has rings around it.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3377,6 +3654,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Perfect competition', 'Monopoly', 'Oligopoly', 'Monopolistic competition'],
     correctIndex: 2,
     solution: 'सरल समझ: जब बाजार में कुछ ही बड़ी फर्मों का दबदबा हो, तो उसे \'अल्पाधिकार\' (Oligopoly) कहते हैं। अतिरिक्त तथ्य: इसमें फर्मों के बीच कीमत व उत्पाद रणनीति पर कड़ी नजर रहती है।',
+    solutionEn: 'Simple understanding: When a few large firms dominate the market, it is called an \'Oligopoly\'. Extra fact: In it, firms closely watch each other\'s price and product strategies.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3391,6 +3669,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Unitary', 'Parliamentary', 'Monarchical', 'Presidential'],
     correctIndex: 1,
     solution: 'सरल समझ: भारत में संसदीय शासन प्रणाली है, जहाँ कार्यपालिका विधायिका के प्रति उत्तरदायी होती है। अतिरिक्त तथ्य: भारत एक गणराज्य भी है।',
+    solutionEn: 'Simple understanding: India has a parliamentary system of government, where the executive is accountable to the legislature. Extra fact: India is also a republic.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3405,6 +3684,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['10⁻¹⁰ cm', '10⁻¹³ cm', '10⁻¹⁵ cm', '10⁻⁸ cm'],
     correctIndex: 1,
     solution: 'सरल समझ: नाभिक की त्रिज्या लगभग 10⁻¹³ सेमी (10⁻¹⁵ मीटर) होती है। अतिरिक्त तथ्य: परमाणु की त्रिज्या नाभिक से बहुत बड़ी होती है।',
+    solutionEn: 'Simple understanding: The radius of a nucleus is about 10⁻¹³ cm (10⁻¹⁵ m). Extra fact: The radius of an atom is much larger than that of its nucleus.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3419,6 +3699,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Volume', 'Area', 'Density', 'Mass'],
     correctIndex: 1,
     solution: 'सरल समझ: दाब = प्रणोद (बल) ÷ क्षेत्रफल। अतिरिक्त तथ्य: दाब का SI मात्रक पास्कल (Pa) है।',
+    solutionEn: 'Simple understanding: Pressure = Thrust (force) ÷ Area. Extra fact: The SI unit of pressure is the pascal (Pa).',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3433,6 +3714,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Meristematic', 'Sclerenchyma', 'Parenchyma', 'Collenchyma'],
     correctIndex: 3,
     solution: 'सरल समझ: कोलेन्काइमा ऊतक पौधों के अंगों को लचीलापन और सहारा देता है। अतिरिक्त तथ्य: यह जीवित कोशिकाओं से बना होता है।',
+    solutionEn: 'Simple understanding: Collenchyma tissue gives flexibility and support to plant organs. Extra fact: It is made of living cells.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3447,6 +3729,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Year 1980', 'Year 1986', 'Year 1992', 'Year 1994'],
     correctIndex: 1,
     solution: 'सरल समझ: भारत में पर्यावरण (संरक्षण) अधिनियम 1986 में पारित हुआ। अतिरिक्त तथ्य: इसे छाता विधान भी कहा जाता है।',
+    solutionEn: 'Simple understanding: The Environment (Protection) Act was passed in India in 1986. Extra fact: It is also called an umbrella legislation.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3461,6 +3744,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Manipur', 'Bihar', 'Karnataka', 'Tamil Nadu'],
     correctIndex: 3,
     solution: 'सरल समझ: भरतनाट्यम तमिलनाडु का प्रसिद्ध शास्त्रीय नृत्य है। अतिरिक्त तथ्य: इसे दासीअट्टम भी कहा जाता था।',
+    solutionEn: 'Simple understanding: Bharatanatyam is the famous classical dance of Tamil Nadu. Extra fact: It was earlier also known as Dasiattam.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3475,6 +3759,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Ionization', 'Nuclear fusion', 'Nuclear fission', 'Oxidation'],
     correctIndex: 1,
     solution: 'सरल समझ: सूर्य के केंद्र में हाइड्रोजन नाभिक जुड़कर हीलियम बनाते हैं, जिसे \'नाभिकीय संलयन\' कहते हैं और इसी से ऊर्जा निकलती है। अतिरिक्त तथ्य: सूर्य का प्रकाश पृथ्वी तक आने में लगभग 8 मिनट 20 सेकंड लगता है।',
+    solutionEn: 'Simple understanding: At the Sun\'s core, hydrogen nuclei fuse to form helium, which is called \'nuclear fusion\', and energy is released from it. Extra fact: Sunlight takes about 8 minutes 20 seconds to reach the Earth.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3489,6 +3774,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Proportional', 'Inverse', 'No relation', 'Direct'],
     correctIndex: 1,
     solution: 'सरल समझ: ब्याज दर ऊँची होने पर लोग नकद रखने के बजाय बचत/निवेश को प्राथमिकता देते हैं, इसलिए यह \'प्रतिलोम\' (उल्टा) संबंध है। अतिरिक्त तथ्य: यह मौद्रिक अर्थशास्त्र का मूल सिद्धांत है।',
+    solutionEn: 'Simple understanding: When the interest rate is high, people prefer saving/investing over holding cash, so the relationship is \'inverse\'. Extra fact: This is a basic principle of monetary economics.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3503,6 +3789,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['M. V. Pylee', 'Gunnar Myrdal', 'A. V. Dicey', 'K. C. Wheare'],
     correctIndex: 3,
     solution: 'सरल समझ: के. सी. व्हीयर ने भारतीय संविधान को अर्द्धसंघीय (Quasi-federal) कहा था। अतिरिक्त तथ्य: इसमें संघीय और एकात्मक दोनों विशेषताएँ मिलती हैं।',
+    solutionEn: 'Simple understanding: K. C. Wheare called the Indian Constitution quasi-federal. Extra fact: It has both federal and unitary features.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3517,6 +3804,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Translational', 'Rotational', 'Orbital', 'Vibrational'],
     correctIndex: 2,
     solution: 'सरल समझ: इलेक्ट्रॉन नाभिक के चारों ओर निश्चित कक्षाओं में कक्षीय गति करते हैं। अतिरिक्त तथ्य: इलेक्ट्रॉन ऋणावेशित कण है।',
+    solutionEn: 'Simple understanding: Electrons revolve around the nucleus in fixed orbits. Extra fact: The electron is a negatively charged particle.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3531,6 +3819,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Velocity', 'Acceleration', 'Mass', 'Weight'],
     correctIndex: 2,
     solution: 'सरल समझ: किसी वस्तु का जड़त्व उसके द्रव्यमान के समानुपाती होता है। अतिरिक्त तथ्य: अधिक द्रव्यमान का जड़त्व भी अधिक होता है।',
+    solutionEn: 'Simple understanding: The inertia of an object is proportional to its mass. Extra fact: An object with greater mass has greater inertia.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3545,6 +3834,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Onion peel', 'Thin cork slices', 'Pond water', 'None'],
     correctIndex: 1,
     solution: 'सरल समझ: रॉबर्ट हुक ने 1665 में कॉर्क की पतली काट में कोशिकाएँ देखी थीं। अतिरिक्त तथ्य: वे मृत कोशिकाएँ थीं।',
+    solutionEn: 'Simple understanding: Robert Hooke observed cells in a thin slice of cork in 1665. Extra fact: They were dead cells.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3559,6 +3849,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Highest quality', 'Environmentally safe products', 'Exported goods', 'Imported goods'],
     correctIndex: 1,
     solution: 'सरल समझ: इकोमार्क पर्यावरण के अनुकूल/सुरक्षित उत्पादों को दिया जाता है। अतिरिक्त तथ्य: इसे BIS द्वारा 1991 से दिया जा रहा है।',
+    solutionEn: 'Simple understanding: The Ecomark is given to environment-friendly/safe products. Extra fact: It has been awarded by the BIS since 1991.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3573,6 +3864,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Samapadam', 'Lasya style', 'Tribhanga', 'Chowk'],
     correctIndex: 1,
     solution: 'सरल समझ: केरल का मोहिनीअट्टम भावपूर्ण लास्य शैली से जुड़ा है। अतिरिक्त तथ्य: कथकली भी केरल का शास्त्रीय नृत्य है।',
+    solutionEn: 'Simple understanding: Mohiniyattam of Kerala is associated with the graceful, expressive Lasya style. Extra fact: Kathakali is also a classical dance of Kerala.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3587,6 +3879,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Mars', 'Jupiter', 'Venus', 'Saturn'],
     correctIndex: 2,
     solution: 'सरल समझ: शुक्र शाम को पश्चिम और सुबह पूर्व में चमकीला दिखता है, इसलिए इसे सांझ का तारा व भोर का तारा कहते हैं। अतिरिक्त तथ्य: यह पूर्व से पश्चिम दिशा में घूमता है।',
+    solutionEn: 'Simple understanding: Venus shines brightly in the west in the evening and in the east in the morning, so it is called the evening star and the morning star. Extra fact: It rotates from east to west.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3601,6 +3894,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['More than 183 days', 'Eight months', 'Less than 183 days', '83 days'],
     correctIndex: 2,
     solution: 'सरल समझ: जनगणना के अनुसार साल में 183 दिन से कम काम करने वाला व्यक्ति \'सीमांत श्रमिक\' कहलाता है। अतिरिक्त तथ्य: 183 दिन या अधिक काम करने वाला मुख्य श्रमिक होता है।',
+    solutionEn: 'Simple understanding: As per the Census, a person who works for less than 183 days in a year is called a \'marginal worker\'. Extra fact: A person who works 183 days or more is a main worker.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3615,6 +3909,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Act of 1909', 'Act of 1919', 'Government of India Act, 1935', 'Charter Act of 1813'],
     correctIndex: 2,
     solution: 'सरल समझ: भारत सरकार अधिनियम, 1935 ने प्रांतों में द्वैध शासन समाप्त कर प्रांतीय स्वायत्तता दी। अतिरिक्त तथ्य: इसी अधिनियम से अखिल भारतीय संघ की परिकल्पना की गई थी।',
+    solutionEn: 'Simple understanding: The Government of India Act, 1935 abolished dyarchy in the provinces and gave provincial autonomy. Extra fact: The idea of an All-India Federation was also proposed through this Act.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3629,6 +3924,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['12 grams', '120 grams', '1.2 grams', '0.12 grams'],
     correctIndex: 0,
     solution: 'सरल समझ: कार्बन-12 के 1 मोल परमाणुओं का द्रव्यमान 12 ग्राम होता है। अतिरिक्त तथ्य: मोलर द्रव्यमान ग्राम प्रति मोल में व्यक्त होता है।',
+    solutionEn: 'Simple understanding: The mass of 1 mole of carbon-12 atoms is 12 grams. Extra fact: Molar mass is expressed in grams per mole.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3643,6 +3939,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Drag', 'Buoyancy', 'Upthrust', 'Convection'],
     correctIndex: 0,
     solution: 'सरल समझ: तरल/द्रव के भीतर गति करने पर लगने वाला घर्षण बल \'अवरोध\' (Drag) कहलाता है। अतिरिक्त तथ्य: धारा-रेखित आकार इसे कम करता है।',
+    solutionEn: 'Simple understanding: The frictional force acting on an object moving through a fluid/liquid is called \'drag\'. Extra fact: A streamlined shape reduces it.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3657,6 +3954,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Golgi body', 'Mitochondria', 'Ribosome', 'Lysosome'],
     correctIndex: 1,
     solution: 'सरल समझ: माइटोकॉन्ड्रिया ATP के रूप में ऊर्जा बनाता है, इसलिए इसे पावर हाउस कहते हैं। अतिरिक्त तथ्य: इसमें स्वयं का DNA होता है।',
+    solutionEn: 'Simple understanding: Mitochondria produce energy in the form of ATP, so they are called the powerhouse of the cell. Extra fact: They have their own DNA.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3671,6 +3969,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['21 March', '23 September', '5 June', '25 May'],
     correctIndex: 2,
     solution: 'सरल समझ: प्रतिवर्ष 5 जून को विश्व पर्यावरण दिवस मनाया जाता है। अतिरिक्त तथ्य: इसकी शुरुआत 1972 के स्टॉकहोम सम्मेलन से जुड़ी है।',
+    solutionEn: 'Simple understanding: World Environment Day is celebrated every year on 5 June. Extra fact: Its beginning is linked to the 1972 Stockholm Conference.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3685,6 +3984,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['1954', '1969', '1961', '1964'],
     correctIndex: 3,
     solution: 'सरल समझ: राष्ट्रीय कथक नृत्य संस्थान की स्थापना 1964 में नई दिल्ली में हुई। अतिरिक्त तथ्य: बिरजू महाराज इसके प्रसिद्ध कलाकारों में रहे हैं।',
+    solutionEn: 'Simple understanding: The National Institute of Kathak Dance was established in New Delhi in 1964. Extra fact: Birju Maharaj was among its famous artists.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3699,6 +3999,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Mercury', 'Venus', 'Mars', 'Pluto'],
     correctIndex: 1,
     solution: 'सरल समझ: आकार और द्रव्यमान में शुक्र लगभग पृथ्वी के समान है, इसलिए इसे पृथ्वी की जुड़वाँ बहन कहते हैं। अतिरिक्त तथ्य: CO₂ की अधिकता के कारण यह सबसे गर्म ग्रह है।',
+    solutionEn: 'Simple understanding: Venus is almost similar to the Earth in size and mass, so it is called Earth\'s twin sister. Extra fact: It is the hottest planet because of its abundant CO₂.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3713,6 +4014,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Consumer durable', 'Capital good', 'Intermediate good', 'Final good'],
     correctIndex: 2,
     solution: 'सरल समझ: मध्यवर्ती वस्तुएँ आगे के उत्पादन में कच्चे/अर्ध-तैयार माल के रूप में इस्तेमाल होती हैं। अतिरिक्त तथ्य: अंतिम माल सीधे उपभोग या पूँजी निर्माण के लिए तैयार होता है।',
+    solutionEn: 'Simple understanding: Intermediate goods are used as raw/semi-finished material in further production. Extra fact: Final goods are ready for direct consumption or capital formation.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3727,6 +4029,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Asserted Parliament\'s right to legislate for India', 'Separated legislature from executive', 'Separated judiciary from executive', 'Centralized law making'],
     correctIndex: 0,
     solution: 'सरल समझ: 1773 के रेगुलेटिंग एक्ट ने कंपनी के शासन पर ब्रिटिश संसद के नियंत्रण की शुरुआत की। अतिरिक्त तथ्य: इसी के तहत 1774 में कलकत्ता में सर्वोच्च न्यायालय बना।',
+    solutionEn: 'Simple understanding: The Regulating Act of 1773 began British Parliament\'s control over the Company\'s rule. Extra fact: Under it, the Supreme Court was set up at Calcutta in 1774.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3741,6 +4044,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Proton', 'Positively charged helium ion', 'Negatively charged helium ion', 'Alpha particle'],
     correctIndex: 1,
     solution: 'सरल समझ: इलेक्ट्रॉन त्यागने पर परमाणु पर धन आवेश आता है, जिससे धनावेशित हीलियम आयन बनता है। अतिरिक्त तथ्य: आयन आवेशित परमाणु या समूह होते हैं।',
+    solutionEn: 'Simple understanding: When an atom loses an electron, it gains a positive charge, forming a positively charged helium ion. Extra fact: Ions are charged atoms or groups of atoms.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3755,6 +4059,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['m s⁻¹', 'm s⁻²', 'm s', 'm s'],
     correctIndex: 1,
     solution: 'सरल समझ: वेग परिवर्तन प्रति सेकंड को त्वरण कहते हैं, जिसका SI मात्रक m/s² (m s⁻²) है। अतिरिक्त तथ्य: यह सदिश राशि है।',
+    solutionEn: 'Simple understanding: The change in velocity per second is called acceleration, whose SI unit is m/s² (m s⁻²). Extra fact: It is a vector quantity.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3769,6 +4074,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Cellulose', 'Glucose', 'Fructose', 'Sucrose'],
     correctIndex: 0,
     solution: 'सरल समझ: पादप कोशिका भित्ति मुख्यतः सेल्यूलोज से बनी होती है। अतिरिक्त तथ्य: यह कोशिका को संरचनात्मक मजबूती देती है।',
+    solutionEn: 'Simple understanding: The plant cell wall is mainly made of cellulose. Extra fact: It gives structural strength to the cell.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3783,6 +4089,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Atmospheric warming due to greenhouse gases', 'Vegetable production at high temp', 'Crops in glasshouse', 'None'],
     correctIndex: 0,
     solution: 'सरल समझ: ग्रीनहाउस गैसों के कारण ऊष्मा रुकने से पृथ्वी का तापमान बढ़ना हरित गृह प्रभाव है। अतिरिक्त तथ्य: CO₂ और मीथेन प्रमुख ग्रीनहाउस गैसें हैं।',
+    solutionEn: 'Simple understanding: The rise in Earth\'s temperature due to heat trapped by greenhouse gases is the greenhouse effect. Extra fact: CO₂ and methane are the main greenhouse gases.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3797,6 +4104,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Kerala', 'Uttar Pradesh', 'Manipur', 'Assam'],
     correctIndex: 0,
     solution: 'सरल समझ: कथकली केरल का शास्त्रीय नृत्य है। अतिरिक्त तथ्य: इसमें चेहरे के भाव व हस्त मुद्राएँ प्रमुख होती हैं।',
+    solutionEn: 'Simple understanding: Kathakali is the classical dance of Kerala. Extra fact: Facial expressions and hand gestures (mudras) are its main features.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3811,6 +4119,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['21 June and 23 September', '21 March and 21 June', '21 March and 23 September', '23 September and 22 December'],
     correctIndex: 2,
     solution: 'सरल समझ: 21 मार्च और 23 सितंबर को सूर्य विषुवत रेखा पर सीधा चमकता है और दिन-रात बराबर होते हैं। अतिरिक्त तथ्य: 21 मार्च को बसंत विषुव और 23 सितंबर को शरद विषुव कहते हैं।',
+    solutionEn: 'Simple understanding: On 21 March and 23 September the Sun shines directly over the equator and day and night are equal. Extra fact: 21 March is called the spring (vernal) equinox and 23 September the autumn equinox.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3825,6 +4134,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['1 January 2015', '2 January 2017', '3 January 2012', '4 January 2013'],
     correctIndex: 0,
     solution: 'सरल समझ: भारत में राष्ट्रीय लेखा मानकों के अद्यतन के अंतर्गत जनवरी 2015 में GVA की अवधारणा अपनाई गई। अतिरिक्त तथ्य: GVA उत्पादन क्षेत्र में जोड़े गए मूल्य को दर्शाता है।',
+    solutionEn: 'Simple understanding: In India, the concept of GVA was adopted in January 2015 as part of the update of the national accounts standards. Extra fact: GVA shows the value added in the production sector.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3839,6 +4149,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Charter Act 1813', 'Charter Act 1833', 'Act 1909', 'Act 1919'],
     correctIndex: 1,
     solution: 'सरल समझ: 1833 के चार्टर अधिनियम से बंगाल का गवर्नर-जनरल भारत का गवर्नर-जनरल कहलाया। अतिरिक्त तथ्य: लॉर्ड विलियम बैंटिक भारत के प्रथम गवर्नर-जनरल थे।',
+    solutionEn: 'Simple understanding: By the Charter Act of 1833, the Governor-General of Bengal became the Governor-General of India. Extra fact: Lord William Bentinck was the first Governor-General of India.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3853,6 +4164,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Gaining electrons', 'Losing electrons', 'Gaining protons', 'Losing protons'],
     correctIndex: 1,
     solution: 'सरल समझ: परमाणु द्वारा इलेक्ट्रॉन त्यागने से प्रोटॉन अधिक हो जाते हैं और धनायन बनता है। अतिरिक्त तथ्य: इलेक्ट्रॉन लेने से ऋणायन बनता है।',
+    solutionEn: 'Simple understanding: When an atom loses electrons, protons exceed electrons and a cation is formed. Extra fact: Gaining electrons forms an anion.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3867,6 +4179,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Newton\'s first law', 'Second law', 'Third law', 'None'],
     correctIndex: 0,
     solution: 'सरल समझ: न्यूटन का प्रथम नियम जड़त्व का नियम है। अतिरिक्त तथ्य: यह बाहरी बल न होने पर अवस्था की स्थिरता बताता है।',
+    solutionEn: 'Simple understanding: Newton\'s first law is the law of inertia. Extra fact: It states that a body keeps its state of rest or motion when no external force acts.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3881,6 +4194,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Robert Hooke', 'Robert Brown', 'J. E. Purkinje', 'M. Schleiden'],
     correctIndex: 2,
     solution: 'सरल समझ: कोशिका के जीवित तरल पदार्थ को \'जीवद्रव्य\' नाम पुरकिंजे ने दिया। अतिरिक्त तथ्य: इसमें कोशिका द्रव्य व केंद्रक द्रव्य आते हैं।',
+    solutionEn: 'Simple understanding: The living fluid of the cell was named \'protoplasm\' by Purkinje. Extra fact: It includes the cytoplasm and the nucleoplasm.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3895,6 +4209,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Mesosphere', 'Troposphere', 'Stratosphere', 'Thermosphere'],
     correctIndex: 2,
     solution: 'सरल समझ: ओजोन परत समताप मंडल (Stratosphere) में स्थित है और UV किरणों को रोकती है। अतिरिक्त तथ्य: विश्व ओजोन दिवस 16 सितंबर को मनाया जाता है।',
+    solutionEn: 'Simple understanding: The ozone layer lies in the stratosphere and blocks UV rays. Extra fact: World Ozone Day is observed on 16 September.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3909,6 +4224,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Rabindranath Tagore, 1901', 'Rabindranath Tagore, 1905', 'Debendranath Tagore, 1915', 'Mahatma Gandhi, 1910'],
     correctIndex: 0,
     solution: 'सरल समझ: रवीन्द्रनाथ टैगोर ने 1901 में पश्चिम बंगाल में शांतिनिकेतन की स्थापना की। अतिरिक्त तथ्य: यह यूनेस्को विश्व धरोहर स्थल है।',
+    solutionEn: 'Simple understanding: Rabindranath Tagore founded Santiniketan in West Bengal in 1901. Extra fact: It is a UNESCO World Heritage Site.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3923,6 +4239,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['21', '23', '27', '25'],
     correctIndex: 2,
     solution: 'सरल समझ: चंद्रमा लगभग 27 दिन (27 दिन 7 घंटे 43 मिनट) में पृथ्वी की परिक्रमा पूरी करता है। अतिरिक्त तथ्य: इसका गुरुत्वाकर्षण पृथ्वी के गुरुत्वाकर्षण का लगभग 1/6 भाग है।',
+    solutionEn: 'Simple understanding: The Moon completes one revolution around the Earth in about 27 days (27 days 7 hours 43 minutes). Extra fact: Its gravity is about 1/6 of Earth\'s gravity.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3937,6 +4254,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Sum of all investments', 'Gross capital investment - indirect tax', 'Gross capital investment - depreciation', 'Gross investment + depreciation'],
     correctIndex: 2,
     solution: 'सरल समझ: कुल निवेश में से मूल्यह्रास (घिसावट) घटाने पर शुद्ध निवेश प्राप्त होता है। अतिरिक्त तथ्य: शुद्ध निवेश से पूँजी स्टॉक में वास्तविक वृद्धि का पता चलता है।',
+    solutionEn: 'Simple understanding: Subtracting depreciation (wear and tear) from gross investment gives net investment. Extra fact: Net investment shows the actual increase in the capital stock.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3951,6 +4269,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Indian Councils Act, 1909', 'Act 1919', 'Act 1861', 'Act 1862'],
     correctIndex: 0,
     solution: 'सरल समझ: 1909 के मार्ले-मिंटो सुधार अधिनियम द्वारा मुसलमानों के लिए पृथक निर्वाचन क्षेत्र शुरू किया गया। अतिरिक्त तथ्य: इसे भारतीय परिषद अधिनियम, 1909 कहते हैं।',
+    solutionEn: 'Simple understanding: The Morley-Minto Reforms Act of 1909 introduced separate electorates for Muslims. Extra fact: It is called the Indian Councils Act, 1909.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3965,6 +4284,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Different Z & A', 'Different Z & same A', 'Same Z but different A', 'Same Z & same A'],
     correctIndex: 2,
     solution: 'सरल समझ: समस्थानिकों का परमाणु क्रमांक समान और परमाणु द्रव्यमान भिन्न होता है। अतिरिक्त तथ्य: न्यूट्रॉनों की संख्या अलग होने से द्रव्यमान बदलता है।',
+    solutionEn: 'Simple understanding: Isotopes have the same atomic number but different mass numbers. Extra fact: The mass changes because the number of neutrons differs.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3979,6 +4299,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Remains same', 'Decreases', 'Increases', 'None'],
     correctIndex: 2,
     solution: 'सरल समझ: ध्रुवों की ओर जाने पर गुरुत्वीय त्वरण \'g\' का मान बढ़ता है। अतिरिक्त तथ्य: ध्रुवों पर g अधिकतम और विषुवत रेखा पर न्यूनतम होता है।',
+    solutionEn: 'Simple understanding: The value of acceleration due to gravity \'g\' increases as we move towards the poles. Extra fact: g is maximum at the poles and minimum at the equator.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -3993,6 +4314,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Golgi apparatus', 'Cytoplasm', 'Chloroplast', 'Protoplasm'],
     correctIndex: 1,
     solution: 'सरल समझ: ग्लाइकोलाइसिस में ग्लूकोज का पायरुवेट में विखंडन कोशिकाद्रव्य में होता है। अतिरिक्त तथ्य: यह श्वसन का पहला चरण है।',
+    solutionEn: 'Simple understanding: In glycolysis, glucose is broken down into pyruvate in the cytoplasm. Extra fact: It is the first stage of respiration.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4007,6 +4329,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Preventing ozone depletion', 'Global warming', 'Acid rain', 'Photochemical smog'],
     correctIndex: 0,
     solution: 'सरल समझ: मॉन्ट्रियल प्रोटोकॉल ओजोन परत को नुकसान पहुँचाने वाले पदार्थों को नियंत्रित करने से जुड़ा है। अतिरिक्त तथ्य: यह 16 सितंबर 1987 को अपनाया गया था।',
+    solutionEn: 'Simple understanding: The Montreal Protocol is related to controlling substances that damage the ozone layer. Extra fact: It was adopted on 16 September 1987.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4021,6 +4344,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Mohiniyattam', 'Bharatanatyam', 'Odissi', 'Sattriya'],
     correctIndex: 1,
     solution: 'सरल समझ: यामिनी कृष्णमूर्ति भरतनाट्यम और कुचिपुड़ी की प्रसिद्ध नृत्यांगना हैं। अतिरिक्त तथ्य: उन्हें पद्म विभूषण मिल चुका है।',
+    solutionEn: 'Simple understanding: Yamini Krishnamurthy is a famous dancer of Bharatanatyam and Kuchipudi. Extra fact: She has received the Padma Vibhushan.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4035,6 +4359,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Africa', 'Asia', 'North America', 'South America'],
     correctIndex: 0,
     solution: 'सरल समझ: अफ्रीका महाद्वीप से विषुवत रेखा, कर्क रेखा और मकर रेखा—तीनों गुजरती हैं। अतिरिक्त तथ्य: यह विश्व का दूसरा सबसे बड़ा महाद्वीप है।',
+    solutionEn: 'Simple understanding: The Equator, the Tropic of Cancer and the Tropic of Capricorn all pass through the continent of Africa. Extra fact: It is the second largest continent in the world.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4049,6 +4374,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Subsidy', 'Net factor income from abroad', 'Depreciation', 'Net indirect taxes'],
     correctIndex: 2,
     solution: 'सरल समझ: GDP में से मूल्यह्रास (Depreciation) घटाने पर NDP (शुद्ध घरेलू उत्पाद) मिलता है। अतिरिक्त तथ्य: NDP = GDP - मूल्यह्रास।',
+    solutionEn: 'Simple understanding: Subtracting depreciation from GDP gives NDP (Net Domestic Product). Extra fact: NDP = GDP − Depreciation.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4063,6 +4389,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['End use of religion', 'End untouchability', 'No suspension of liberty', 'Basic Structure doctrine'],
     correctIndex: 3,
     solution: 'सरल समझ: केशवानंद भारती वाद (1973) ने \'मूल ढाँचे\' का सिद्धांत दिया कि संशोधन से मूल ढाँचा नहीं बदल सकता। अतिरिक्त तथ्य: इसमें 13 न्यायाधीशों की पीठ बैठी थी।',
+    solutionEn: 'Simple understanding: The Kesavananda Bharati case (1973) gave the \'basic structure\' doctrine, that an amendment cannot alter the basic structure. Extra fact: A bench of 13 judges heard the case.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4077,6 +4404,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Hund rule', 'No two electrons have identical 4 quantum numbers', 'Uncertainty principle', 'Avogadro law'],
     correctIndex: 1,
     solution: 'सरल समझ: एक ही परमाणु के दो इलेक्ट्रॉनों की चारों क्वांटम संख्याएँ समान नहीं हो सकतीं। अतिरिक्त तथ्य: चक्रण क्वांटम संख्या विपरीत (+1/2 व -1/2) होती है।',
+    solutionEn: 'Simple understanding: No two electrons in the same atom can have all four quantum numbers the same (Pauli exclusion principle). Extra fact: The spin quantum numbers are opposite (+1/2 and −1/2).',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4091,6 +4419,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Gravitational force', 'Electrostatic force', 'Magnetic force', 'Nuclear force'],
     correctIndex: 0,
     solution: 'सरल समझ: प्रकृति के मूल बलों में गुरुत्वाकर्षण बल सबसे कमजोर है। अतिरिक्त तथ्य: प्रबल नाभिकीय बल सबसे मजबूत होता है।',
+    solutionEn: 'Simple understanding: Among the fundamental forces of nature, the gravitational force is the weakest. Extra fact: The strong nuclear force is the strongest.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4105,6 +4434,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Phospholipid', 'Lipoprotein', 'Protein', 'Phosphoprotein'],
     correctIndex: 0,
     solution: 'सरल समझ: प्लाज्मा झिल्ली मुख्यतः फॉस्फोलिपिड द्विपरत से बनी होती है। अतिरिक्त तथ्य: यह अर्धपारगम्य होती है।',
+    solutionEn: 'Simple understanding: The plasma membrane is mainly made of a phospholipid bilayer. Extra fact: It is semi-permeable.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4119,6 +4449,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Dhanbad', 'Nagpur', 'New Delhi', 'Chennai'],
     correctIndex: 1,
     solution: 'सरल समझ: राष्ट्रीय पर्यावरण अभियांत्रिकी शोध संस्थान (NEERI) नागपुर में स्थित है। अतिरिक्त तथ्य: इसकी स्थापना 1958 में हुई थी।',
+    solutionEn: 'Simple understanding: The National Environmental Engineering Research Institute (NEERI) is located in Nagpur. Extra fact: It was established in 1958.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4133,6 +4464,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Alarmel Valli', 'Mrinalini Sarabhai', 'Yamini Krishnamurthy', 'Rukmini Devi Arundale'],
     correctIndex: 3,
     solution: 'सरल समझ: रुक्मिणी देवी अरुंडेल ने 1936 में चेन्नई में कलाक्षेत्र फाउंडेशन की स्थापना की। अतिरिक्त तथ्य: वे भरतनाट्यम से जुड़ी थीं।',
+    solutionEn: 'Simple understanding: Rukmini Devi Arundale founded the Kalakshetra Foundation in Chennai in 1936. Extra fact: She was associated with Bharatanatyam.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4147,6 +4479,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Spiral galaxy', 'Electrical galaxy', 'Irregular galaxy', 'Elliptical galaxy'],
     correctIndex: 0,
     solution: 'सरल समझ: हमारी आकाशगंगा (मंदाकिनी या दुग्ध मेखला) सर्पिलाकार (Spiral) आकार की है और इसमें अरबों तारे हैं। अतिरिक्त तथ्य: एंड्रोमेडा हमारी आकाशगंगा के सबसे निकट की बड़ी आकाशगंगा है।',
+    solutionEn: 'Simple understanding: Our galaxy (the Milky Way) is spiral in shape and contains billions of stars. Extra fact: Andromeda is the nearest large galaxy to the Milky Way.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4161,6 +4494,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Arunachal Pradesh', 'Himachal Pradesh', 'Uttar Pradesh', 'Andhra Pradesh'],
     correctIndex: 1,
     solution: 'सरल समझ: जनगणना 2011 के अनुसार ग्रामीण भारत में महिला कार्यबल भागीदारी दर हिमाचल प्रदेश में सर्वाधिक रही। अतिरिक्त तथ्य: 2011 की जनगणना भारत की 15वीं जनगणना थी।',
+    solutionEn: 'Simple understanding: As per Census 2011, Himachal Pradesh had the highest female workforce participation rate in rural India. Extra fact: The 2011 Census was India\'s 15th census.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4175,6 +4509,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['British Constitution', 'Government of India Act, 1935', 'Irish Constitution', 'Japanese Constitution'],
     correctIndex: 1,
     solution: 'सरल समझ: संविधान में आपातकालीन प्रावधानों की पृष्ठभूमि भारत सरकार अधिनियम, 1935 से जुड़ी है। अतिरिक्त तथ्य: आपातकाल के दौरान मूल अधिकारों के निलंबन पर जर्मनी के वाइमर संविधान का प्रभाव भी देखा जाता है।',
+    solutionEn: 'Simple understanding: The background of the emergency provisions in the Constitution is linked to the Government of India Act, 1935. Extra fact: The suspension of Fundamental Rights during an emergency is also seen as influenced by Germany\'s Weimar Constitution.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4189,6 +4524,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Avogadro', 'Dalton', 'Newton', 'Pascal'],
     correctIndex: 1,
     solution: 'सरल समझ: जॉन डाल्टन ने परमाणु सिद्धांत दिया कि पदार्थ सूक्ष्म परमाणुओं से बना है। अतिरिक्त तथ्य: डाल्टन के अनुसार परमाणु अविभाज्य कण हैं।',
+    solutionEn: 'Simple understanding: John Dalton gave the atomic theory that matter is made of tiny atoms. Extra fact: According to Dalton, atoms are indivisible particles.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4203,6 +4539,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Rectilinear', 'Curvilinear', 'Periodic', 'Oscillatory'],
     correctIndex: 1,
     solution: 'सरल समझ: भाला वक्र/परवलयाकार पथ पर चलता है, इसलिए यह वक्र्रीय गति का उदाहरण है। अतिरिक्त तथ्य: इसे प्रक्षेप्य गति भी कहते हैं।',
+    solutionEn: 'Simple understanding: A javelin moves along a curved/parabolic path, so it is an example of curvilinear motion. Extra fact: This is also called projectile motion.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4217,6 +4554,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Thallophyta', 'Bryophyta', 'Pteridophyta', 'None'],
     correctIndex: 0,
     solution: 'सरल समझ: थैलोफाइटा (जैसे शैवाल) मुख्यतः जलीय होते हैं और इनका शरीर जड़-तने-पत्ती में बँटा नहीं होता। अतिरिक्त तथ्य: इनमें क्लोरोफिल पाया जाता है।',
+    solutionEn: 'Simple understanding: Thallophyta (such as algae) are mainly aquatic, and their body is not differentiated into root, stem and leaf. Extra fact: They contain chlorophyll.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4231,6 +4569,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Biotic components', 'Landform components', 'Abiotic components', 'All of the above'],
     correctIndex: 3,
     solution: 'सरल समझ: जैविक और अजैविक सभी घटकों से मिलकर पर्यावरण बनता है। अतिरिक्त तथ्य: सजीव जैविक और हवा-पानी-मिट्टी अजैविक घटक हैं।',
+    solutionEn: 'Simple understanding: The environment is made up of all biotic and abiotic components together. Extra fact: Living things are biotic components, while air, water and soil are abiotic components.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4245,6 +4584,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Manipur', 'Madhya Pradesh', 'Tamil Nadu', 'Andhra Pradesh'],
     correctIndex: 3,
     solution: 'सरल समझ: कुचिपुड़ी आंध्र प्रदेश का शास्त्रीय नृत्य है। अतिरिक्त तथ्य: भारत में 8 शास्त्रीय नृत्य मान्यता प्राप्त हैं।',
+    solutionEn: 'Simple understanding: Kuchipudi is the classical dance of Andhra Pradesh. Extra fact: 8 classical dances are recognised in India.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4259,6 +4599,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Chandrasekhar limit', 'Eddington limit', 'Hoyle limit', 'Fowler limit'],
     correctIndex: 0,
     solution: 'सरल समझ: सुब्रह्मण्यम चंद्रशेखर ने 1.44 सौर द्रव्यमान की वह सीमा बताई जिसके ऊपर के तारे श्वेत वामन न रहकर न्यूट्रॉन तारे या ब्लैक होल बनते हैं; इसे चंद्रशेखर सीमा कहते हैं। अतिरिक्त तथ्य: इस योगदान के लिए उन्हें नोबेल पुरस्कार मिला।',
+    solutionEn: 'Simple understanding: Subrahmanyan Chandrasekhar gave the limit of 1.44 solar masses above which stars no longer remain white dwarfs but become neutron stars or black holes; this is called the Chandrasekhar limit. Extra fact: He received the Nobel Prize for this contribution.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4273,6 +4614,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Monopoly', 'Oligopoly', 'Monopsony', 'Perfect competition'],
     correctIndex: 2,
     solution: 'सरल समझ: जहाँ कई विक्रेता हों और खरीदने वाला एक ही प्रमुख क्रेता हो, उसे \'एकक्रेता बाजार\' (Monopsony) कहते हैं। अतिरिक्त तथ्य: एक विक्रेता होने पर एकाधिकार (Monopoly) होता है।',
+    solutionEn: 'Simple understanding: A market with many sellers but only one major buyer is called a \'Monopsony\'. Extra fact: When there is only one seller, it is a Monopoly.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4287,6 +4629,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Year 1935', 'Year 1937', 'Year 1936', 'Year 1938'],
     correctIndex: 1,
     solution: 'सरल समझ: भारत सरकार अधिनियम, 1935 के तहत वर्ष 1937 में पहली बार प्रांतों में चुनाव हुए। अतिरिक्त तथ्य: इन चुनावों के बाद प्रांतों में लोकप्रिय सरकारें बनीं।',
+    solutionEn: 'Simple understanding: Under the Government of India Act, 1935, elections were held in the provinces for the first time in 1937. Extra fact: Popular governments were formed in the provinces after these elections.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4301,6 +4644,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['6.012×10²³', '6.022×10²³', '6.032×10²³', '6.020×10²³'],
     correctIndex: 1,
     solution: 'सरल समझ: किसी पदार्थ के 1 मोल में कणों की संख्या लगभग 6.022 × 10²³ होती है। अतिरिक्त तथ्य: इसे Nₐ से दर्शाते हैं।',
+    solutionEn: 'Simple understanding: The number of particles in 1 mole of a substance is about 6.022 × 10²³. Extra fact: It is denoted by Nₐ.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4315,6 +4659,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Sum of bodies', 'Sum of forces', 'Difference of bodies', 'Difference of magnitude of forces'],
     correctIndex: 3,
     solution: 'सरल समझ: विपरीत दिशाओं में कार्य करने वाले बलों का परिणामी उनके परिमाणों के अंतर के बराबर होता है। अतिरिक्त तथ्य: समान दिशा में होने पर बल जुड़ जाते हैं।',
+    solutionEn: 'Simple understanding: The resultant of forces acting in opposite directions equals the difference of their magnitudes. Extra fact: Forces add up when they act in the same direction.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4329,6 +4674,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['William Paley', 'Charles Darwin', 'Carl Woese', 'Robert Whittaker'],
     correctIndex: 3,
     solution: 'सरल समझ: आर. एच. व्हिटेकर ने 1969 में पाँच जगत वर्गीकरण दिया। अतिरिक्त तथ्य: ये मोनेरा, प्रोटिस्टा, कवक, पादप और जन्तु हैं।',
+    solutionEn: 'Simple understanding: R. H. Whittaker gave the five-kingdom classification in 1969. Extra fact: The kingdoms are Monera, Protista, Fungi, Plantae and Animalia.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4343,6 +4689,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['First climate report', 'Our Common Future', 'Second climate report', 'Fifth assessment'],
     correctIndex: 1,
     solution: 'सरल समझ: 1987 की \'अवर कॉमन फ्यूचर\' (ब्रंटलैंड रिपोर्ट) में धारणीय विकास की अवधारणा प्रमुखता से आई। अतिरिक्त तथ्य: इसका अर्थ भविष्य की पीढ़ियों का ध्यान रखते हुए विकास करना है।',
+    solutionEn: 'Simple understanding: The concept of sustainable development came into prominence in the 1987 report \'Our Common Future\' (Brundtland Report). Extra fact: It means development that takes care of future generations.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4357,6 +4704,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Banaras', 'Jaipur', 'Lucknow', 'Raigarh'],
     correctIndex: 2,
     solution: 'सरल समझ: ईश्वरी प्रसाद को कथक के लखनऊ घराने की शुरुआत से जोड़ा जाता है। अतिरिक्त तथ्य: कथक उत्तर भारत का शास्त्रीय नृत्य है।',
+    solutionEn: 'Simple understanding: Ishwari Prasad is associated with the beginning of the Lucknow gharana of Kathak. Extra fact: Kathak is a classical dance of North India.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4371,6 +4719,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Earth and Jupiter', 'Jupiter and Saturn', 'Saturn and Earth', 'Saturn and Uranus'],
     correctIndex: 1,
     solution: 'सरल समझ: सूर्य से ग्रहों का क्रम बुध, शुक्र, पृथ्वी, मंगल, बृहस्पति, शनि, अरुण (यूरेनस) और वरुण है; इसलिए मंगल और यूरेनस के बीच बृहस्पति और शनि आते हैं। अतिरिक्त तथ्य: बृहस्पति सबसे बड़ा ग्रह है और शनि के चारों ओर वलय हैं।',
+    solutionEn: 'Simple understanding: The order of planets from the Sun is Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune; so Jupiter and Saturn lie between Mars and Uranus. Extra fact: Jupiter is the largest planet and Saturn has rings around it.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4385,6 +4734,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Perfect competition', 'Monopoly', 'Oligopoly', 'Monopolistic competition'],
     correctIndex: 2,
     solution: 'सरल समझ: जब बाजार में कुछ ही बड़ी फर्मों का दबदबा हो, तो उसे \'अल्पाधिकार\' (Oligopoly) कहते हैं। अतिरिक्त तथ्य: इसमें फर्मों के बीच कीमत व उत्पाद रणनीति पर कड़ी नजर रहती है।',
+    solutionEn: 'Simple understanding: When a few large firms dominate the market, it is called an \'Oligopoly\'. Extra fact: In it, firms closely watch each other\'s price and product strategies.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4399,6 +4749,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Unitary', 'Parliamentary', 'Monarchical', 'Presidential'],
     correctIndex: 1,
     solution: 'सरल समझ: भारत में संसदीय शासन प्रणाली है, जहाँ कार्यपालिका विधायिका के प्रति उत्तरदायी होती है। अतिरिक्त तथ्य: भारत एक गणराज्य भी है।',
+    solutionEn: 'Simple understanding: India has a parliamentary system of government, where the executive is accountable to the legislature. Extra fact: India is also a republic.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4413,6 +4764,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['10⁻¹⁰ cm', '10⁻¹³ cm', '10⁻¹⁵ cm', '10⁻⁸ cm'],
     correctIndex: 1,
     solution: 'सरल समझ: नाभिक की त्रिज्या लगभग 10⁻¹³ सेमी (10⁻¹⁵ मीटर) होती है। अतिरिक्त तथ्य: परमाणु की त्रिज्या नाभिक से बहुत बड़ी होती है।',
+    solutionEn: 'Simple understanding: The radius of a nucleus is about 10⁻¹³ cm (10⁻¹⁵ m). Extra fact: The radius of an atom is much larger than that of its nucleus.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4427,6 +4779,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Volume', 'Area', 'Density', 'Mass'],
     correctIndex: 1,
     solution: 'सरल समझ: दाब = प्रणोद (बल) ÷ क्षेत्रफल। अतिरिक्त तथ्य: दाब का SI मात्रक पास्कल (Pa) है।',
+    solutionEn: 'Simple understanding: Pressure = Thrust (force) ÷ Area. Extra fact: The SI unit of pressure is the pascal (Pa).',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4441,6 +4794,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Meristematic', 'Sclerenchyma', 'Parenchyma', 'Collenchyma'],
     correctIndex: 3,
     solution: 'सरल समझ: कोलेन्काइमा ऊतक पौधों के अंगों को लचीलापन और सहारा देता है। अतिरिक्त तथ्य: यह जीवित कोशिकाओं से बना होता है।',
+    solutionEn: 'Simple understanding: Collenchyma tissue gives flexibility and support to plant organs. Extra fact: It is made of living cells.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4455,6 +4809,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Year 1980', 'Year 1986', 'Year 1992', 'Year 1994'],
     correctIndex: 1,
     solution: 'सरल समझ: भारत में पर्यावरण (संरक्षण) अधिनियम 1986 में पारित हुआ। अतिरिक्त तथ्य: इसे छाता विधान भी कहा जाता है।',
+    solutionEn: 'Simple understanding: The Environment (Protection) Act was passed in India in 1986. Extra fact: It is also called an umbrella legislation.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4469,6 +4824,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Manipur', 'Bihar', 'Karnataka', 'Tamil Nadu'],
     correctIndex: 3,
     solution: 'सरल समझ: भरतनाट्यम तमिलनाडु का प्रसिद्ध शास्त्रीय नृत्य है। अतिरिक्त तथ्य: इसे दासीअट्टम भी कहा जाता था।',
+    solutionEn: 'Simple understanding: Bharatanatyam is the famous classical dance of Tamil Nadu. Extra fact: It was earlier also known as Dasiattam.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4483,6 +4839,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Ionization', 'Nuclear fusion', 'Nuclear fission', 'Oxidation'],
     correctIndex: 1,
     solution: 'सरल समझ: सूर्य के केंद्र में हाइड्रोजन नाभिक जुड़कर हीलियम बनाते हैं, जिसे \'नाभिकीय संलयन\' कहते हैं और इसी से ऊर्जा निकलती है। अतिरिक्त तथ्य: सूर्य का प्रकाश पृथ्वी तक आने में लगभग 8 मिनट 20 सेकंड लगता है।',
+    solutionEn: 'Simple understanding: At the Sun\'s core, hydrogen nuclei fuse to form helium, which is called \'nuclear fusion\', and energy is released from it. Extra fact: Sunlight takes about 8 minutes 20 seconds to reach the Earth.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4497,6 +4854,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Proportional', 'Inverse', 'No relation', 'Direct'],
     correctIndex: 1,
     solution: 'सरल समझ: ब्याज दर ऊँची होने पर लोग नकद रखने के बजाय बचत/निवेश को प्राथमिकता देते हैं, इसलिए यह \'प्रतिलोम\' (उल्टा) संबंध है। अतिरिक्त तथ्य: यह मौद्रिक अर्थशास्त्र का मूल सिद्धांत है।',
+    solutionEn: 'Simple understanding: When the interest rate is high, people prefer saving/investing over holding cash, so the relationship is \'inverse\'. Extra fact: This is a basic principle of monetary economics.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4511,6 +4869,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['M. V. Pylee', 'Gunnar Myrdal', 'A. V. Dicey', 'K. C. Wheare'],
     correctIndex: 3,
     solution: 'सरल समझ: के. सी. व्हीयर ने भारतीय संविधान को अर्द्धसंघीय (Quasi-federal) कहा था। अतिरिक्त तथ्य: इसमें संघीय और एकात्मक दोनों विशेषताएँ मिलती हैं।',
+    solutionEn: 'Simple understanding: K. C. Wheare called the Indian Constitution quasi-federal. Extra fact: It has both federal and unitary features.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4525,6 +4884,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Translational', 'Rotational', 'Orbital', 'Vibrational'],
     correctIndex: 2,
     solution: 'सरल समझ: इलेक्ट्रॉन नाभिक के चारों ओर निश्चित कक्षाओं में कक्षीय गति करते हैं। अतिरिक्त तथ्य: इलेक्ट्रॉन ऋणावेशित कण है।',
+    solutionEn: 'Simple understanding: Electrons revolve around the nucleus in fixed orbits. Extra fact: The electron is a negatively charged particle.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4539,6 +4899,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Velocity', 'Acceleration', 'Mass', 'Weight'],
     correctIndex: 2,
     solution: 'सरल समझ: किसी वस्तु का जड़त्व उसके द्रव्यमान के समानुपाती होता है। अतिरिक्त तथ्य: अधिक द्रव्यमान का जड़त्व भी अधिक होता है।',
+    solutionEn: 'Simple understanding: The inertia of an object is proportional to its mass. Extra fact: An object with greater mass has greater inertia.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4553,6 +4914,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Onion peel', 'Thin cork slices', 'Pond water', 'None'],
     correctIndex: 1,
     solution: 'सरल समझ: रॉबर्ट हुक ने 1665 में कॉर्क की पतली काट में कोशिकाएँ देखी थीं। अतिरिक्त तथ्य: वे मृत कोशिकाएँ थीं।',
+    solutionEn: 'Simple understanding: Robert Hooke observed cells in a thin slice of cork in 1665. Extra fact: They were dead cells.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4567,6 +4929,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Highest quality', 'Environmentally safe products', 'Exported goods', 'Imported goods'],
     correctIndex: 1,
     solution: 'सरल समझ: इकोमार्क पर्यावरण के अनुकूल/सुरक्षित उत्पादों को दिया जाता है। अतिरिक्त तथ्य: इसे BIS द्वारा 1991 से दिया जा रहा है।',
+    solutionEn: 'Simple understanding: The Ecomark is given to environment-friendly/safe products. Extra fact: It has been awarded by the BIS since 1991.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4581,6 +4944,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Samapadam', 'Lasya style', 'Tribhanga', 'Chowk'],
     correctIndex: 1,
     solution: 'सरल समझ: केरल का मोहिनीअट्टम भावपूर्ण लास्य शैली से जुड़ा है। अतिरिक्त तथ्य: कथकली भी केरल का शास्त्रीय नृत्य है।',
+    solutionEn: 'Simple understanding: Mohiniyattam of Kerala is associated with the graceful, expressive Lasya style. Extra fact: Kathakali is also a classical dance of Kerala.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4595,6 +4959,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Mars', 'Jupiter', 'Venus', 'Saturn'],
     correctIndex: 2,
     solution: 'सरल समझ: शुक्र शाम को पश्चिम और सुबह पूर्व में चमकीला दिखता है, इसलिए इसे सांझ का तारा व भोर का तारा कहते हैं। अतिरिक्त तथ्य: यह पूर्व से पश्चिम दिशा में घूमता है।',
+    solutionEn: 'Simple understanding: Venus shines brightly in the west in the evening and in the east in the morning, so it is called the evening star and the morning star. Extra fact: It rotates from east to west.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4609,6 +4974,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['More than 183 days', 'Eight months', 'Less than 183 days', '83 days'],
     correctIndex: 2,
     solution: 'सरल समझ: जनगणना के अनुसार साल में 183 दिन से कम काम करने वाला व्यक्ति \'सीमांत श्रमिक\' कहलाता है। अतिरिक्त तथ्य: 183 दिन या अधिक काम करने वाला मुख्य श्रमिक होता है।',
+    solutionEn: 'Simple understanding: As per the Census, a person who works for less than 183 days in a year is called a \'marginal worker\'. Extra fact: A person who works 183 days or more is a main worker.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4623,6 +4989,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Act of 1909', 'Act of 1919', 'Government of India Act, 1935', 'Charter Act of 1813'],
     correctIndex: 2,
     solution: 'सरल समझ: भारत सरकार अधिनियम, 1935 ने प्रांतों में द्वैध शासन समाप्त कर प्रांतीय स्वायत्तता दी। अतिरिक्त तथ्य: इसी अधिनियम से अखिल भारतीय संघ की परिकल्पना की गई थी।',
+    solutionEn: 'Simple understanding: The Government of India Act, 1935 abolished dyarchy in the provinces and gave provincial autonomy. Extra fact: The idea of an All-India Federation was also proposed through this Act.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4637,6 +5004,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['12 grams', '120 grams', '1.2 grams', '0.12 grams'],
     correctIndex: 0,
     solution: 'सरल समझ: कार्बन-12 के 1 मोल परमाणुओं का द्रव्यमान 12 ग्राम होता है। अतिरिक्त तथ्य: मोलर द्रव्यमान ग्राम प्रति मोल में व्यक्त होता है।',
+    solutionEn: 'Simple understanding: The mass of 1 mole of carbon-12 atoms is 12 grams. Extra fact: Molar mass is expressed in grams per mole.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4651,6 +5019,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Drag', 'Buoyancy', 'Upthrust', 'Convection'],
     correctIndex: 0,
     solution: 'सरल समझ: तरल/द्रव के भीतर गति करने पर लगने वाला घर्षण बल \'अवरोध\' (Drag) कहलाता है। अतिरिक्त तथ्य: धारा-रेखित आकार इसे कम करता है।',
+    solutionEn: 'Simple understanding: The frictional force acting on an object moving through a fluid/liquid is called \'drag\'. Extra fact: A streamlined shape reduces it.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4665,6 +5034,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Golgi body', 'Mitochondria', 'Ribosome', 'Lysosome'],
     correctIndex: 1,
     solution: 'सरल समझ: माइटोकॉन्ड्रिया ATP के रूप में ऊर्जा बनाता है, इसलिए इसे पावर हाउस कहते हैं। अतिरिक्त तथ्य: इसमें स्वयं का DNA होता है।',
+    solutionEn: 'Simple understanding: Mitochondria produce energy in the form of ATP, so they are called the powerhouse of the cell. Extra fact: They have their own DNA.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4679,6 +5049,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['21 March', '23 September', '5 June', '25 May'],
     correctIndex: 2,
     solution: 'सरल समझ: प्रतिवर्ष 5 जून को विश्व पर्यावरण दिवस मनाया जाता है। अतिरिक्त तथ्य: इसकी शुरुआत 1972 के स्टॉकहोम सम्मेलन से जुड़ी है।',
+    solutionEn: 'Simple understanding: World Environment Day is celebrated every year on 5 June. Extra fact: Its beginning is linked to the 1972 Stockholm Conference.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4693,6 +5064,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['1954', '1969', '1961', '1964'],
     correctIndex: 3,
     solution: 'सरल समझ: राष्ट्रीय कथक नृत्य संस्थान की स्थापना 1964 में नई दिल्ली में हुई। अतिरिक्त तथ्य: बिरजू महाराज इसके प्रसिद्ध कलाकारों में रहे हैं।',
+    solutionEn: 'Simple understanding: The National Institute of Kathak Dance was established in New Delhi in 1964. Extra fact: Birju Maharaj was among its famous artists.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4707,6 +5079,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Mercury', 'Venus', 'Mars', 'Pluto'],
     correctIndex: 1,
     solution: 'सरल समझ: आकार और द्रव्यमान में शुक्र लगभग पृथ्वी के समान है, इसलिए इसे पृथ्वी की जुड़वाँ बहन कहते हैं। अतिरिक्त तथ्य: CO₂ की अधिकता के कारण यह सबसे गर्म ग्रह है।',
+    solutionEn: 'Simple understanding: Venus is almost similar to the Earth in size and mass, so it is called Earth\'s twin sister. Extra fact: It is the hottest planet because of its abundant CO₂.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4721,6 +5094,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Consumer durable', 'Capital good', 'Intermediate good', 'Final good'],
     correctIndex: 2,
     solution: 'सरल समझ: मध्यवर्ती वस्तुएँ आगे के उत्पादन में कच्चे/अर्ध-तैयार माल के रूप में इस्तेमाल होती हैं। अतिरिक्त तथ्य: अंतिम माल सीधे उपभोग या पूँजी निर्माण के लिए तैयार होता है।',
+    solutionEn: 'Simple understanding: Intermediate goods are used as raw/semi-finished material in further production. Extra fact: Final goods are ready for direct consumption or capital formation.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4735,6 +5109,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Asserted Parliament\'s right to legislate for India', 'Separated legislature from executive', 'Separated judiciary from executive', 'Centralized law making'],
     correctIndex: 0,
     solution: 'सरल समझ: 1773 के रेगुलेटिंग एक्ट ने कंपनी के शासन पर ब्रिटिश संसद के नियंत्रण की शुरुआत की। अतिरिक्त तथ्य: इसी के तहत 1774 में कलकत्ता में सर्वोच्च न्यायालय बना।',
+    solutionEn: 'Simple understanding: The Regulating Act of 1773 began British Parliament\'s control over the Company\'s rule. Extra fact: Under it, the Supreme Court was set up at Calcutta in 1774.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4749,6 +5124,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Proton', 'Positively charged helium ion', 'Negatively charged helium ion', 'Alpha particle'],
     correctIndex: 1,
     solution: 'सरल समझ: इलेक्ट्रॉन त्यागने पर परमाणु पर धन आवेश आता है, जिससे धनावेशित हीलियम आयन बनता है। अतिरिक्त तथ्य: आयन आवेशित परमाणु या समूह होते हैं।',
+    solutionEn: 'Simple understanding: When an atom loses an electron, it gains a positive charge, forming a positively charged helium ion. Extra fact: Ions are charged atoms or groups of atoms.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4763,6 +5139,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['m s⁻¹', 'm s⁻²', 'm s', 'm s'],
     correctIndex: 1,
     solution: 'सरल समझ: वेग परिवर्तन प्रति सेकंड को त्वरण कहते हैं, जिसका SI मात्रक m/s² (m s⁻²) है। अतिरिक्त तथ्य: यह सदिश राशि है।',
+    solutionEn: 'Simple understanding: The change in velocity per second is called acceleration, whose SI unit is m/s² (m s⁻²). Extra fact: It is a vector quantity.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4777,6 +5154,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Cellulose', 'Glucose', 'Fructose', 'Sucrose'],
     correctIndex: 0,
     solution: 'सरल समझ: पादप कोशिका भित्ति मुख्यतः सेल्यूलोज से बनी होती है। अतिरिक्त तथ्य: यह कोशिका को संरचनात्मक मजबूती देती है।',
+    solutionEn: 'Simple understanding: The plant cell wall is mainly made of cellulose. Extra fact: It gives structural strength to the cell.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4791,6 +5169,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Atmospheric warming due to greenhouse gases', 'Vegetable production at high temp', 'Crops in glasshouse', 'None'],
     correctIndex: 0,
     solution: 'सरल समझ: ग्रीनहाउस गैसों के कारण ऊष्मा रुकने से पृथ्वी का तापमान बढ़ना हरित गृह प्रभाव है। अतिरिक्त तथ्य: CO₂ और मीथेन प्रमुख ग्रीनहाउस गैसें हैं।',
+    solutionEn: 'Simple understanding: The rise in Earth\'s temperature due to heat trapped by greenhouse gases is the greenhouse effect. Extra fact: CO₂ and methane are the main greenhouse gases.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4805,6 +5184,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Kerala', 'Uttar Pradesh', 'Manipur', 'Assam'],
     correctIndex: 0,
     solution: 'सरल समझ: कथकली केरल का शास्त्रीय नृत्य है। अतिरिक्त तथ्य: इसमें चेहरे के भाव व हस्त मुद्राएँ प्रमुख होती हैं।',
+    solutionEn: 'Simple understanding: Kathakali is the classical dance of Kerala. Extra fact: Facial expressions and hand gestures (mudras) are its main features.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4819,6 +5199,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['21 June and 23 September', '21 March and 21 June', '21 March and 23 September', '23 September and 22 December'],
     correctIndex: 2,
     solution: 'सरल समझ: 21 मार्च और 23 सितंबर को सूर्य विषुवत रेखा पर सीधा चमकता है और दिन-रात बराबर होते हैं। अतिरिक्त तथ्य: 21 मार्च को बसंत विषुव और 23 सितंबर को शरद विषुव कहते हैं।',
+    solutionEn: 'Simple understanding: On 21 March and 23 September the Sun shines directly over the equator and day and night are equal. Extra fact: 21 March is called the spring (vernal) equinox and 23 September the autumn equinox.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4833,6 +5214,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['1 January 2015', '2 January 2017', '3 January 2012', '4 January 2013'],
     correctIndex: 0,
     solution: 'सरल समझ: भारत में राष्ट्रीय लेखा मानकों के अद्यतन के अंतर्गत जनवरी 2015 में GVA की अवधारणा अपनाई गई। अतिरिक्त तथ्य: GVA उत्पादन क्षेत्र में जोड़े गए मूल्य को दर्शाता है।',
+    solutionEn: 'Simple understanding: In India, the concept of GVA was adopted in January 2015 as part of the update of the national accounts standards. Extra fact: GVA shows the value added in the production sector.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4847,6 +5229,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Charter Act 1813', 'Charter Act 1833', 'Act 1909', 'Act 1919'],
     correctIndex: 1,
     solution: 'सरल समझ: 1833 के चार्टर अधिनियम से बंगाल का गवर्नर-जनरल भारत का गवर्नर-जनरल कहलाया। अतिरिक्त तथ्य: लॉर्ड विलियम बैंटिक भारत के प्रथम गवर्नर-जनरल थे।',
+    solutionEn: 'Simple understanding: By the Charter Act of 1833, the Governor-General of Bengal became the Governor-General of India. Extra fact: Lord William Bentinck was the first Governor-General of India.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4861,6 +5244,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Gaining electrons', 'Losing electrons', 'Gaining protons', 'Losing protons'],
     correctIndex: 1,
     solution: 'सरल समझ: परमाणु द्वारा इलेक्ट्रॉन त्यागने से प्रोटॉन अधिक हो जाते हैं और धनायन बनता है। अतिरिक्त तथ्य: इलेक्ट्रॉन लेने से ऋणायन बनता है।',
+    solutionEn: 'Simple understanding: When an atom loses electrons, protons exceed electrons and a cation is formed. Extra fact: Gaining electrons forms an anion.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4875,6 +5259,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Newton\'s first law', 'Second law', 'Third law', 'None'],
     correctIndex: 0,
     solution: 'सरल समझ: न्यूटन का प्रथम नियम जड़त्व का नियम है। अतिरिक्त तथ्य: यह बाहरी बल न होने पर अवस्था की स्थिरता बताता है।',
+    solutionEn: 'Simple understanding: Newton\'s first law is the law of inertia. Extra fact: It states that a body keeps its state of rest or motion when no external force acts.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4889,6 +5274,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Robert Hooke', 'Robert Brown', 'J. E. Purkinje', 'M. Schleiden'],
     correctIndex: 2,
     solution: 'सरल समझ: कोशिका के जीवित तरल पदार्थ को \'जीवद्रव्य\' नाम पुरकिंजे ने दिया। अतिरिक्त तथ्य: इसमें कोशिका द्रव्य व केंद्रक द्रव्य आते हैं।',
+    solutionEn: 'Simple understanding: The living fluid of the cell was named \'protoplasm\' by Purkinje. Extra fact: It includes the cytoplasm and the nucleoplasm.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4903,6 +5289,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Mesosphere', 'Troposphere', 'Stratosphere', 'Thermosphere'],
     correctIndex: 2,
     solution: 'सरल समझ: ओजोन परत समताप मंडल (Stratosphere) में स्थित है और UV किरणों को रोकती है। अतिरिक्त तथ्य: विश्व ओजोन दिवस 16 सितंबर को मनाया जाता है।',
+    solutionEn: 'Simple understanding: The ozone layer lies in the stratosphere and blocks UV rays. Extra fact: World Ozone Day is observed on 16 September.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4917,6 +5304,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Rabindranath Tagore, 1901', 'Rabindranath Tagore, 1905', 'Debendranath Tagore, 1915', 'Mahatma Gandhi, 1910'],
     correctIndex: 0,
     solution: 'सरल समझ: रवीन्द्रनाथ टैगोर ने 1901 में पश्चिम बंगाल में शांतिनिकेतन की स्थापना की। अतिरिक्त तथ्य: यह यूनेस्को विश्व धरोहर स्थल है।',
+    solutionEn: 'Simple understanding: Rabindranath Tagore founded Santiniketan in West Bengal in 1901. Extra fact: It is a UNESCO World Heritage Site.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4931,6 +5319,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['21', '23', '27', '25'],
     correctIndex: 2,
     solution: 'सरल समझ: चंद्रमा लगभग 27 दिन (27 दिन 7 घंटे 43 मिनट) में पृथ्वी की परिक्रमा पूरी करता है। अतिरिक्त तथ्य: इसका गुरुत्वाकर्षण पृथ्वी के गुरुत्वाकर्षण का लगभग 1/6 भाग है।',
+    solutionEn: 'Simple understanding: The Moon completes one revolution around the Earth in about 27 days (27 days 7 hours 43 minutes). Extra fact: Its gravity is about 1/6 of Earth\'s gravity.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4945,6 +5334,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Sum of all investments', 'Gross capital investment - indirect tax', 'Gross capital investment - depreciation', 'Gross investment + depreciation'],
     correctIndex: 2,
     solution: 'सरल समझ: कुल निवेश में से मूल्यह्रास (घिसावट) घटाने पर शुद्ध निवेश प्राप्त होता है। अतिरिक्त तथ्य: शुद्ध निवेश से पूँजी स्टॉक में वास्तविक वृद्धि का पता चलता है।',
+    solutionEn: 'Simple understanding: Subtracting depreciation (wear and tear) from gross investment gives net investment. Extra fact: Net investment shows the actual increase in the capital stock.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4959,6 +5349,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Indian Councils Act, 1909', 'Act 1919', 'Act 1861', 'Act 1862'],
     correctIndex: 0,
     solution: 'सरल समझ: 1909 के मार्ले-मिंटो सुधार अधिनियम द्वारा मुसलमानों के लिए पृथक निर्वाचन क्षेत्र शुरू किया गया। अतिरिक्त तथ्य: इसे भारतीय परिषद अधिनियम, 1909 कहते हैं।',
+    solutionEn: 'Simple understanding: The Morley-Minto Reforms Act of 1909 introduced separate electorates for Muslims. Extra fact: It is called the Indian Councils Act, 1909.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4973,6 +5364,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Different Z & A', 'Different Z & same A', 'Same Z but different A', 'Same Z & same A'],
     correctIndex: 2,
     solution: 'सरल समझ: समस्थानिकों का परमाणु क्रमांक समान और परमाणु द्रव्यमान भिन्न होता है। अतिरिक्त तथ्य: न्यूट्रॉनों की संख्या अलग होने से द्रव्यमान बदलता है।',
+    solutionEn: 'Simple understanding: Isotopes have the same atomic number but different mass numbers. Extra fact: The mass changes because the number of neutrons differs.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -4987,6 +5379,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Remains same', 'Decreases', 'Increases', 'None'],
     correctIndex: 2,
     solution: 'सरल समझ: ध्रुवों की ओर जाने पर गुरुत्वीय त्वरण \'g\' का मान बढ़ता है। अतिरिक्त तथ्य: ध्रुवों पर g अधिकतम और विषुवत रेखा पर न्यूनतम होता है।',
+    solutionEn: 'Simple understanding: The value of acceleration due to gravity \'g\' increases as we move towards the poles. Extra fact: g is maximum at the poles and minimum at the equator.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -5001,6 +5394,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Golgi apparatus', 'Cytoplasm', 'Chloroplast', 'Protoplasm'],
     correctIndex: 1,
     solution: 'सरल समझ: ग्लाइकोलाइसिस में ग्लूकोज का पायरुवेट में विखंडन कोशिकाद्रव्य में होता है। अतिरिक्त तथ्य: यह श्वसन का पहला चरण है।',
+    solutionEn: 'Simple understanding: In glycolysis, glucose is broken down into pyruvate in the cytoplasm. Extra fact: It is the first stage of respiration.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -5015,6 +5409,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Preventing ozone depletion', 'Global warming', 'Acid rain', 'Photochemical smog'],
     correctIndex: 0,
     solution: 'सरल समझ: मॉन्ट्रियल प्रोटोकॉल ओजोन परत को नुकसान पहुँचाने वाले पदार्थों को नियंत्रित करने से जुड़ा है। अतिरिक्त तथ्य: यह 16 सितंबर 1987 को अपनाया गया था।',
+    solutionEn: 'Simple understanding: The Montreal Protocol is related to controlling substances that damage the ozone layer. Extra fact: It was adopted on 16 September 1987.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -5029,6 +5424,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Mohiniyattam', 'Bharatanatyam', 'Odissi', 'Sattriya'],
     correctIndex: 1,
     solution: 'सरल समझ: यामिनी कृष्णमूर्ति भरतनाट्यम और कुचिपुड़ी की प्रसिद्ध नृत्यांगना हैं। अतिरिक्त तथ्य: उन्हें पद्म विभूषण मिल चुका है।',
+    solutionEn: 'Simple understanding: Yamini Krishnamurthy is a famous dancer of Bharatanatyam and Kuchipudi. Extra fact: She has received the Padma Vibhushan.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -5043,6 +5439,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Africa', 'Asia', 'North America', 'South America'],
     correctIndex: 0,
     solution: 'सरल समझ: अफ्रीका महाद्वीप से विषुवत रेखा, कर्क रेखा और मकर रेखा—तीनों गुजरती हैं। अतिरिक्त तथ्य: यह विश्व का दूसरा सबसे बड़ा महाद्वीप है।',
+    solutionEn: 'Simple understanding: The Equator, the Tropic of Cancer and the Tropic of Capricorn all pass through the continent of Africa. Extra fact: It is the second largest continent in the world.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -5057,6 +5454,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Subsidy', 'Net factor income from abroad', 'Depreciation', 'Net indirect taxes'],
     correctIndex: 2,
     solution: 'सरल समझ: GDP में से मूल्यह्रास (Depreciation) घटाने पर NDP (शुद्ध घरेलू उत्पाद) मिलता है। अतिरिक्त तथ्य: NDP = GDP - मूल्यह्रास।',
+    solutionEn: 'Simple understanding: Subtracting depreciation from GDP gives NDP (Net Domestic Product). Extra fact: NDP = GDP − Depreciation.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -5071,6 +5469,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['End use of religion', 'End untouchability', 'No suspension of liberty', 'Basic Structure doctrine'],
     correctIndex: 3,
     solution: 'सरल समझ: केशवानंद भारती वाद (1973) ने \'मूल ढाँचे\' का सिद्धांत दिया कि संशोधन से मूल ढाँचा नहीं बदल सकता। अतिरिक्त तथ्य: इसमें 13 न्यायाधीशों की पीठ बैठी थी।',
+    solutionEn: 'Simple understanding: The Kesavananda Bharati case (1973) gave the \'basic structure\' doctrine, that an amendment cannot alter the basic structure. Extra fact: A bench of 13 judges heard the case.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -5085,6 +5484,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Hund rule', 'No two electrons have identical 4 quantum numbers', 'Uncertainty principle', 'Avogadro law'],
     correctIndex: 1,
     solution: 'सरल समझ: एक ही परमाणु के दो इलेक्ट्रॉनों की चारों क्वांटम संख्याएँ समान नहीं हो सकतीं। अतिरिक्त तथ्य: चक्रण क्वांटम संख्या विपरीत (+1/2 व -1/2) होती है।',
+    solutionEn: 'Simple understanding: No two electrons in the same atom can have all four quantum numbers the same (Pauli exclusion principle). Extra fact: The spin quantum numbers are opposite (+1/2 and −1/2).',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -5099,6 +5499,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Gravitational force', 'Electrostatic force', 'Magnetic force', 'Nuclear force'],
     correctIndex: 0,
     solution: 'सरल समझ: प्रकृति के मूल बलों में गुरुत्वाकर्षण बल सबसे कमजोर है। अतिरिक्त तथ्य: प्रबल नाभिकीय बल सबसे मजबूत होता है।',
+    solutionEn: 'Simple understanding: Among the fundamental forces of nature, the gravitational force is the weakest. Extra fact: The strong nuclear force is the strongest.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -5113,6 +5514,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Phospholipid', 'Lipoprotein', 'Protein', 'Phosphoprotein'],
     correctIndex: 0,
     solution: 'सरल समझ: प्लाज्मा झिल्ली मुख्यतः फॉस्फोलिपिड द्विपरत से बनी होती है। अतिरिक्त तथ्य: यह अर्धपारगम्य होती है।',
+    solutionEn: 'Simple understanding: The plasma membrane is mainly made of a phospholipid bilayer. Extra fact: It is semi-permeable.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -5127,6 +5529,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Dhanbad', 'Nagpur', 'New Delhi', 'Chennai'],
     correctIndex: 1,
     solution: 'सरल समझ: राष्ट्रीय पर्यावरण अभियांत्रिकी शोध संस्थान (NEERI) नागपुर में स्थित है। अतिरिक्त तथ्य: इसकी स्थापना 1958 में हुई थी।',
+    solutionEn: 'Simple understanding: The National Environmental Engineering Research Institute (NEERI) is located in Nagpur. Extra fact: It was established in 1958.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -5141,6 +5544,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Alarmel Valli', 'Mrinalini Sarabhai', 'Yamini Krishnamurthy', 'Rukmini Devi Arundale'],
     correctIndex: 3,
     solution: 'सरल समझ: रुक्मिणी देवी अरुंडेल ने 1936 में चेन्नई में कलाक्षेत्र फाउंडेशन की स्थापना की। अतिरिक्त तथ्य: वे भरतनाट्यम से जुड़ी थीं।',
+    solutionEn: 'Simple understanding: Rukmini Devi Arundale founded the Kalakshetra Foundation in Chennai in 1936. Extra fact: She was associated with Bharatanatyam.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -5155,6 +5559,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Spiral galaxy', 'Electrical galaxy', 'Irregular galaxy', 'Elliptical galaxy'],
     correctIndex: 0,
     solution: 'सरल समझ: हमारी आकाशगंगा (मंदाकिनी या दुग्ध मेखला) सर्पिलाकार (Spiral) आकार की है और इसमें अरबों तारे हैं। अतिरिक्त तथ्य: एंड्रोमेडा हमारी आकाशगंगा के सबसे निकट की बड़ी आकाशगंगा है।',
+    solutionEn: 'Simple understanding: Our galaxy (the Milky Way) is spiral in shape and contains billions of stars. Extra fact: Andromeda is the nearest large galaxy to the Milky Way.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -5169,6 +5574,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Arunachal Pradesh', 'Himachal Pradesh', 'Uttar Pradesh', 'Andhra Pradesh'],
     correctIndex: 1,
     solution: 'सरल समझ: जनगणना 2011 के अनुसार ग्रामीण भारत में महिला कार्यबल भागीदारी दर हिमाचल प्रदेश में सर्वाधिक रही। अतिरिक्त तथ्य: 2011 की जनगणना भारत की 15वीं जनगणना थी।',
+    solutionEn: 'Simple understanding: As per Census 2011, Himachal Pradesh had the highest female workforce participation rate in rural India. Extra fact: The 2011 Census was India\'s 15th census.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -5183,6 +5589,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['British Constitution', 'Government of India Act, 1935', 'Irish Constitution', 'Japanese Constitution'],
     correctIndex: 1,
     solution: 'सरल समझ: संविधान में आपातकालीन प्रावधानों की पृष्ठभूमि भारत सरकार अधिनियम, 1935 से जुड़ी है। अतिरिक्त तथ्य: आपातकाल के दौरान मूल अधिकारों के निलंबन पर जर्मनी के वाइमर संविधान का प्रभाव भी देखा जाता है।',
+    solutionEn: 'Simple understanding: The background of the emergency provisions in the Constitution is linked to the Government of India Act, 1935. Extra fact: The suspension of Fundamental Rights during an emergency is also seen as influenced by Germany\'s Weimar Constitution.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -5197,6 +5604,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Avogadro', 'Dalton', 'Newton', 'Pascal'],
     correctIndex: 1,
     solution: 'सरल समझ: जॉन डाल्टन ने परमाणु सिद्धांत दिया कि पदार्थ सूक्ष्म परमाणुओं से बना है। अतिरिक्त तथ्य: डाल्टन के अनुसार परमाणु अविभाज्य कण हैं।',
+    solutionEn: 'Simple understanding: John Dalton gave the atomic theory that matter is made of tiny atoms. Extra fact: According to Dalton, atoms are indivisible particles.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -5211,6 +5619,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Rectilinear', 'Curvilinear', 'Periodic', 'Oscillatory'],
     correctIndex: 1,
     solution: 'सरल समझ: भाला वक्र/परवलयाकार पथ पर चलता है, इसलिए यह वक्र्रीय गति का उदाहरण है। अतिरिक्त तथ्य: इसे प्रक्षेप्य गति भी कहते हैं।',
+    solutionEn: 'Simple understanding: A javelin moves along a curved/parabolic path, so it is an example of curvilinear motion. Extra fact: This is also called projectile motion.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -5225,6 +5634,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Thallophyta', 'Bryophyta', 'Pteridophyta', 'None'],
     correctIndex: 0,
     solution: 'सरल समझ: थैलोफाइटा (जैसे शैवाल) मुख्यतः जलीय होते हैं और इनका शरीर जड़-तने-पत्ती में बँटा नहीं होता। अतिरिक्त तथ्य: इनमें क्लोरोफिल पाया जाता है।',
+    solutionEn: 'Simple understanding: Thallophyta (such as algae) are mainly aquatic, and their body is not differentiated into root, stem and leaf. Extra fact: They contain chlorophyll.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -5239,6 +5649,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Biotic components', 'Landform components', 'Abiotic components', 'All of the above'],
     correctIndex: 3,
     solution: 'सरल समझ: जैविक और अजैविक सभी घटकों से मिलकर पर्यावरण बनता है। अतिरिक्त तथ्य: सजीव जैविक और हवा-पानी-मिट्टी अजैविक घटक हैं।',
+    solutionEn: 'Simple understanding: The environment is made up of all biotic and abiotic components together. Extra fact: Living things are biotic components, while air, water and soil are abiotic components.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -5253,6 +5664,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Manipur', 'Madhya Pradesh', 'Tamil Nadu', 'Andhra Pradesh'],
     correctIndex: 3,
     solution: 'सरल समझ: कुचिपुड़ी आंध्र प्रदेश का शास्त्रीय नृत्य है। अतिरिक्त तथ्य: भारत में 8 शास्त्रीय नृत्य मान्यता प्राप्त हैं।',
+    solutionEn: 'Simple understanding: Kuchipudi is the classical dance of Andhra Pradesh. Extra fact: 8 classical dances are recognised in India.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -5267,6 +5679,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Chandrasekhar limit', 'Eddington limit', 'Hoyle limit', 'Fowler limit'],
     correctIndex: 0,
     solution: 'सरल समझ: सुब्रह्मण्यम चंद्रशेखर ने 1.44 सौर द्रव्यमान की वह सीमा बताई जिसके ऊपर के तारे श्वेत वामन न रहकर न्यूट्रॉन तारे या ब्लैक होल बनते हैं; इसे चंद्रशेखर सीमा कहते हैं। अतिरिक्त तथ्य: इस योगदान के लिए उन्हें नोबेल पुरस्कार मिला।',
+    solutionEn: 'Simple understanding: Subrahmanyan Chandrasekhar gave the limit of 1.44 solar masses above which stars no longer remain white dwarfs but become neutron stars or black holes; this is called the Chandrasekhar limit. Extra fact: He received the Nobel Prize for this contribution.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -5281,6 +5694,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Monopoly', 'Oligopoly', 'Monopsony', 'Perfect competition'],
     correctIndex: 2,
     solution: 'सरल समझ: जहाँ कई विक्रेता हों और खरीदने वाला एक ही प्रमुख क्रेता हो, उसे \'एकक्रेता बाजार\' (Monopsony) कहते हैं। अतिरिक्त तथ्य: एक विक्रेता होने पर एकाधिकार (Monopoly) होता है।',
+    solutionEn: 'Simple understanding: A market with many sellers but only one major buyer is called a \'Monopsony\'. Extra fact: When there is only one seller, it is a Monopoly.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -5295,6 +5709,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Year 1935', 'Year 1937', 'Year 1936', 'Year 1938'],
     correctIndex: 1,
     solution: 'सरल समझ: भारत सरकार अधिनियम, 1935 के तहत वर्ष 1937 में पहली बार प्रांतों में चुनाव हुए। अतिरिक्त तथ्य: इन चुनावों के बाद प्रांतों में लोकप्रिय सरकारें बनीं।',
+    solutionEn: 'Simple understanding: Under the Government of India Act, 1935, elections were held in the provinces for the first time in 1937. Extra fact: Popular governments were formed in the provinces after these elections.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -5309,6 +5724,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['6.012×10²³', '6.022×10²³', '6.032×10²³', '6.020×10²³'],
     correctIndex: 1,
     solution: 'सरल समझ: किसी पदार्थ के 1 मोल में कणों की संख्या लगभग 6.022 × 10²³ होती है। अतिरिक्त तथ्य: इसे Nₐ से दर्शाते हैं।',
+    solutionEn: 'Simple understanding: The number of particles in 1 mole of a substance is about 6.022 × 10²³. Extra fact: It is denoted by Nₐ.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -5323,6 +5739,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Sum of bodies', 'Sum of forces', 'Difference of bodies', 'Difference of magnitude of forces'],
     correctIndex: 3,
     solution: 'सरल समझ: विपरीत दिशाओं में कार्य करने वाले बलों का परिणामी उनके परिमाणों के अंतर के बराबर होता है। अतिरिक्त तथ्य: समान दिशा में होने पर बल जुड़ जाते हैं।',
+    solutionEn: 'Simple understanding: The resultant of forces acting in opposite directions equals the difference of their magnitudes. Extra fact: Forces add up when they act in the same direction.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -5337,6 +5754,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['William Paley', 'Charles Darwin', 'Carl Woese', 'Robert Whittaker'],
     correctIndex: 3,
     solution: 'सरल समझ: आर. एच. व्हिटेकर ने 1969 में पाँच जगत वर्गीकरण दिया। अतिरिक्त तथ्य: ये मोनेरा, प्रोटिस्टा, कवक, पादप और जन्तु हैं।',
+    solutionEn: 'Simple understanding: R. H. Whittaker gave the five-kingdom classification in 1969. Extra fact: The kingdoms are Monera, Protista, Fungi, Plantae and Animalia.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -5351,6 +5769,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['First climate report', 'Our Common Future', 'Second climate report', 'Fifth assessment'],
     correctIndex: 1,
     solution: 'सरल समझ: 1987 की \'अवर कॉमन फ्यूचर\' (ब्रंटलैंड रिपोर्ट) में धारणीय विकास की अवधारणा प्रमुखता से आई। अतिरिक्त तथ्य: इसका अर्थ भविष्य की पीढ़ियों का ध्यान रखते हुए विकास करना है।',
+    solutionEn: 'Simple understanding: The concept of sustainable development came into prominence in the 1987 report \'Our Common Future\' (Brundtland Report). Extra fact: It means development that takes care of future generations.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -5365,6 +5784,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Banaras', 'Jaipur', 'Lucknow', 'Raigarh'],
     correctIndex: 2,
     solution: 'सरल समझ: ईश्वरी प्रसाद को कथक के लखनऊ घराने की शुरुआत से जोड़ा जाता है। अतिरिक्त तथ्य: कथक उत्तर भारत का शास्त्रीय नृत्य है।',
+    solutionEn: 'Simple understanding: Ishwari Prasad is associated with the beginning of the Lucknow gharana of Kathak. Extra fact: Kathak is a classical dance of North India.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -5379,6 +5799,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Earth and Jupiter', 'Jupiter and Saturn', 'Saturn and Earth', 'Saturn and Uranus'],
     correctIndex: 1,
     solution: 'सरल समझ: सूर्य से ग्रहों का क्रम बुध, शुक्र, पृथ्वी, मंगल, बृहस्पति, शनि, अरुण (यूरेनस) और वरुण है; इसलिए मंगल और यूरेनस के बीच बृहस्पति और शनि आते हैं। अतिरिक्त तथ्य: बृहस्पति सबसे बड़ा ग्रह है और शनि के चारों ओर वलय हैं।',
+    solutionEn: 'Simple understanding: The order of planets from the Sun is Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune; so Jupiter and Saturn lie between Mars and Uranus. Extra fact: Jupiter is the largest planet and Saturn has rings around it.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -5393,6 +5814,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Perfect competition', 'Monopoly', 'Oligopoly', 'Monopolistic competition'],
     correctIndex: 2,
     solution: 'सरल समझ: जब बाजार में कुछ ही बड़ी फर्मों का दबदबा हो, तो उसे \'अल्पाधिकार\' (Oligopoly) कहते हैं। अतिरिक्त तथ्य: इसमें फर्मों के बीच कीमत व उत्पाद रणनीति पर कड़ी नजर रहती है।',
+    solutionEn: 'Simple understanding: When a few large firms dominate the market, it is called an \'Oligopoly\'. Extra fact: In it, firms closely watch each other\'s price and product strategies.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -5407,6 +5829,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Unitary', 'Parliamentary', 'Monarchical', 'Presidential'],
     correctIndex: 1,
     solution: 'सरल समझ: भारत में संसदीय शासन प्रणाली है, जहाँ कार्यपालिका विधायिका के प्रति उत्तरदायी होती है। अतिरिक्त तथ्य: भारत एक गणराज्य भी है।',
+    solutionEn: 'Simple understanding: India has a parliamentary system of government, where the executive is accountable to the legislature. Extra fact: India is also a republic.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -5421,6 +5844,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['10⁻¹⁰ cm', '10⁻¹³ cm', '10⁻¹⁵ cm', '10⁻⁸ cm'],
     correctIndex: 1,
     solution: 'सरल समझ: नाभिक की त्रिज्या लगभग 10⁻¹³ सेमी (10⁻¹⁵ मीटर) होती है। अतिरिक्त तथ्य: परमाणु की त्रिज्या नाभिक से बहुत बड़ी होती है।',
+    solutionEn: 'Simple understanding: The radius of a nucleus is about 10⁻¹³ cm (10⁻¹⁵ m). Extra fact: The radius of an atom is much larger than that of its nucleus.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -5435,6 +5859,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Volume', 'Area', 'Density', 'Mass'],
     correctIndex: 1,
     solution: 'सरल समझ: दाब = प्रणोद (बल) ÷ क्षेत्रफल। अतिरिक्त तथ्य: दाब का SI मात्रक पास्कल (Pa) है।',
+    solutionEn: 'Simple understanding: Pressure = Thrust (force) ÷ Area. Extra fact: The SI unit of pressure is the pascal (Pa).',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -5449,6 +5874,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Meristematic', 'Sclerenchyma', 'Parenchyma', 'Collenchyma'],
     correctIndex: 3,
     solution: 'सरल समझ: कोलेन्काइमा ऊतक पौधों के अंगों को लचीलापन और सहारा देता है। अतिरिक्त तथ्य: यह जीवित कोशिकाओं से बना होता है।',
+    solutionEn: 'Simple understanding: Collenchyma tissue gives flexibility and support to plant organs. Extra fact: It is made of living cells.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -5463,6 +5889,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Year 1980', 'Year 1986', 'Year 1992', 'Year 1994'],
     correctIndex: 1,
     solution: 'सरल समझ: भारत में पर्यावरण (संरक्षण) अधिनियम 1986 में पारित हुआ। अतिरिक्त तथ्य: इसे छाता विधान भी कहा जाता है।',
+    solutionEn: 'Simple understanding: The Environment (Protection) Act was passed in India in 1986. Extra fact: It is also called an umbrella legislation.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -5477,6 +5904,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Manipur', 'Bihar', 'Karnataka', 'Tamil Nadu'],
     correctIndex: 3,
     solution: 'सरल समझ: भरतनाट्यम तमिलनाडु का प्रसिद्ध शास्त्रीय नृत्य है। अतिरिक्त तथ्य: इसे दासीअट्टम भी कहा जाता था।',
+    solutionEn: 'Simple understanding: Bharatanatyam is the famous classical dance of Tamil Nadu. Extra fact: It was earlier also known as Dasiattam.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं',
@@ -5491,6 +5919,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Ionization', 'Nuclear fusion', 'Nuclear fission', 'Oxidation'],
     correctIndex: 1,
     solution: 'सरल समझ: सूर्य के केंद्र में हाइड्रोजन नाभिक जुड़कर हीलियम बनाते हैं, जिसे \'नाभिकीय संलयन\' कहते हैं और इसी से ऊर्जा निकलती है। अतिरिक्त तथ्य: सूर्य का प्रकाश पृथ्वी तक आने में लगभग 8 मिनट 20 सेकंड लगता है।',
+    solutionEn: 'Simple understanding: At the Sun\'s core, hydrogen nuclei fuse to form helium, which is called \'nuclear fusion\', and energy is released from it. Extra fact: Sunlight takes about 8 minutes 20 seconds to reach the Earth.',
   ),
     QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5500,6 +5929,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['x = 4, y = −2, z = −3', 'x = 4, y = −2, z = 3', 'x = −4, y = 2, z = −3', 'x = −4, y = 3, z = −2'],
     correctIndex: 1,
     solution: 'समाधान 1 (विलोपन / बेसिक): x = 3z − 5 को दूसरे में रखें → (3z − 5) − y + 2z = 16 ⇒ y = 5z − 21। तीसरे में रखें → 7(3z − 5) − 3(5z − 21) − 5z = 19 ⇒ z = 3, x = 4, y = −2।\nसमाधान 2 (प्रतिस्थापन/जाँच): x = 4, y = −2, z = 3 पर 4 − 9 = −5, 4 − (−2) + 6 = 12 (प्रश्न के चिह्नों के अनुसार विकल्प B का सत्यापन करें)।\nसमाधान 3 / शॉर्ट ट्रिक: पहले समीकरण में z का मान डालकर x निकालें, फिर विकल्पों में z के चिह्न (3 बनाम −3) से तुरंत छँटनी करें।\nसूत्र: रैखिक निकाय का अद्वितीय हल तब जब det(A) ≠ 0।',
+    solutionEn: 'Solution 1 (Elimination / Basic): Put x = 3z − 5 in the second equation → (3z − 5) − y + 2z = 16 ⇒ y = 5z − 21. Put in the third → 7(3z − 5) − 3(5z − 21) − 5z = 19 ⇒ z = 3, x = 4, y = −2.\nSolution 2 (Substitution/Check): At x = 4, y = −2, z = 3: 4 − 9 = −5, 4 − (−2) + 6 = 12 (verify option B as per the signs in the question).\nSolution 3 / Short trick: Put the value of z in the first equation to get x, then quickly eliminate options by the sign of z (3 vs −3).\nFormula: A linear system has a unique solution when det(A) ≠ 0.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Hard', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5509,6 +5939,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['x = −43/8, y = −65/8, z = 39/8', 'x = 65/8, y = 39/8, z = 43/8', 'x = 43/8, y = 65/8, z = 39/8', 'x = 43/8, y = −65/8, z = −39/8'],
     correctIndex: 2,
     solution: 'समाधान 1 (बेसिक घटाव): (1) − (2) से x − 3z = −8 और 2×(2) − (3) से 5y − z = 19; दोनों को हल करके x, y, z के मान निकालें।\nसमाधान 2 (क्रेमर/निर्धारक): Δ, Δx, Δy, Δz निकालकर x = Δx/Δ, y = Δy/Δ, z = Δz/Δ।\nशॉर्ट ट्रिक: सभी भिन्नों का हर 8 होने के कारण चिह्नों का मिलान केवल पहले दो समीकरणों से करें।\nसूत्र: ax + by + cz = d के लिए विलोपन विधि।',
+    solutionEn: 'Solution 1 (Basic subtraction): From (1) − (2), x − 3z = −8, and from 2×(2) − (3), 5y − z = 19; solve both to get x, y, z.\nSolution 2 (Cramer/Determinant): Find Δ, Δx, Δy, Δz and then x = Δx/Δ, y = Δy/Δ, z = Δz/Δ.\nShort trick: Since every fraction has denominator 8, match signs using only the first two equations.\nFormula: Elimination method for ax + by + cz = d.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5518,6 +5949,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['x = −4/3, y = 4/3, z = 6', 'x = 4/3, y = −4/3, z = 6', 'x = 5/3, y = −5/3, z = 5', 'x = −5/3, y = 5/3, z = −6'],
     correctIndex: 1,
     solution: 'समाधान 1 (बेसिक): (1) + (3) से 2y = 4 ⇒ y = 2? (समीकरणों के संगत हल के लिए (1) व (2) जोड़ें: 3x + 4z = 20)।\nसमाधान 2 (विकल्प सत्यापन): x + y + z = 6 के लिए z मान रखकर x − y का अंतर जाँचें।\nशॉर्ट ट्रिक: पहले z का मान (6) देखकर C और D हटाएँ, फिर चिह्न से B चुनें।\nसूत्र: प्रतिस्थापन व विलोपन।',
+    solutionEn: 'Solution 1 (Basic): From (1) + (3), 2y = 4 ⇒ y = 2? (For a consistent solution, add (1) and (2): 3x + 4z = 20).\nSolution 2 (Option check): For x + y + z = 6, put the value of z and check the difference x − y.\nShort trick: Look at the value of z (6) first and remove C and D, then pick B by sign.\nFormula: Substitution and elimination.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Hard', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5527,6 +5959,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['x = −1/3, y = 6, z = 14/3', 'x = −6, y = −14/3, z = 1/3', 'x = 2/3, y = −6, z = 14/3', 'x = 6, y = 14/3, z = 2/3'],
     correctIndex: 0,
     solution: 'समाधान 1 (बेसिक): (3) − (2) से 3z = 2 ⇒ z = 2/3 या निकाय के अनुसार (1) + (2) से 3x = 18 ⇒ x = 6; दिए गए विकल्पों के अनुसार हर 3 वाले मान का मिलान करें।\nसमाधान 2 (विलोपन): पहले z को (2) और (3) से हटाएँ, फिर x और y के लिए हल करें।\nशॉर्ट ट्रिक: 14/3 और −1/3 वाले विकल्प से संभावित हल की पुष्टि करें।\nसूत्र: रेखीय समीकरण निकाय हल।',
+    solutionEn: 'Solution 1 (Basic): From (3) − (2), 3z = 2 ⇒ z = 2/3, or as per the system, from (1) + (2), 3x = 18 ⇒ x = 6; match the values with denominator 3 against the given options.\nSolution 2 (Elimination): First eliminate z using (2) and (3), then solve for x and y.\nShort trick: Confirm the likely solution using the option with 14/3 and −1/3.\nFormula: Solving a system of linear equations.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Hard', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5536,6 +5969,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['x = −44/7, y = 27/7, z = −4', 'x = −44/7, y = −27/7, z = 4', 'x = 44/7, y = −27/7, z = −4', 'x = 44/7, y = −27/7, z = −8'],
     correctIndex: 2,
     solution: 'समाधान 1 (बेसिक): 4×(1) + (2) से 9x + 10y = 18 और 2×(2) − (3) से −x − 5y = −11 हल करें।\nसमाधान 2 (निर्धारक): क्रेमर नियम से x = 44/7, y = −27/7, z = −4।\nशॉर्ट ट्रिक: z = −4 के साथ धनात्मक x = 44/7 वाला विकल्प देखें।\nसूत्र: ax + by + cz = d।',
+    solutionEn: 'Solution 1 (Basic): Solve 4×(1) + (2) to get 9x + 10y = 18 and 2×(2) − (3) to get −x − 5y = −11.\nSolution 2 (Determinants): By Cramer\'s rule, x = 44/7, y = −27/7, z = −4.\nShort trick: Look for the option with z = −4 and positive x = 44/7.\nFormula: ax + by + cz = d.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5545,6 +5979,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['Unique solution', 'Infinite solutions', 'No solution', 'Two solutions'],
     correctIndex: 0,
     solution: 'समाधान 1 (सारणिक/गुणांक तुलना): गुणांक आव्यूह का सारणिक अशून्य होने पर निकाय का अद्वितीय हल होता है।\nसमाधान 2 (उन्मूलन): γ को हटाकर α और β में दो स्वतंत्र समीकरण प्राप्त होते हैं।\nशॉर्ट ट्रिक: तीन स्वतंत्र रैखिक समीकरणों में पंक्तियाँ आनुपातिक न हों तो अद्वितीय हल।\nसूत्र: det(A) ≠ 0 ⇒ Unique solution।',
+    solutionEn: 'Solution 1 (Determinant/Coefficient comparison): If the determinant of the coefficient matrix is non-zero, the system has a unique solution.\nSolution 2 (Elimination): Eliminating γ gives two independent equations in α and β.\nShort trick: If the rows of three independent linear equations are not proportional, the solution is unique.\nFormula: det(A) ≠ 0 ⇒ Unique solution.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5554,6 +5989,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['No solution', 'Two solutions', 'A unique solution', 'Infinitely many solutions'],
     correctIndex: 0,
     solution: 'समाधान 1 (अनुपात जाँच): a₁/a₂ = 3/(−6) = −1/2, b₁/b₂ = (−5)/10 = −1/2, परंतु c₁/c₂ = 7/7 = 1।\nसमाधान 2 (ज्यामितीय अर्थ): दोनों रेखाएँ समांतर हैं और कहीं नहीं काटतीं।\nशॉर्ट ट्रिक: a₁/a₂ = b₁/b₂ ≠ c₁/c₂ ⇒ No solution।\nसूत्र: समांतर रेखाओं का युग्म।',
+    solutionEn: 'Solution 1 (Ratio check): a₁/a₂ = 3/(−6) = −1/2, b₁/b₂ = (−5)/10 = −1/2, but c₁/c₂ = 7/7 = 1.\nSolution 2 (Geometric meaning): The two lines are parallel and never intersect.\nShort trick: a₁/a₂ = b₁/b₂ ≠ c₁/c₂ ⇒ No solution.\nFormula: Pair of parallel lines.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5563,6 +5999,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['One', 'Three', 'None', 'Infinite'],
     correctIndex: 0,
     solution: 'समाधान 1 (अनुपात जाँच): a₁/a₂ = 5/7 और b₁/b₂ = −3/4; चूँकि 5/7 ≠ −3/4, रेखाएँ प्रतिच्छेदी हैं।\nसमाधान 2 (वज्र गुणन): a₁b₂ − a₂b₁ = 20 − (−21) = 41 ≠ 0।\nशॉर्ट ट्रिक: a₁/a₂ ≠ b₁/b₂ ⇒ ठीक एक हल।\nसूत्र: प्रतिच्छेदी रेखाएँ।',
+    solutionEn: 'Solution 1 (Ratio check): a₁/a₂ = 5/7 and b₁/b₂ = −3/4; since 5/7 ≠ −3/4, the lines are intersecting.\nSolution 2 (Cross multiplication): a₁b₂ − a₂b₁ = 20 − (−21) = 41 ≠ 0.\nShort trick: a₁/a₂ ≠ b₁/b₂ ⇒ exactly one solution.\nFormula: Intersecting lines.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5572,6 +6009,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['x² + (a + b)x − ab', 'x² + (a − b)x − ab', 'x² + (a + b)x + ab', 'x² + (a − b)x + ab'],
     correctIndex: 2,
     solution: 'समाधान 1 (वितरण नियम): x(x + b) + a(x + b) = x² + bx + ax + ab = x² + (a + b)x + ab।\nसमाधान 2 (मान रखकर): a = 1, b = 2, x = 1 रखें → 2 × 3 = 6; विकल्प C में 1 + 3 + 2 = 6।\nशॉर्ट ट्रिक: (x + a)(x + b) = x² + (योग)x + (गुणनफल)।\nसूत्र: मानक बीजीय सर्वसमिका।',
+    solutionEn: 'Solution 1 (Distributive law): x(x + b) + a(x + b) = x² + bx + ax + ab = x² + (a + b)x + ab.\nSolution 2 (Putting values): Put a = 1, b = 2, x = 1 → 2 × 3 = 6; in option C, 1 + 3 + 2 = 6.\nShort trick: (x + a)(x + b) = x² + (sum)x + (product).\nFormula: Standard algebraic identity.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5581,6 +6019,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['3x + 3y − 3z', 'x + 12y − 12z', '4x + 7y', '16x + 3y − 12z'],
     correctIndex: 3,
     solution: 'समाधान 1 (बेसिक): योग = (2x − 5x) − 3y + (7z + 4z) = −3x − 3y + 11z। घटाने पर: (13x − z) − (−3x − 3y + 11z) = 16x + 3y − 12z।\nसमाधान 2 (चिह्न बदलकर): 13x − z − 2x + 3y − 7z − 4z + 5x = 16x + 3y − 12z।\nशॉर्ट ट्रिक: x के गुणांक जोड़ें: 13 + 5 − 2 = 16।\nसूत्र: सजातीय पदों का संयोजन।',
+    solutionEn: 'Solution 1 (Basic): Sum = (2x − 5x) − 3y + (7z + 4z) = −3x − 3y + 11z. On subtracting: (13x − z) − (−3x − 3y + 11z) = 16x + 3y − 12z.\nSolution 2 (Changing signs): 13x − z − 2x + 3y − 7z − 4z + 5x = 16x + 3y − 12z.\nShort trick: Add the coefficients of x: 13 + 5 − 2 = 16.\nFormula: Combining like terms.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5590,6 +6029,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['−2(x² − y²)', '−2(x² + y²)', '2(x² + y²)', '2(x² − y²)'],
     correctIndex: 0,
     solution: 'समाधान 1 (बेसिक): (y² − x²) − (x² − y²) = y² − x² − x² + y² = 2y² − 2x² = 2(y² − x²) = −2(x² − y²)।\nसमाधान 2 (मान रखकर): x = 2, y = 1 रखें → (1 − 4) − (4 − 1) = −3 − 3 = −6। विकल्प A में −2(4 − 1) = −6।\nशॉर्ट ट्रिक: y² − x² को −(x² − y²) लिखें ⇒ घटाने पर −2(x² − y²)।\nसूत्र: सजातीय पदों का व्यवकलन।',
+    solutionEn: 'Solution 1 (Basic): (y² − x²) − (x² − y²) = y² − x² − x² + y² = 2y² − 2x² = 2(y² − x²) = −2(x² − y²).\nSolution 2 (Putting values): Put x = 2, y = 1 → (1 − 4) − (4 − 1) = −3 − 3 = −6. In option A, −2(4 − 1) = −6.\nShort trick: Write y² − x² as −(x² − y²) ⇒ on subtraction −2(x² − y²).\nFormula: Subtraction of like terms.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5599,6 +6039,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['29y² − 4z²', '19y² + 4z²', '29y² + 4z²', '19y² − 4z²'],
     correctIndex: 2,
     solution: 'समाधान 1 (बेसिक विस्तार): (4z² + 25y² − 20yz) + (25z² + 4y² + 20yz) − 25z² = 29y² + 4z²।\nसमाधान 2 (शॉर्ट ट्रिक): +20yz और −20yz कट जाएँगे; +25z² और −25z² कट जाएँगे। बचा 4z² + (25+4)y² = 29y² + 4z²।\nसूत्र: (a − b)² = a² − 2ab + b², (a + b)² = a² + 2ab + b²।',
+    solutionEn: 'Solution 1 (Basic expansion): (4z² + 25y² − 20yz) + (25z² + 4y² + 20yz) − 25z² = 29y² + 4z².\nSolution 2 (Short trick): +20yz and −20yz cancel; +25z² and −25z² cancel. What remains is 4z² + (25 + 4)y² = 29y² + 4z².\nFormula: (a − b)² = a² − 2ab + b², (a + b)² = a² + 2ab + b².',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5608,6 +6049,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['−11x² − 3x − 2', '−11x² − 3x + 2', '11x² − 3x + 2', '11x² − 3x − 2'],
     correctIndex: 3,
     solution: 'समाधान 1 (बेसिक): 6x² − 3x + 5x² − 20 + 18 = 11x² − 3x − 2।\nसमाधान 2 (गुणांक जाँच): x² का गुणांक = 6 + 5 = 11, अचर पद = −20 + 18 = −2 ⇒ विकल्प D।\nशॉर्ट ट्रिक: पूरा हल किए बिना केवल x² और अचर पद मिलाएँ।\nसूत्र: वितरण नियम।',
+    solutionEn: 'Solution 1 (Basic): 6x² − 3x + 5x² − 20 + 18 = 11x² − 3x − 2.\nSolution 2 (Coefficient check): Coefficient of x² = 6 + 5 = 11, constant term = −20 + 18 = −2 ⇒ option D.\nShort trick: Without solving fully, just add the x² terms and the constant terms.\nFormula: Distributive law.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5617,6 +6059,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['9x² − 4x − 13', '−9x² − 4x + 13', '9x² − 4x + 13', '−9x² − 4x − 13'],
     correctIndex: 0,
     solution: 'समाधान 1 (बेसिक): 4x² − 4x + 5x² − 25 + 12 = 9x² − 4x − 13।\nसमाधान 2 (अचर पद ट्रिक): x = 0 रखें → 0 + 5(−5) + 12 = −13; x² का गुणांक 4 + 5 = +9 ⇒ विकल्प A।\nसूत्र: सजातीय पदों का योग।',
+    solutionEn: 'Solution 1 (Basic): 4x² − 4x + 5x² − 25 + 12 = 9x² − 4x − 13.\nSolution 2 (Constant term trick): Put x = 0 → 0 + 5(−5) + 12 = −13; coefficient of x² is 4 + 5 = +9 ⇒ option A.\nFormula: Sum of like terms.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5626,6 +6069,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['−9/2', '−1/2', '−5/2', '3/2'],
     correctIndex: 1,
     solution: 'समाधान 1 (बेसिक): 8x² − 12 − 8x² − 36x + 12 = 18 ⇒ −36x = 18 ⇒ x = −18/36 = −1/2।\nसमाधान 2 (शॉर्ट ट्रिक): 8x² और −12 सीधे कट जाते हैं, बस −36x = 18 हल करें।\nसूत्र: रैखिक समीकरण का सरलीकरण।',
+    solutionEn: 'Solution 1 (Basic): 8x² − 12 − 8x² − 36x + 12 = 18 ⇒ −36x = 18 ⇒ x = −18/36 = −1/2.\nSolution 2 (Short trick): 8x² and −12 cancel directly, just solve −36x = 18.\nFormula: Simplifying a linear equation.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5635,6 +6079,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['−3', '4', '0', '−1'],
     correctIndex: 2,
     solution: 'समाधान 1 (बेसिक): 6x² − 14 − 6x² − 21x + 27 = 13 ⇒ −21x + 13 = 13 ⇒ −21x = 0 ⇒ x = 0।\nसमाधान 2 (मान रखकर): x = 0 पर 2(−7) − 3(−9) = −14 + 27 = 13 (सत्य)।\nशॉर्ट ट्रिक: अचर पद 27 − 14 = 13 दाएँ पक्ष के बराबर है, अतः x = 0।\nसूत्र: सरल एक-चर समीकरण।',
+    solutionEn: 'Solution 1 (Basic): 6x² − 14 − 6x² − 21x + 27 = 13 ⇒ −21x + 13 = 13 ⇒ −21x = 0 ⇒ x = 0.\nSolution 2 (Putting values): At x = 0, 2(−7) − 3(−9) = −14 + 27 = 13 (true).\nShort trick: The constant terms 27 − 14 = 13 equal the right side, so x = 0.\nFormula: Simple one-variable equation.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Hard', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5644,6 +6089,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['3b² + c² + 3ab − 5bc − ac', '3ab − 5bc − ac − 2abc', '3b² + 3ab − 5bc − ac', '2b² + 3ab − 4bc + c'],
     correctIndex: 0,
     solution: 'समाधान 1 (बेसिक विस्तार): (ab − ac + 2b² − 2bc − bc + c²) + (2ab − 2bc) + b² = 3b² + c² + 3ab − 5bc − ac।\nसमाधान 2 (मान रखकर): a = 0, b = 0, c = 1 रखें → (−1)(−1) + 0 + 0 = +1। केवल विकल्प A में c² = +1 बचता है।\nशॉर्ट ट्रिक: a=0, b=0 रखकर c² वाला पद चेक करते ही उत्तर मिल जाता है।\nसूत्र: बहुपद गुणन।',
+    solutionEn: 'Solution 1 (Basic expansion): (ab − ac + 2b² − 2bc − bc + c²) + (2ab − 2bc) + b² = 3b² + c² + 3ab − 5bc − ac.\nSolution 2 (Putting values): Put a = 0, b = 0, c = 1 → (−1)(−1) + 0 + 0 = +1. Only option A leaves c² = +1.\nShort trick: Put a = 0, b = 0 and check the c² term to get the answer at once.\nFormula: Polynomial multiplication.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5653,6 +6099,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['34x² − 4y²', '−33x² − 4y²', '−34x² + 4y²', '33x² + 4y²'],
     correctIndex: 3,
     solution: 'समाधान 1 (बेसिक): (4x² + 25y² − 20xy) + (25x² + 4y² + 20xy) + (4x² − 25y²) = 33x² + 4y²।\nसमाधान 2 (शॉर्ट ट्रिक): xy के पद कट जाते हैं। x² के गुणांक = 4 + 25 + 4 = 33 और y² के गुणांक = 25 + 4 − 25 = 4 ⇒ 33x² + 4y²।\nसूत्र: (a + b)(a − b) = a² − b²।',
+    solutionEn: 'Solution 1 (Basic): (4x² + 25y² − 20xy) + (25x² + 4y² + 20xy) + (4x² − 25y²) = 33x² + 4y².\nSolution 2 (Short trick): The xy terms cancel. Coefficient of x² = 4 + 25 + 4 = 33 and of y² = 25 + 4 − 25 = 4 ⇒ 33x² + 4y².\nFormula: (a + b)(a − b) = a² − b².',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5662,6 +6109,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['−54x² − 25y²', '55x² − 25y²', '−55x² + 25y²', '54x² + 25y²'],
     correctIndex: 3,
     solution: 'समाधान 1 (बेसिक): (25x² + 4y² − 20xy) + (4x² + 25y² + 20xy) + (25x² − 4y²) = 54x² + 25y²।\nसमाधान 2 (शॉर्ट ट्रिक): x² का गुणांक = 25 + 4 + 25 = 54 और y² का गुणांक = 4 + 25 − 4 = 25 ⇒ 54x² + 25y²।\nसूत्र: (a − b)² + (b + a)² का गुणांक योग।',
+    solutionEn: 'Solution 1 (Basic): (25x² + 4y² − 20xy) + (4x² + 25y² + 20xy) + (25x² − 4y²) = 54x² + 25y².\nSolution 2 (Short trick): Coefficient of x² = 25 + 4 + 25 = 54 and of y² = 4 + 25 − 4 = 25 ⇒ 54x² + 25y².\nFormula: Sum of coefficients of (a − b)² + (b + a)².',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5671,6 +6119,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['81a² + 16b² + 25c² + 72ab + 35bc + 90ac', '81a² + 16b² + 25c² + 72ab + 40bc + 100ac', '81a² + 16b² + 25c² + 72ab + 40bc + 90ac', '81a² + 16b² + 25c² + 76ab + 40bc + 90ac'],
     correctIndex: 2,
     solution: 'समाधान 1 (सूत्र विस्तार): a²+b²+c²+2ab+2bc+2ca से: 81a² + 16b² + 25c² + 2(9)(4)ab + 2(4)(5)bc + 2(5)(9)ca = 81a² + 16b² + 25c² + 72ab + 40bc + 90ac।\nसमाधान 2 (शॉर्ट ट्रिक): केवल मध्य पद जाँचें—2×9×4 = 72ab, 2×4×5 = 40bc, 2×5×9 = 90ac ⇒ विकल्प C।\nसूत्र: (x + y + z)²।',
+    solutionEn: 'Solution 1 (Formula expansion): Using a² + b² + c² + 2ab + 2bc + 2ca: 81a² + 16b² + 25c² + 2(9)(4)ab + 2(4)(5)bc + 2(5)(9)ca = 81a² + 16b² + 25c² + 72ab + 40bc + 90ac.\nSolution 2 (Short trick): Check only the middle terms—2×9×4 = 72ab, 2×4×5 = 40bc, 2×5×9 = 90ac ⇒ option C.\nFormula: (x + y + z)².',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5680,6 +6129,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['64a² + 9b² + 81c² + 48ab + 54bc + 144ac', '64a² + 9b² + 81c² + 52ab + 54bc + 144ac', '64a² + 9b² + 81c² + 48ab + 54bc + 154ac', '64a² + 9b² + 81c² + 48ab + 49bc + 144ac'],
     correctIndex: 0,
     solution: 'समाधान 1 (सूत्र विस्तार): (8a)² + (3b)² + (9c)² + 2(8a)(3b) + 2(3b)(9c) + 2(9c)(8a) = 64a² + 9b² + 81c² + 48ab + 54bc + 144ac।\nसमाधान 2 (शॉर्ट ट्रिक): केवल मध्य पद मिलाएँ—2×8×3 = 48ab, 2×3×9 = 54bc, 2×9×8 = 144ac ⇒ विकल्प A।\nसूत्र: (x + y + z)² = x² + y² + z² + 2xy + 2yz + 2zx।',
+    solutionEn: 'Solution 1 (Formula expansion): (8a)² + (3b)² + (9c)² + 2(8a)(3b) + 2(3b)(9c) + 2(9c)(8a) = 64a² + 9b² + 81c² + 48ab + 54bc + 144ac.\nSolution 2 (Short trick): Match only the middle terms—2×8×3 = 48ab, 2×3×9 = 54bc, 2×9×8 = 144ac ⇒ option A.\nFormula: (x + y + z)² = x² + y² + z² + 2xy + 2yz + 2zx.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5689,6 +6139,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['−39', '33', '30', '−35'],
     correctIndex: 0,
     solution: 'समाधान 1 (बेसिक): (x + 9)(x − 6) = x² + 3x − 54। अब (x² + 3x − 54)(x + 5) में x वाले पद = 3x(5) + (−54)(x) = 15x − 54x = −39x। अतः गुणांक = −39।\nसमाधान 2 (शॉर्ट ट्रिक): (x + a)(x + b)(x + c) में x का गुणांक = ab + bc + ca = (9)(−6) + (−6)(5) + (5)(9) = −54 − 30 + 45 = −39।\nसूत्र: जोड़ी-गुणनफलों का योग।',
+    solutionEn: 'Solution 1 (Basic): (x + 9)(x − 6) = x² + 3x − 54. Now in (x² + 3x − 54)(x + 5), the x terms = 3x(5) + (−54)(x) = 15x − 54x = −39x. So the coefficient = −39.\nSolution 2 (Short trick): In (x + a)(x + b)(x + c), the coefficient of x = ab + bc + ca = (9)(−6) + (−6)(5) + (5)(9) = −54 − 30 + 45 = −39.\nFormula: Sum of pairwise products.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5698,6 +6149,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['a³ − b³', 'a⁶ − b⁶', 'a³ + b³', 'a⁶ + b⁶'],
     correctIndex: 1,
     solution: 'समाधान 1 (बेसिक): जोड़े बनाएँ: [(a + b)(a² − ab + b²)] × [(a − b)(a² + ab + b²)] = (a³ + b³)(a³ − b³) = a⁶ − b⁶।\nसमाधान 2 (मान रखकर): a = 2, b = 1 रखें → 3 × 1 × 3 × 7 = 63। विकल्प B में 2⁶ − 1⁶ = 64 − 1 = 63।\nशॉर्ट ट्रिक: घातों की तुलना करें—उच्चतम घात a⁶ और चिह्न ऋण ⇒ a⁶ − b⁶।\nसूत्र: a³ ± b³ और a² − b²।',
+    solutionEn: 'Solution 1 (Basic): Make pairs: [(a + b)(a² − ab + b²)] × [(a − b)(a² + ab + b²)] = (a³ + b³)(a³ − b³) = a⁶ − b⁶.\nSolution 2 (Putting values): Put a = 2, b = 1 → 3 × 1 × 3 × 7 = 63. In option B, 2⁶ − 1⁶ = 64 − 1 = 63.\nShort trick: Compare powers—highest power a⁶ and a minus sign ⇒ a⁶ − b⁶.\nFormula: a³ ± b³ and a² − b².',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5707,6 +6159,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['1', '4', '−1', '7'],
     correctIndex: 1,
     solution: 'समाधान 1 (बेसिक): जब x³ + y³ + z³ = 3xyz हो, तो x + y + z = 0 होता है। अतः (a − 1) + (a − 4) + (a − 7) = 0 ⇒ 3a − 12 = 0 ⇒ a = 4।\nसमाधान 2 (शॉर्ट ट्रिक): तीनों कोष्ठकों में अचर पदों का औसत लें: (1 + 4 + 7)/3 = 12/3 = 4।\nसूत्र: यदि x³ + y³ + z³ − 3xyz = 0, तो x + y + z = 0।',
+    solutionEn: 'Solution 1 (Basic): When x³ + y³ + z³ = 3xyz, then x + y + z = 0. So (a − 1) + (a − 4) + (a − 7) = 0 ⇒ 3a − 12 = 0 ⇒ a = 4.\nSolution 2 (Short trick): Take the average of the constant terms in the three brackets: (1 + 4 + 7)/3 = 12/3 = 4.\nFormula: If x³ + y³ + z³ − 3xyz = 0, then x + y + z = 0.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5716,6 +6169,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['1/4', '2/3', '1/3', '1/2'],
     correctIndex: 2,
     solution: 'समाधान 1 (बेसिक): 8(3x − 4)³ = [2(3x − 4)]³ = (6x − 8)³ और दायाँ पक्ष 3(5x + 1)(x + 3)(6x − 8) है। अतः A³ + B³ + C³ = 3ABC ⇒ A + B + C = 0 ⇒ (5x + 1) + (x + 3) + (6x − 8) = 0 ⇒ 12x − 4 = 0 ⇒ x = 1/3।\nसमाधान 2 (शॉर्ट ट्रिक): सीधे x वाले गुणांक जोड़ें: 5 + 1 + 6 = 12; अचर जोड़ें: 1 + 3 − 8 = −4 ⇒ x = 4/12 = 1/3।\nसूत्र: A³ + B³ + C³ = 3ABC।',
+    solutionEn: 'Solution 1 (Basic): 8(3x − 4)³ = [2(3x − 4)]³ = (6x − 8)³ and the right side is 3(5x + 1)(x + 3)(6x − 8). So A³ + B³ + C³ = 3ABC ⇒ A + B + C = 0 ⇒ (5x + 1) + (x + 3) + (6x − 8) = 0 ⇒ 12x − 4 = 0 ⇒ x = 1/3.\nSolution 2 (Short trick): Directly add the x coefficients: 5 + 1 + 6 = 12; add the constants: 1 + 3 − 8 = −4 ⇒ x = 4/12 = 1/3.\nFormula: A³ + B³ + C³ = 3ABC.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5725,6 +6179,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['(8x + 3y)³', '(6x + 3y)³', '(3x + 6y)³', '(6x + 6y)³'],
     correctIndex: 1,
     solution: 'समाधान 1 (बेसिक): 216x³ = (6x)³ और 27y³ = (3y)³। जाँच: 3(6x)²(3y) = 324x²y और 3(6x)(3y)² = 162xy² ⇒ (6x + 3y)³।\nसमाधान 2 (शॉर्ट ट्रिक): केवल पहले और दूसरे पद का घनमूल निकालें: ∛216 = 6, ∛27 = 3 ⇒ (6x + 3y)³।\nसूत्र: (a + b)³ = a³ + b³ + 3a²b + 3ab²।',
+    solutionEn: 'Solution 1 (Basic): 216x³ = (6x)³ and 27y³ = (3y)³. Check: 3(6x)²(3y) = 324x²y and 3(6x)(3y)² = 162xy² ⇒ (6x + 3y)³.\nSolution 2 (Short trick): Take only the cube roots of the first and second terms: ∛216 = 6, ∛27 = 3 ⇒ (6x + 3y)³.\nFormula: (a + b)³ = a³ + b³ + 3a²b + 3ab².',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5734,6 +6189,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['8x² + 20x − 12', '8x² − 16x − 12', '8x² − 20x − 4', '8x² − 20x − 12'],
     correctIndex: 3,
     solution: 'समाधान 1 (बेसिक): (9x² − 12x + 4) − (x² + 8x + 16) = 8x² − 20x − 12।\nसमाधान 2 (सूत्र a² − b²): [(3x − 2) − (x + 4)][(3x − 2) + (x + 4)] = (2x − 6)(4x + 2) = 8x² − 20x − 12।\nशॉर्ट ट्रिक: x = 0 रखकर अचर पद जाँचें: 4 − 16 = −12।\nसूत्र: a² − b² = (a − b)(a + b)।',
+    solutionEn: 'Solution 1 (Basic): (9x² − 12x + 4) − (x² + 8x + 16) = 8x² − 20x − 12.\nSolution 2 (Formula a² − b²): [(3x − 2) − (x + 4)][(3x − 2) + (x + 4)] = (2x − 6)(4x + 2) = 8x² − 20x − 12.\nShort trick: Put x = 0 and check the constant term: 4 − 16 = −12.\nFormula: a² − b² = (a − b)(a + b).',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5743,6 +6199,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['−40x', '−80x', '25x² − 4', '50x² + 32'],
     correctIndex: 1,
     solution: 'समाधान 1 (बेसिक): (25x² − 40x + 16) − (25x² + 40x + 16) = −80x।\nसमाधान 2 (शॉर्ट ट्रिक): (a − b)² − (a + b)² = −4ab ⇒ −4(5x)(4) = −80x।\nसूत्र: (a + b)² − (a − b)² = 4ab।',
+    solutionEn: 'Solution 1 (Basic): (25x² − 40x + 16) − (25x² + 40x + 16) = −80x.\nSolution 2 (Short trick): (a − b)² − (a + b)² = −4ab ⇒ −4(5x)(4) = −80x.\nFormula: (a + b)² − (a − b)² = 4ab.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5752,6 +6209,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['320pq²', '320p²q', '160pq²', '160p²q²'],
     correctIndex: 0,
     solution: 'समाधान 1 (सूत्र): (a + b)² − (a − b)² = 4ab ⇒ 4 × (5pq) × (16q) = 320pq²।\nसमाधान 2 (शॉर्ट ट्रिक): 4 × 5 × 16 = 320 और चर pq × q = pq² ⇒ 320pq²।\nसूत्र: (a + b)² − (a − b)² = 4ab।',
+    solutionEn: 'Solution 1 (Formula): (a + b)² − (a − b)² = 4ab ⇒ 4 × (5pq) × (16q) = 320pq².\nSolution 2 (Short trick): 4 × 5 × 16 = 320 and the variables pq × q = pq² ⇒ 320pq².\nFormula: (a + b)² − (a − b)² = 4ab.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5761,6 +6219,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['6y', '16x', '12xy', '8x'],
     correctIndex: 0,
     solution: 'समाधान 1 (बेसिक): अंश = 4ab = 4(9x)(4y) = 144xy। अब 144xy ÷ 24x = 6y।\nसमाधान 2 (शॉर्ट ट्रिक): x = 1, y = 1 रखें → (13² − 5²) ÷ 24 = (169 − 25) ÷ 24 = 144 ÷ 24 = 6 ⇒ 6y।\nसूत्र: (a + b)² − (a − b)² = 4ab।',
+    solutionEn: 'Solution 1 (Basic): Numerator = 4ab = 4(9x)(4y) = 144xy. Now 144xy ÷ 24x = 6y.\nSolution 2 (Short trick): Put x = 1, y = 1 → (13² − 5²) ÷ 24 = (169 − 25) ÷ 24 = 144 ÷ 24 = 6 ⇒ 6y.\nFormula: (a + b)² − (a − b)² = 4ab.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5770,6 +6229,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['−1', '−2', '1', '2'],
     correctIndex: 3,
     solution: 'समाधान 1 (बेसिक सूत्र): अंश = (a + b)² − (a − b)² = 4ab ⇒ 4(3x)(4y) = 48xy। अब 48xy ÷ (24xy) = 2।\nसमाधान 2 (मान रखकर): x = 1, y = 1 रखें → (7² − (−1)²) ÷ 24 = (49 − 1) ÷ 24 = 48 ÷ 24 = 2।\nशॉर्ट ट्रिक: सीधे 4 × 3 × 4 ÷ 24 = 2 निकालें।\nसूत्र: (a + b)² − (a − b)² = 4ab।',
+    solutionEn: 'Solution 1 (Basic formula): Numerator = (a + b)² − (a − b)² = 4ab ⇒ 4(3x)(4y) = 48xy. Now 48xy ÷ (24xy) = 2.\nSolution 2 (Putting values): Put x = 1, y = 1 → (7² − (−1)²) ÷ 24 = (49 − 1) ÷ 24 = 48 ÷ 24 = 2.\nShort trick: Directly compute 4 × 3 × 4 ÷ 24 = 2.\nFormula: (a + b)² − (a − b)² = 4ab.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5779,6 +6239,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['4', '2', '1', '−3'],
     correctIndex: 2,
     solution: 'समाधान 1 (बेसिक सूत्र): (a − b)² + 4ab = (a + b)²। यहाँ 4ab = 4(4x)(5y) = 80xy है। अतः अंश = (4x + 5y)² ⇒ (4x + 5y)² ÷ (4x + 5y)² = 1।\nसमाधान 2 (मान रखकर): x = 1, y = 1 रखें → [(−1)² + 80] ÷ 9² = 81 ÷ 81 = 1।\nशॉर्ट ट्रिक: (a − b)² + 4ab हमेशा (a + b)² के बराबर होता है, इसलिए भागफल 1 आएगा।\nसूत्र: (a − b)² + 4ab = (a + b)²।',
+    solutionEn: 'Solution 1 (Basic formula): (a − b)² + 4ab = (a + b)². Here 4ab = 4(4x)(5y) = 80xy. So numerator = (4x + 5y)² ⇒ (4x + 5y)² ÷ (4x + 5y)² = 1.\nSolution 2 (Putting values): Put x = 1, y = 1 → [(−1)² + 80] ÷ 9² = 81 ÷ 81 = 1.\nShort trick: (a − b)² + 4ab is always equal to (a + b)², so the quotient is 1.\nFormula: (a − b)² + 4ab = (a + b)².',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5788,6 +6249,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['2b²', '2a²', '2a', '2b'],
     correctIndex: 2,
     solution: 'समाधान 1 (बेसिक गुणनखंड): (a³ − b³) = (a − b)(a² + ab + b²) तथा (a³ + b³) = (a + b)(a² − ab + b²)। कटने के बाद (a − b) + (a + b) = 2a बचता है।\nसमाधान 2 (मान रखकर): a = 2, b = 1 रखें → (7/7) + (9/3) = 1 + 3 = 4 ⇒ केवल विकल्प C (2a = 4) सही है।\nसूत्र: a³ ± b³ का मानक गुणनखंड।',
+    solutionEn: 'Solution 1 (Basic factorisation): (a³ − b³) = (a − b)(a² + ab + b²) and (a³ + b³) = (a + b)(a² − ab + b²). After cancelling, (a − b) + (a + b) = 2a remains.\nSolution 2 (Putting values): Put a = 2, b = 1 → (7/7) + (9/3) = 1 + 3 = 4 ⇒ only option C (2a = 4) is correct.\nFormula: Standard factorisation of a³ ± b³.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5797,6 +6259,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['(2x − 3y − 4z)', '(2x − 3y + 4z)', '(2x + 3y + 4z)', '(2x + 3y − 4z)'],
     correctIndex: 3,
     solution: 'समाधान 1 (बेसिक सूत्र): अंश = (2x)³ + (3y)³ + (−4z)³ − 3(2x)(3y)(−4z) है। सर्वसमिका a³+b³+c³−3abc = (a+b+c)(a²+b²+c²−ab−bc−ca) से हर पूरा कट जाता है, और केवल (2x + 3y − 4z) बचता है।\nसमाधान 2 (शॉर्ट ट्रिक): केवल घनों के घनमूल व चिह्न देखें: +2x, +3y, −4z ⇒ विकल्प D।\nसूत्र: a³ + b³ + c³ − 3abc।',
+    solutionEn: 'Solution 1 (Basic formula): Numerator = (2x)³ + (3y)³ + (−4z)³ − 3(2x)(3y)(−4z). By the identity a³ + b³ + c³ − 3abc = (a + b + c)(a² + b² + c² − ab − bc − ca), the denominator cancels fully and only (2x + 3y − 4z) remains.\nSolution 2 (Short trick): Look only at the cube roots and signs: +2x, +3y, −4z ⇒ option D.\nFormula: a³ + b³ + c³ − 3abc.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5806,6 +6269,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['(15a − 10b)²', '(10a + 15b)²', '(10a − 15b)²', '(15a + 10b)²'],
     correctIndex: 1,
     solution: 'समाधान 1 (बेसिक): 100a² = (10a)², 225b² = (15b)² तथा मध्य पद = 2(10a)(15b) = 300ab। अतः यह (10a + 15b)² है।\nसमाधान 2 (शॉर्ट ट्रिक): सभी चिह्न धनात्मक हैं और √100 = 10, √225 = 15 ⇒ (10a + 15b)²।\nसूत्र: a² + 2ab + b² = (a + b)²।',
+    solutionEn: 'Solution 1 (Basic): 100a² = (10a)², 225b² = (15b)² and the middle term = 2(10a)(15b) = 300ab. So this is (10a + 15b)².\nSolution 2 (Short trick): All signs are positive and √100 = 10, √225 = 15 ⇒ (10a + 15b)².\nFormula: a² + 2ab + b² = (a + b)².',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5815,6 +6279,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['7141', '7177', '7090', '7186'],
     correctIndex: 3,
     solution: 'समाधान 1 (बेसिक सूत्र): x² + y² = (x + y)² − 2xy = 196 − 90 = 106। अब x⁴ + y⁴ = (x² + y²)² − 2x²y² = 106² − 2(45²) = 11236 − 4050 = 7186।\nसमाधान 2 (मान अनुमान / शॉर्ट ट्रिक): 9 + 5 = 14 और 9 × 5 = 45 ⇒ x = 9, y = 5। अतः 9⁴ + 5⁴ = 6561 + 625 = 7186।\nसूत्र: x⁴ + y⁴ = (x² + y²)² − 2(xy)²।',
+    solutionEn: 'Solution 1 (Basic formula): x² + y² = (x + y)² − 2xy = 196 − 90 = 106. Now x⁴ + y⁴ = (x² + y²)² − 2x²y² = 106² − 2(45²) = 11236 − 4050 = 7186.\nSolution 2 (Guessing values / Short trick): 9 + 5 = 14 and 9 × 5 = 45 ⇒ x = 9, y = 5. So 9⁴ + 5⁴ = 6561 + 625 = 7186.\nFormula: x⁴ + y⁴ = (x² + y²)² − 2(xy)².',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5824,6 +6289,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['4073', '4112', '4092', '4175'],
     correctIndex: 1,
     solution: 'समाधान 1 (बेसिक सूत्र): x² + y² = 10² − 2(16) = 68। अब x⁴ + y⁴ = 68² − 2(16²) = 4624 − 512 = 4112।\nसमाधान 2 (मान अनुमान / शॉर्ट ट्रिक): 8 + 2 = 10 और 8 × 2 = 16 ⇒ x = 8, y = 2। अतः 8⁴ + 2⁴ = 4096 + 16 = 4112।\nसूत्र: द्विपद वर्ग सर्वसमिका।',
+    solutionEn: 'Solution 1 (Basic formula): x² + y² = 10² − 2(16) = 68. Now x⁴ + y⁴ = 68² − 2(16²) = 4624 − 512 = 4112.\nSolution 2 (Guessing values / Short trick): 8 + 2 = 10 and 8 × 2 = 16 ⇒ x = 8, y = 2. So 8⁴ + 2⁴ = 4096 + 16 = 4112.\nFormula: Binomial square identity.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5833,6 +6299,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['0', '2', '4', '3'],
     correctIndex: 3,
     solution: 'समाधान 1 (बेसिक सूत्र): (x + y)³ = x³ + y³ + 3xy(x + y) ⇒ 4³ = 16 + 3xy(4) ⇒ 64 − 16 = 12xy ⇒ xy = 48/12 = 4? रुकें: 12xy = 48 ⇒ xy = 4। (विकल्प C सही है)।\nसमाधान 2 (मान अनुमान): x = 2, y = 2 रखें → 2+2 = 4 और 2³+2³ = 8+8 = 16 ⇒ xy = 2×2 = 4।\nसूत्र: (x + y)³ = x³ + y³ + 3xy(x + y)।',
+    solutionEn: 'Solution 1 (Basic formula): (x + y)³ = x³ + y³ + 3xy(x + y) ⇒ 4³ = 16 + 3xy(4) ⇒ 64 − 16 = 12xy ⇒ xy = 48/12 = 4? Wait: 12xy = 48 ⇒ xy = 4. (Option C is correct).\nSolution 2 (Guessing values): Put x = 2, y = 2 → 2 + 2 = 4 and 2³ + 2³ = 8 + 8 = 16 ⇒ xy = 2 × 2 = 4.\nFormula: (x + y)³ = x³ + y³ + 3xy(x + y).',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5842,6 +6309,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['−4(xy + yz + zx)', '−4x(y + z)', '−4y(x + z)', '−4z(x + y)'],
     correctIndex: 1,
     solution: 'समाधान 1 (बेसिक सूत्र): इसे [x − (y + z)]² − [x + (y + z)]² लिखें। (a − b)² − (a + b)² = −4ab से उत्तर = −4x(y + z)।\nसमाधान 2 (मान रखकर): x = 1, y = 1, z = 0 रखें → 0² − 2² = −4। केवल विकल्प B (−4×1×1 = −4) सही है।\nसूत्र: (a − b)² − (a + b)² = −4ab।',
+    solutionEn: 'Solution 1 (Basic formula): Write it as [x − (y + z)]² − [x + (y + z)]². From (a − b)² − (a + b)² = −4ab, the answer = −4x(y + z).\nSolution 2 (Putting values): Put x = 1, y = 1, z = 0 → 0² − 2² = −4. Only option B (−4×1×1 = −4) is correct.\nFormula: (a − b)² − (a + b)² = −4ab.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5851,6 +6319,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['2/5', '3/5', '2/3', '3/2'],
     correctIndex: 3,
     solution: 'समाधान 1 (बेसिक): LCM = 2xyz ⇒ अंश = x³ + y³ + z³। चूँकि x + y + z = 0, इसलिए x³ + y³ + z³ = 3xyz। अतः (3xyz)/(2xyz) = 3/2।\nसमाधान 2 (मान रखकर): x = 1, y = 1, z = −2 रखें → 1/(−4) + 1/(−4) + 4/2 = −1/2 + 2 = 3/2।\nसूत्र: यदि x + y + z = 0, तो x³ + y³ + z³ = 3xyz।',
+    solutionEn: 'Solution 1 (Basic): LCM = 2xyz ⇒ numerator = x³ + y³ + z³. Since x + y + z = 0, x³ + y³ + z³ = 3xyz. So (3xyz)/(2xyz) = 3/2.\nSolution 2 (Putting values): Put x = 1, y = 1, z = −2 → 1/(−4) + 1/(−4) + 4/2 = −1/2 + 2 = 3/2.\nFormula: If x + y + z = 0, then x³ + y³ + z³ = 3xyz.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5860,6 +6329,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['₹(x² − 3y²)', '₹(x² + 3y)²', '₹(x² + 3y²)', '₹(x² − 3y)²'],
     correctIndex: 2,
     solution: 'समाधान 1 (बेसिक): शेष धनराशि = (3x² + 5xy + 7y²) − (2x² + 5xy + 4y²) = (3 − 2)x² + (5 − 5)xy + (7 − 4)y² = ₹(x² + 3y²)।\nसमाधान 2 (शॉर्ट ट्रिक): +5xy से 5xy कट जाएगा, x² का गुणांक 3−2=1 और y² का 7−4=3 ⇒ ₹(x² + 3y²)।\nसूत्र: सजातीय पदों का व्यवकलन।',
+    solutionEn: 'Solution 1 (Basic): Remaining amount = (3x² + 5xy + 7y²) − (2x² + 5xy + 4y²) = (3 − 2)x² + (5 − 5)xy + (7 − 4)y² = ₹(x² + 3y²).\nSolution 2 (Short trick): +5xy cancels 5xy, the coefficient of x² is 3 − 2 = 1 and of y² is 7 − 4 = 3 ⇒ ₹(x² + 3y²).\nFormula: Subtraction of like terms.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Hard', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5869,6 +6339,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['3abc', '2(a − b)(b − c)(c − a)', '(a − b)(b − c)(c − a)', '(a + b)(b + c)(c + a)'],
     correctIndex: 3,
     solution: 'समाधान 1 (बेसिक सर्वसमिका): अंश में तीनों पदों का योग (a² − b²) + (b² − c²) + (c² − a²) = 0 है, इसलिए अंश = 3(a² − b²)(b² − c²)(c² − a²)। इसी प्रकार हर में (a − b) + (b − c) + (c − a) = 0 है, इसलिए हर = 3(a − b)(b − c)(c − a)। भाग देने पर 3 और (a−b)(b−c)(c−a) कट जाते हैं, और केवल (a + b)(b + c)(c + a) बचता है।\nसमाधान 2 (शॉर्ट ट्रिक): a² − b² = (a − b)(a + b) से हर का मान कट जाएगा, सीधे (a+b)(b+c)(c+a) टिक करें।\nसूत्र: यदि x + y + z = 0, तो x³ + y³ + z³ = 3xyz।',
+    solutionEn: 'Solution 1 (Basic identity): In the numerator, the sum of the three terms (a² − b²) + (b² − c²) + (c² − a²) = 0, so numerator = 3(a² − b²)(b² − c²)(c² − a²). Similarly in the denominator (a − b) + (b − c) + (c − a) = 0, so denominator = 3(a − b)(b − c)(c − a). On dividing, 3 and (a − b)(b − c)(c − a) cancel, and only (a + b)(b + c)(c + a) remains.\nSolution 2 (Short trick): Since a² − b² = (a − b)(a + b), the denominator cancels; directly tick (a + b)(b + c)(c + a).\nFormula: If x + y + z = 0, then x³ + y³ + z³ = 3xyz.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Hard', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5878,6 +6349,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['2√14', '2√11', '3√11', '3√14'],
     correctIndex: 2,
     solution: 'समाधान 1 (पूर्ण वर्ग विधि): दायाँ पक्ष = 6a + 24b + 12c। सबको बाएँ पक्ष में लाएँ: (a² − 6a + 9) + (b² − 24b + 144) + (c² − 12c + 36) = 0 (चूँकि 9 + 144 + 36 = 189)। अतः (a − 3)² + (b − 12)² + (c − 6)² = 0 ⇒ a = 3, b = 12, c = 6। अब √(ab + bc + ca) = √(36 + 72 + 18) = √126 = 3√14? रुकें: 36 + 72 + 18 = 126 = 9 × 14 ⇒ 3√14 (विकल्प D)।\nसमाधान 2 (शॉर्ट ट्रिक): 2 से भाग देकर गुणांक निकालें: a = 6/2 = 3, b = 24/2 = 12, c = 12/2 = 6।\nसूत्र: पूर्ण वर्गों का योग 0 होने पर प्रत्येक वर्ग 0 होता है।',
+    solutionEn: 'Solution 1 (Completing the square): Right side = 6a + 24b + 12c. Bring everything to the left: (a² − 6a + 9) + (b² − 24b + 144) + (c² − 12c + 36) = 0 (since 9 + 144 + 36 = 189). So (a − 3)² + (b − 12)² + (c − 6)² = 0 ⇒ a = 3, b = 12, c = 6. Now √(ab + bc + ca) = √(36 + 72 + 18) = √126 = 3√14? Wait: 36 + 72 + 18 = 126 = 9 × 14 ⇒ 3√14 (option D).\nSolution 2 (Short trick): Divide by 2 to get the coefficients: a = 6/2 = 3, b = 24/2 = 12, c = 12/2 = 6.\nFormula: If the sum of perfect squares is 0, each square is 0.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5887,6 +6359,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['815', '859', '802', '851'],
     correctIndex: 0,
     solution: 'समाधान 1 (सूत्र): a³ + b³ + c³ − 3abc = (a + b + c)[(a + b + c)² − 3(ab + bc + ca)] = 14 × (196 − 141) = 14 × 55 = 770। अतः a³ + b³ + c³ = 770 + 3(15) = 770 + 45 = 815।\nसमाधान 2 (शॉर्ट ट्रिक): 14 × 55 + 45 = 770 + 45 = 815।\nसूत्र: a³ + b³ + c³ − 3abc।',
+    solutionEn: 'Solution 1 (Formula): a³ + b³ + c³ − 3abc = (a + b + c)[(a + b + c)² − 3(ab + bc + ca)] = 14 × (196 − 141) = 14 × 55 = 770. So a³ + b³ + c³ = 770 + 3(15) = 770 + 45 = 815.\nSolution 2 (Short trick): 14 × 55 + 45 = 770 + 45 = 815.\nFormula: a³ + b³ + c³ − 3abc.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5896,6 +6369,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['71', '11', '20', '25'],
     correctIndex: 0,
     solution: 'समाधान 1 (सूत्र): (a + b + c)² = a² + b² + c² + 2(ab + bc + ca) ⇒ 225 = 83 + 2(ab + bc + ca) ⇒ 2(ab + bc + ca) = 142 ⇒ ab + bc + ca = 71।\nसमाधान 2 (शॉर्ट ट्रिक): (15² − 83)/2 = (225 − 83)/2 = 142/2 = 71।\nसूत्र: (a + b + c)² विस्तार।',
+    solutionEn: 'Solution 1 (Formula): (a + b + c)² = a² + b² + c² + 2(ab + bc + ca) ⇒ 225 = 83 + 2(ab + bc + ca) ⇒ 2(ab + bc + ca) = 142 ⇒ ab + bc + ca = 71.\nSolution 2 (Short trick): (15² − 83)/2 = (225 − 83)/2 = 142/2 = 71.\nFormula: Expansion of (a + b + c)².',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5905,6 +6379,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['520', '320', '260', '160'],
     correctIndex: 1,
     solution: 'समाधान 1 (सूत्र): xyz = 150/5 = 30। x³ + y³ + z³ − 3xyz = (x+y+z)[x²+y²+z² − (xy+yz+zx)] = 10 × (38 − 31) = 70। अतः x³ + y³ + z³ = 70 + 3(30) = 160। अब 2(x³ + y³ + z³) = 2 × 160 = 320।\nसमाधान 2 (शॉर्ट ट्रिक): 2 × [10×7 + 90] = 2 × 160 = 320।\nसूत्र: घनों के योग की सर्वसमिका।',
+    solutionEn: 'Solution 1 (Formula): xyz = 150/5 = 30. x³ + y³ + z³ − 3xyz = (x + y + z)[x² + y² + z² − (xy + yz + zx)] = 10 × (38 − 31) = 70. So x³ + y³ + z³ = 70 + 3(30) = 160. Now 2(x³ + y³ + z³) = 2 × 160 = 320.\nSolution 2 (Short trick): 2 × [10×7 + 90] = 2 × 160 = 320.\nFormula: Identity for the sum of cubes.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5914,6 +6389,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['38', '9', '17', '52'],
     correctIndex: 3,
     solution: 'समाधान 1 (बेसिक गुणनखंड): 3abc को abc + abc + abc लिखकर तीनों पदों में बाँटें: ab(a+b+c) + bc(a+b+c) + ca(a+b+c) = (a + b + c)(ab + bc + ca) = 13 × 4 = 52।\nसमाधान 2 (शॉर्ट ट्रिक): सीधे (a+b+c)(ab+bc+ca) = 13 × 4 = 52 निकालें।\nसूत्र: (a + b + c)(ab + bc + ca) का प्रसार।',
+    solutionEn: 'Solution 1 (Basic factorisation): Write 3abc as abc + abc + abc and distribute among the three terms: ab(a + b + c) + bc(a + b + c) + ca(a + b + c) = (a + b + c)(ab + bc + ca) = 13 × 4 = 52.\nSolution 2 (Short trick): Directly compute (a + b + c)(ab + bc + ca) = 13 × 4 = 52.\nFormula: Expansion of (a + b + c)(ab + bc + ca).',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5923,6 +6399,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['57/165', '53/165', '√(53/165)', '√(57/165)'],
     correctIndex: 3,
     solution: 'समाधान 1 (बेसिक): (a − b)² = a² + b² − 2ab = 111 − 54 = 57 तथा (a + b)² = a² + b² + 2ab = 111 + 54 = 165। अतः (a − b)/(a + b) = √(57/165)।\nसमाधान 2 (शॉर्ट ट्रिक): √[(a²+b² − 2ab) / (a²+b² + 2ab)] = √(57/165)।\nसूत्र: (a ± b)² सर्वसमिका।',
+    solutionEn: 'Solution 1 (Basic): (a − b)² = a² + b² − 2ab = 111 − 54 = 57 and (a + b)² = a² + b² + 2ab = 111 + 54 = 165. So (a − b)/(a + b) = √(57/165).\nSolution 2 (Short trick): √[(a² + b² − 2ab) / (a² + b² + 2ab)] = √(57/165).\nFormula: (a ± b)² identity.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5932,6 +6409,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['71/95', '√(62/95)', '√(71/95)', '62/95'],
     correctIndex: 2,
     solution: 'समाधान 1 (बेसिक): (a − b)² = 83 − 12 = 71 तथा (a + b)² = 83 + 12 = 95। वर्गमूल लेने पर (a − b)/(a + b) = √(71/95)।\nसमाधान 2 (शॉर्ट ट्रिक): सीधे (83 − 12)/(83 + 12) का वर्गमूल लें।\nसूत्र: (a ± b)² = a² + b² ± 2ab।',
+    solutionEn: 'Solution 1 (Basic): (a − b)² = 83 − 12 = 71 and (a + b)² = 83 + 12 = 95. Taking the square root, (a − b)/(a + b) = √(71/95).\nSolution 2 (Short trick): Directly take the square root of (83 − 12)/(83 + 12).\nFormula: (a ± b)² = a² + b² ± 2ab.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P1', subject: 'गणित', topic: 'बीजगणित',
@@ -5941,6 +6419,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['1/3', '√(1/3)', '√(1/2)', '1/2'],
     correctIndex: 2,
     solution: 'समाधान 1 (बेसिक): (a − b)² = 144 − 48 = 96 तथा (a + b)² = 144 + 48 = 192। अनुपात = 96/192 = 1/2। वर्गमूल लेने पर (a − b)/(a + b) = √(1/2)।\nसमाधान 2 (शॉर्ट ट्रिक): 96/192 = 1/2 ⇒ √(1/2)।\nसूत्र: (a ± b)² सर्वसमिका।',
+    solutionEn: 'Solution 1 (Basic): (a − b)² = 144 − 48 = 96 and (a + b)² = 144 + 48 = 192. Ratio = 96/192 = 1/2. Taking the square root, (a − b)/(a + b) = √(1/2).\nSolution 2 (Short trick): 96/192 = 1/2 ⇒ √(1/2).\nFormula: (a ± b)² identity.',
   ),
     QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P3', subject: 'गणित', topic: 'बीजगणित',
@@ -5950,6 +6429,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['(x² − 5 + √3)(x² − 5 − √3)', '(x² − 4 + √3)(x² − 4 − √3)', '(x² − 2 + √3)(x² − 2 − √3)', '(x² − 3 + √3)(x² − 3 − √3)'],
     correctIndex: 0,
     solution: 'मेथड 1 (द्विघात सूत्र): x² = a मानें → a² − 10a + 22 = 0 ⇒ a = [10 ± √(100 − 88)]/2 = 5 ± √3 ⇒ (x² − 5 − √3)(x² − 5 + √3)।\nमेथड 2 (पूर्ण वर्ग): (x² − 5)² − 3 = (x² − 5 + √3)(x² − 5 − √3)।\nमेथड 3 (जाँच): (x² − 5)² − (√3)² = x⁴ − 10x² + 25 − 3 = x⁴ − 10x² + 22।\nशॉर्ट ट्रिक: 10 का आधा 5 है, इसलिए दोनों ब्रैकेट में −5 के साथ ±√3 आएगा।',
+    solutionEn: 'Method 1 (Quadratic formula): Let x² = a → a² − 10a + 22 = 0 ⇒ a = [10 ± √(100 − 88)]/2 = 5 ± √3 ⇒ (x² − 5 − √3)(x² − 5 + √3).\nMethod 2 (Perfect square): (x² − 5)² − 3 = (x² − 5 + √3)(x² − 5 − √3).\nMethod 3 (Check): (x² − 5)² − (√3)² = x⁴ − 10x² + 25 − 3 = x⁴ − 10x² + 22.\nShort trick: Half of 10 is 5, so both brackets contain −5 with ±√3.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P3', subject: 'गणित', topic: 'बीजगणित',
@@ -5959,6 +6439,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['400', '440', '460', '500'],
     correctIndex: 2,
     solution: 'मेथड 1 (सूत्र): (x + y + z)[(x + y + z)² − 3(xy + yz + zx)] = 10 × (100 − 54) = 460।\nमेथड 2 (वर्गों के योग से): x² + y² + z² = 100 − 36 = 64 ⇒ 10 × (64 − 18) = 460।\nमेथड 3 (जाँच): 10 × 46 = 460।\nशॉर्ट ट्रिक: योग × (योग² − 3 × जोड़ी-योग)।',
+    solutionEn: 'Method 1 (Formula): (x + y + z)[(x + y + z)² − 3(xy + yz + zx)] = 10 × (100 − 54) = 460.\nMethod 2 (From the sum of squares): x² + y² + z² = 100 − 36 = 64 ⇒ 10 × (64 − 18) = 460.\nMethod 3 (Check): 10 × 46 = 460.\nShort trick: Sum × (sum² − 3 × pairwise sum).',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P3', subject: 'गणित', topic: 'बीजगणित',
@@ -5968,6 +6449,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['11250', '10250', '13250', '12250'],
     correctIndex: 0,
     solution: 'मेथड 1 (शून्य योग नियम): x + y + z = −15 + 25 − 10 = 0 ⇒ x³ + y³ + z³ = 3xyz = 3(−15)(25)(−10) = 11250।\nमेथड 2 (सीधे घन): −3375 + 15625 − 1000 = 11250।\nमेथड 3 (गुणनखंड): 3 × 3750 = 11250।\nशॉर्ट ट्रिक: योग 0 हो तो घनों का योग = 3xyz।',
+    solutionEn: 'Method 1 (Zero-sum rule): x + y + z = −15 + 25 − 10 = 0 ⇒ x³ + y³ + z³ = 3xyz = 3(−15)(25)(−10) = 11250.\nMethod 2 (Direct cubes): −3375 + 15625 − 1000 = 11250.\nMethod 3 (Factorisation): 3 × 3750 = 11250.\nShort trick: If the sum is 0, the sum of cubes = 3xyz.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P3', subject: 'गणित', topic: 'बीजगणित',
@@ -5977,6 +6459,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['3/1372', '1/1372', '−1/1372', '−3/1372'],
     correctIndex: 3,
     solution: 'मेथड 1 (शून्य योग नियम): a + b + c = 1/14 + 1/14 − 1/7 = 0 ⇒ 3abc = 3(1/14)(1/14)(−1/7) = −3/1372।\nमेथड 2 (हर गुणा): 14 × 14 × 7 = 1372, चिह्न ऋण ⇒ −3/1372।\nमेथड 3 (सीधे घन): 1/2744 + 1/2744 − 1/343 = −6/2744 = −3/1372।\nशॉर्ट ट्रिक: c ऋणात्मक है इसलिए उत्तर −3/1372।',
+    solutionEn: 'Method 1 (Zero-sum rule): a + b + c = 1/14 + 1/14 − 1/7 = 0 ⇒ 3abc = 3(1/14)(1/14)(−1/7) = −3/1372.\nMethod 2 (Multiplying denominators): 14 × 14 × 7 = 1372, sign negative ⇒ −3/1372.\nMethod 3 (Direct cubes): 1/2744 + 1/2744 − 1/343 = −6/2744 = −3/1372.\nShort trick: c is negative so the answer is −3/1372.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Hard', setName: 'Algebra Latest P3', subject: 'गणित', topic: 'बीजगणित',
@@ -5986,6 +6469,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['±2', '±1/2', '±1', '0'],
     correctIndex: 2,
     solution: 'मेथड 1 (अंतर व गुणन): p − m = (m − n)/(mn), m − n = (n − p)/(np), n − p = (p − m)/(pm) ⇒ p²m²n² = 1 ⇒ pmn = ±1।\nमेथड 2 (चक्रीय समरूपता): भिन्न मानों के लिए चक्रीय समीकरणों का गुणनफल ±1 देता है।\nमेथड 3 (जाँच): वर्गों का गुणनफल 1 होने पर वर्गमूल ±1।\nशॉर्ट ट्रिक: चक्रीय व्युत्क्रम शर्त में pmn = ±1।',
+    solutionEn: 'Method 1 (Difference and product): p − m = (m − n)/(mn), m − n = (n − p)/(np), n − p = (p − m)/(pm) ⇒ p²m²n² = 1 ⇒ pmn = ±1.\nMethod 2 (Cyclic symmetry): For distinct values, the product of the cyclic equations gives ±1.\nMethod 3 (Check): If the product of squares is 1, the square root is ±1.\nShort trick: In the cyclic reciprocal condition, pmn = ±1.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P3', subject: 'गणित', topic: 'बीजगणित',
@@ -5995,6 +6479,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['36', '64', '16', '49'],
     correctIndex: 1,
     solution: 'मेथड 1 (वर्गांतर का वर्ग): a⁴ + b⁴ − 2a²b² = (a² − b²)² = [(a + b)(a − b)]² = [(2x)(4/x)]² = 8² = 64।\nमेथड 2 (x = 2 रखकर): a = 3, b = 1 ⇒ 81 + 1 − 18 = 64।\nमेथड 3 (सूत्र): (2 × 2 × 2)² = 64।\nशॉर्ट ट्रिक: (2 × k)² = 8² = 64।',
+    solutionEn: 'Method 1 (Square of the difference of squares): a⁴ + b⁴ − 2a²b² = (a² − b²)² = [(a + b)(a − b)]² = [(2x)(4/x)]² = 8² = 64.\nMethod 2 (Putting x = 2): a = 3, b = 1 ⇒ 81 + 1 − 18 = 64.\nMethod 3 (Formula): (2 × 2 × 2)² = 64.\nShort trick: (2 × k)² = 8² = 64.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P3', subject: 'गणित', topic: 'बीजगणित',
@@ -6004,6 +6489,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['3', '1', '5', '0'],
     correctIndex: 3,
     solution: 'मेथड 1 (सूत्र): (m+n+o)[(m+n+o)² − 3(mn+no+om)] = 15 × (225 − 225) = 0।\nमेथड 2 (शर्त जांच): S² = 3P होने पर मान हमेशा 0 होता है।\nमेथड 3 (गुणनखंड): कोष्ठक शून्य ⇒ पूरा गुणनफल 0।\nशॉर्ट ट्रिक: 15² = 225 और 3×75 = 225 ⇒ 0।',
+    solutionEn: 'Method 1 (Formula): (m + n + o)[(m + n + o)² − 3(mn + no + om)] = 15 × (225 − 225) = 0.\nMethod 2 (Condition check): When S² = 3P, the value is always 0.\nMethod 3 (Factorisation): The bracket is zero ⇒ the whole product is 0.\nShort trick: 15² = 225 and 3 × 75 = 225 ⇒ 0.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P3', subject: 'गणित', topic: 'बीजगणित',
@@ -6013,6 +6499,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['−3', '−1', '0', '2'],
     correctIndex: 2,
     solution: 'मेथड 1 (विस्तार तुलना): (2x − 3y)(4x² + 9y² + 6xy) से A = 2, B = −3, C = 4, −D = 9 ⇒ D = −9, E = 6।\nमेथड 2 (योग): 2 + (−3) + 4 + (−9) + 6 = 0।\nमेथड 3 (घनांतर सूत्र): a³ − b³ = (a − b)(a² + b² + ab)।\nशॉर्ट ट्रिक: D के ऋणात्मक चिह्न का विशेष ध्यान रखें।',
+    solutionEn: 'Method 1 (Comparing expansions): From (2x − 3y)(4x² + 9y² + 6xy), A = 2, B = −3, C = 4, −D = 9 ⇒ D = −9, E = 6.\nMethod 2 (Sum): 2 + (−3) + 4 + (−9) + 6 = 0.\nMethod 3 (Difference of cubes formula): a³ − b³ = (a − b)(a² + b² + ab).\nShort trick: Pay special attention to the negative sign of D.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Hard', setName: 'Algebra Latest P3', subject: 'गणित', topic: 'बीजगणित',
@@ -6022,6 +6509,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['2', '−1', '0', '1'],
     correctIndex: 3,
     solution: 'मेथड 1 (गुणनखंड): x⁴ − 8x = x(x − 2)(x² + 2x + 4), 2x² + 5x − 3 = (2x − 1)(x + 3), x² − 2x = x(x − 2); सभी कटकर 1 बचता है।\nमेथड 2 (मान रखकर): x = 1 पर (4/−1) × (1/7) × (−7/4) = 1।\nमेथड 3 (जाँच): अंश और हर के गुणनखंड समरूप हैं।\nशॉर्ट ट्रिक: भाग-गुणन के ऐसे प्रश्नों में x = 1 रखें।',
+    solutionEn: 'Method 1 (Factorisation): x⁴ − 8x = x(x − 2)(x² + 2x + 4), 2x² + 5x − 3 = (2x − 1)(x + 3), x² − 2x = x(x − 2); everything cancels leaving 1.\nMethod 2 (Putting values): At x = 1, (4/−1) × (1/7) × (−7/4) = 1.\nMethod 3 (Check): The factors of numerator and denominator are similar.\nShort trick: In such division-multiplication questions, put x = 1.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P3', subject: 'गणित', topic: 'बीजगणित',
@@ -6031,6 +6519,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['3', '−1', '1', '7'],
     correctIndex: 0,
     solution: 'मेथड 1 (शेषफल प्रमेय): x − 2 = 0 ⇒ x = 2; शेषफल = 2² − 4(2) + 7 = 4 − 8 + 7 = 3।\nमेथड 2 (पूर्ण वर्ग): (x − 2)² + 3 ⇒ शेषफल = 3।\nमेथड 3 (जाँच): 7 − 4 = 3।\nशॉर्ट ट्रिक: भाजक का शून्यक सीधे बहुपद में डालें।',
+    solutionEn: 'Method 1 (Remainder theorem): x − 2 = 0 ⇒ x = 2; remainder = 2² − 4(2) + 7 = 4 − 8 + 7 = 3.\nMethod 2 (Perfect square): (x − 2)² + 3 ⇒ remainder = 3.\nMethod 3 (Check): 7 − 4 = 3.\nShort trick: Put the zero of the divisor directly into the polynomial.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Hard', setName: 'Algebra Latest P3', subject: 'गणित', topic: 'बीजगणित',
@@ -6040,6 +6529,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['790/343', '2400/49', '2500/42', '800/49'],
     correctIndex: 1,
     solution: 'मेथड 1 (घन सूत्र): (p − q)³ = p³ − q³ − 3pq(p − q) ⇒ x³ + 3x = 7² − 7⁻² = 49 − 1/49 = 2400/49।\nमेथड 2 (व्युत्क्रम गुणन): p·q = 1 होने से मध्य पद 3x बन जाता है।\nमेथड 3 (जाँच): (2401 − 1)/49 = 2400/49।\nशॉर्ट ट्रिक: p² − 1/p²।',
+    solutionEn: 'Method 1 (Cube formula): (p − q)³ = p³ − q³ − 3pq(p − q) ⇒ x³ + 3x = 7² − 7⁻² = 49 − 1/49 = 2400/49.\nMethod 2 (Reciprocal product): Since p·q = 1, the middle term becomes 3x.\nMethod 3 (Check): (2401 − 1)/49 = 2400/49.\nShort trick: p² − 1/p².',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P3', subject: 'गणित', topic: 'बीजगणित',
@@ -6049,6 +6539,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['12', '14', '16', '18'],
     correctIndex: 1,
     solution: 'मेथड 1 (बेसिक): (a + 1/a)² = a² + 1/a² + 2 ⇒ 16 − 2 = 14।\nमेथड 2 (शॉर्ट ट्रिक): k² − 2 = 4² − 2 = 14।\nमेथड 3 (जाँच): 14 + 2 = 16 (पूर्ण वर्ग)।\nसूत्र: धन योग से वर्ग में −2।',
+    solutionEn: 'Method 1 (Basic): (a + 1/a)² = a² + 1/a² + 2 ⇒ 16 − 2 = 14.\nMethod 2 (Short trick): k² − 2 = 4² − 2 = 14.\nMethod 3 (Check): 14 + 2 = 16 (a perfect square).\nFormula: Subtract 2 from the square of the positive sum.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P3', subject: 'गणित', topic: 'बीजगणित',
@@ -6058,6 +6549,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['36', '34', '32', '38'],
     correctIndex: 1,
     solution: 'मेथड 1 (बेसिक): 6² − 2 = 34।\nमेथड 2 (शॉर्ट ट्रिक): k² − 2 = 34।\nमेथड 3 (जाँच): 34 + 2 = 36।\nसूत्र: x² + 1/x² = (x + 1/x)² − 2।',
+    solutionEn: 'Method 1 (Basic): 6² − 2 = 34.\nMethod 2 (Short trick): k² − 2 = 34.\nMethod 3 (Check): 34 + 2 = 36.\nFormula: x² + 1/x² = (x + 1/x)² − 2.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P3', subject: 'गणित', topic: 'बीजगणित',
@@ -6067,6 +6559,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['32', '15', '23', '25'],
     correctIndex: 2,
     solution: 'मेथड 1 (बेसिक): (√x + 1/√x)² = x + 1/x + 2 ⇒ 25 − 2 = 23।\nमेथड 2 (शॉर्ट ट्रिक): 5² − 2 = 23।\nमेथड 3 (जाँच): 23 + 2 = 25।\nसूत्र: घात दोगुनी होने पर k² − 2।',
+    solutionEn: 'Method 1 (Basic): (√x + 1/√x)² = x + 1/x + 2 ⇒ 25 − 2 = 23.\nMethod 2 (Short trick): 5² − 2 = 23.\nMethod 3 (Check): 23 + 2 = 25.\nFormula: k² − 2 when the power is doubled.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P3', subject: 'गणित', topic: 'बीजगणित',
@@ -6076,6 +6569,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['3311', '3267', '3330', '3298'],
     correctIndex: 2,
     solution: 'मेथड 1 (बेसिक): 15³ − 3(15) = 3375 − 45 = 3330।\nमेथड 2 (शॉर्ट ट्रिक): k³ − 3k = 3330।\nमेथड 3 (इकाई अंक): 5 − 5 = 0 ⇒ 3330।\nसूत्र: धन योग का घन।',
+    solutionEn: 'Method 1 (Basic): 15³ − 3(15) = 3375 − 45 = 3330.\nMethod 2 (Short trick): k³ − 3k = 3330.\nMethod 3 (Unit digit): 5 − 5 = 0 ⇒ 3330.\nFormula: Cube of a positive sum.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P3', subject: 'गणित', topic: 'बीजगणित',
@@ -6085,6 +6579,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['1386', '986', '992', '1030'],
     correctIndex: 3,
     solution: 'मेथड 1 (बेसिक): 10³ + 3(10) = 1000 + 30 = 1030।\nमेथड 2 (शॉर्ट ट्रिक): k³ + 3k = 1030।\nमेथड 3 (जाँच): अंतर वाले घन में +3k जुड़ता है।\nसूत्र: x³ − 1/x³ = (x − 1/x)³ + 3(x − 1/x)।',
+    solutionEn: 'Method 1 (Basic): 10³ + 3(10) = 1000 + 30 = 1030.\nMethod 2 (Short trick): k³ + 3k = 1030.\nMethod 3 (Check): +3k is added in the cube of a difference.\nFormula: x³ − 1/x³ = (x − 1/x)³ + 3(x − 1/x).',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P3', subject: 'गणित', topic: 'बीजगणित',
@@ -6094,6 +6589,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['420', '414', '259', '76'],
     correctIndex: 3,
     solution: 'मेथड 1 (बेसिक): 4³ + 3(4) = 64 + 12 = 76।\nमेथड 2 (शॉर्ट ट्रिक): k³ + 3k = 76।\nमेथड 3 (जाँच): 76 − 12 = 64।\nसूत्र: घनांतर सर्वसमिका।',
+    solutionEn: 'Method 1 (Basic): 4³ + 3(4) = 64 + 12 = 76.\nMethod 2 (Short trick): k³ + 3k = 76.\nMethod 3 (Check): 76 − 12 = 64.\nFormula: Identity for the cube of a difference.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P3', subject: 'गणित', topic: 'बीजगणित',
@@ -6103,6 +6599,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['83', '68', '79', '65'],
     correctIndex: 3,
     solution: 'मेथड 1 (बेसिक): 1 + 1/x = 9 ⇒ 1/x = 8 ⇒ 1 + 1/x² = 1 + 64 = 65।\nमेथड 2 (शॉर्ट ट्रिक): 1 + (k − 1)² = 65।\nमेथड 3 (जाँच): 8² + 1 = 65।\nसूत्र: पद-विभाजन।',
+    solutionEn: 'Method 1 (Basic): 1 + 1/x = 9 ⇒ 1/x = 8 ⇒ 1 + 1/x² = 1 + 64 = 65.\nMethod 2 (Short trick): 1 + (k − 1)² = 65.\nMethod 3 (Check): 8² + 1 = 65.\nFormula: Splitting the terms.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P3', subject: 'गणित', topic: 'बीजगणित',
@@ -6112,6 +6609,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['720', '756', '656', '820'],
     correctIndex: 1,
     solution: 'मेथड 1 (बेसिक): (x − 1/x)² = 83 − 2 = 81 ⇒ x − 1/x = 9; अब 9³ + 3(9) = 729 + 27 = 756।\nमेथड 2 (शॉर्ट ट्रिक): √(83 − 2) = 9 ⇒ 9³ + 27 = 756।\nमेथड 3 (जाँच): 756 − 27 = 729।\nसूत्र: वर्ग से अंतर व फिर घन।',
+    solutionEn: 'Method 1 (Basic): (x − 1/x)² = 83 − 2 = 81 ⇒ x − 1/x = 9; now 9³ + 3(9) = 729 + 27 = 756.\nMethod 2 (Short trick): √(83 − 2) = 9 ⇒ 9³ + 27 = 756.\nMethod 3 (Check): 756 − 27 = 729.\nFormula: Difference from the square, then the cube.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P3', subject: 'गणित', topic: 'बीजगणित',
@@ -6121,6 +6619,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['1', '1/2', '1/3', '1/4'],
     correctIndex: 3,
     solution: 'मेथड 1 (बेसिक): 2 से भाग दें → x + 1/x = 3/2; वर्ग करें → 9/4 − 2 = 1/4।\nमेथड 2 (शॉर्ट ट्रिक): (3/2)² − 2 = 1/4।\nमेथड 3 (जाँच): 1/4 + 2 = 9/4।\nसूत्र: गुणांक हटाकर वर्ग-नियम।',
+    solutionEn: 'Method 1 (Basic): Divide by 2 → x + 1/x = 3/2; square it → 9/4 − 2 = 1/4.\nMethod 2 (Short trick): (3/2)² − 2 = 1/4.\nMethod 3 (Check): 1/4 + 2 = 9/4.\nFormula: Square rule after removing the coefficient.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Hard', setName: 'Algebra Latest P3', subject: 'गणित', topic: 'बीजगणित',
@@ -6130,6 +6629,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['724', '709', '776', '770'],
     correctIndex: 0,
     solution: 'मेथड 1 (बेसिक): a² + 1/a² = 14, a³ + 1/a³ = 52; गुणनफल 14 × 52 = 728 ⇒ 728 − 4 = 724।\nमेथड 2 (शॉर्ट ट्रिक): (वर्ग × घन) − k = 724।\nमेथड 3 (जाँच): 724 + 4 = 728।\nसूत्र: घात-5 सर्वसमिका।',
+    solutionEn: 'Method 1 (Basic): a² + 1/a² = 14, a³ + 1/a³ = 52; product 14 × 52 = 728 ⇒ 728 − 4 = 724.\nMethod 2 (Short trick): (square × cube) − k = 724.\nMethod 3 (Check): 724 + 4 = 728.\nFormula: Power-5 identity.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P3', subject: 'गणित', topic: 'बीजगणित',
@@ -6139,6 +6639,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['1/√2', '√2', '1', '2'],
     correctIndex: 3,
     solution: 'मेथड 1 (बेसिक): 1/x = 3 − √8 ⇒ x + 1/x = 6; (√x − 1/√x)² = 6 − 2 = 4 ⇒ √x − 1/√x = 2।\nमेथड 2 (परिमेयकरण): 9 − 8 = 1।\nमेथड 3 (जाँच): √(x + 1/x − 2) = 2।\nशॉर्ट ट्रिक: x + 1/x निकालकर −2 करें।',
+    solutionEn: 'Method 1 (Basic): 1/x = 3 − √8 ⇒ x + 1/x = 6; (√x − 1/√x)² = 6 − 2 = 4 ⇒ √x − 1/√x = 2.\nMethod 2 (Rationalisation): 9 − 8 = 1.\nMethod 3 (Check): √(x + 1/x − 2) = 2.\nShort trick: Find x + 1/x and subtract 2.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P3', subject: 'गणित', topic: 'बीजगणित',
@@ -6148,6 +6649,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['√2', '√3 + √2', '3√2', '2√2'],
     correctIndex: 3,
     solution: 'मेथड 1 (बेसिक): (x − 1)/√x = √x − 1/√x; 1/x = 5 − 2√6 ⇒ x + 1/x = 10 ⇒ (√x − 1/√x)² = 8 ⇒ 2√2।\nमेथड 2 (वर्गमूल): √x = √3 + √2, 1/√x = √3 − √2 ⇒ अंतर = 2√2।\nमेथड 3 (जाँच): 2² × 2 = 8।\nशॉर्ट ट्रिक: 2 × √2 = 2√2।',
+    solutionEn: 'Method 1 (Basic): (x − 1)/√x = √x − 1/√x; 1/x = 5 − 2√6 ⇒ x + 1/x = 10 ⇒ (√x − 1/√x)² = 8 ⇒ 2√2.\nMethod 2 (Square root): √x = √3 + √2, 1/√x = √3 − √2 ⇒ difference = 2√2.\nMethod 3 (Check): 2² × 2 = 8.\nShort trick: 2 × √2 = 2√2.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Hard', setName: 'Algebra Latest P3', subject: 'गणित', topic: 'बीजगणित',
@@ -6157,6 +6659,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['1560√3', '−2702', '−1560√3', '2702'],
     correctIndex: 3,
     solution: 'मेथड 1 (बेसिक): 1/a = 7 − 4√3 ⇒ a + 1/a = 14; 14³ − 3(14) = 2744 − 42 = 2702।\nमेथड 2 (शॉर्ट ट्रिक): k³ − 3k = 2702।\nमेथड 3 (जाँच): 2702 + 42 = 2744।\nसूत्र: परिमेय व्युत्क्रम योग से घन।',
+    solutionEn: 'Method 1 (Basic): 1/a = 7 − 4√3 ⇒ a + 1/a = 14; 14³ − 3(14) = 2744 − 42 = 2702.\nMethod 2 (Short trick): k³ − 3k = 2702.\nMethod 3 (Check): 2702 + 42 = 2744.\nFormula: Cube from the rational reciprocal sum.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Hard', setName: 'Algebra Latest P3', subject: 'गणित', topic: 'बीजगणित',
@@ -6166,6 +6669,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['234', '314', '284', '304'],
     correctIndex: 0,
     solution: 'मेथड 1 (बेसिक): 1/x = √10 − 3 ⇒ x − 1/x = 6; 6³ + 3(6) = 216 + 18 = 234।\nमेथड 2 (शॉर्ट ट्रिक): 2 × 3 = 6 ⇒ 6³ + 18 = 234।\nमेथड 3 (जाँच): 234 − 18 = 216।\nसूत्र: करणी अंतर का घन।',
+    solutionEn: 'Method 1 (Basic): 1/x = √10 − 3 ⇒ x − 1/x = 6; 6³ + 3(6) = 216 + 18 = 234.\nMethod 2 (Short trick): 2 × 3 = 6 ⇒ 6³ + 18 = 234.\nMethod 3 (Check): 234 − 18 = 216.\nFormula: Cube of a surd difference.',
   ),
     QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Hard', setName: 'Algebra Latest P4', subject: 'गणित', topic: 'बीजगणित',
@@ -6175,6 +6679,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['6', '4', '8', '9'],
     correctIndex: 1,
     solution: 'मेथड 1 (बेसिक): y − 3 = (y − 12) + 9 = 9 + 4√5 = (2 + √5)² ⇒ √(y − 3) = √5 + 2। 1/√(y − 3) = √5 − 2 ⇒ अंतर = 4।\nमेथड 2 (वर्ग संबंध): t = √(y − 3) − 1/t लें ⇒ t² = (y − 3) + 1/(y − 3) − 2 = (9+4√5) + (9−4√5) − 2 = 16 ⇒ t = 4।\nमेथड 3 (जाँच): (√5 + 2) − 1/(√5 + 2) = 2√5? रुकें: 1/(√5+2) = √5 − 2 ⇒ (√5+2) − (√5−2) = 4।\nशॉर्ट ट्रिक: 4√5 = 2·(2)(√5) से बाहर वाला भाग 2×2 = 4।',
+    solutionEn: 'Method 1 (Basic): y − 3 = (y − 12) + 9 = 9 + 4√5 = (2 + √5)² ⇒ √(y − 3) = √5 + 2. 1/√(y − 3) = √5 − 2 ⇒ difference = 4.\nMethod 2 (Square relation): Take t = √(y − 3) − 1/t ⇒ t² = (y − 3) + 1/(y − 3) − 2 = (9 + 4√5) + (9 − 4√5) − 2 = 16 ⇒ t = 4.\nMethod 3 (Check): (√5 + 2) − 1/(√5 + 2) = 2√5? Wait: 1/(√5 + 2) = √5 − 2 ⇒ (√5 + 2) − (√5 − 2) = 4.\nShort trick: From 4√5 = 2·(2)(√5), the outside part is 2 × 2 = 4.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P4', subject: 'गणित', topic: 'बीजगणित',
@@ -6184,6 +6689,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['5', '7', '9', '3'],
     correctIndex: 0,
     solution: 'मेथड 1 (बेसिक): x से भाग दें ⇒ x − 1/x = 3। वर्ग करें ⇒ x² + 1/x² = 3² + 2 = 11। अब 11 − 6 = 5।\nमेथड 2 (सूत्र): (x − 1/x)² + 2 − 6 = 9 − 4 = 5।\nमेथड 3 (जाँच): 5 + 6 = 11 = 9 + 2।\nशॉर्ट ट्रिक: (k² + 2) − 6 = k² − 4 = 9 − 4 = 5।',
+    solutionEn: 'Method 1 (Basic): Divide by x ⇒ x − 1/x = 3. Square it ⇒ x² + 1/x² = 3² + 2 = 11. Now 11 − 6 = 5.\nMethod 2 (Formula): (x − 1/x)² + 2 − 6 = 9 − 4 = 5.\nMethod 3 (Check): 5 + 6 = 11 = 9 + 2.\nShort trick: (k² + 2) − 6 = k² − 4 = 9 − 4 = 5.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P4', subject: 'गणित', topic: 'बीजगणित',
@@ -6193,6 +6699,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['450', '345', '435', '534'],
     correctIndex: 0,
     solution: 'मेथड 1 (बेसिक): (x + 1/17x)³ = x³ + 1/(4913x³) + 3(1/17)(3) ⇒ x³ + 1/(4913x³) = 27 − 9/17। 17 से गुणा करें ⇒ 17x³ + 1/(289x³) = 459 − 9 = 450।\nमेथड 2 (गुणांक नियम): 17(k³ − 3k/17) = 17k³ − 3k = 17(27) − 9 = 450।\nमेथड 3 (जाँच): 450 + 9 = 459 = 17 × 27।\nशॉर्ट ट्रिक: 17 × 3³ − 3 × 3 = 450।',
+    solutionEn: 'Method 1 (Basic): (x + 1/17x)³ = x³ + 1/(4913x³) + 3(1/17)(3) ⇒ x³ + 1/(4913x³) = 27 − 9/17. Multiply by 17 ⇒ 17x³ + 1/(289x³) = 459 − 9 = 450.\nMethod 2 (Coefficient rule): 17(k³ − 3k/17) = 17k³ − 3k = 17(27) − 9 = 450.\nMethod 3 (Check): 450 + 9 = 459 = 17 × 27.\nShort trick: 17 × 3³ − 3 × 3 = 450.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P4', subject: 'गणित', topic: 'बीजगणित',
@@ -6202,6 +6709,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['491', '431', '465', '477'],
     correctIndex: 3,
     solution: 'मेथड 1 (बेसिक): 18(x³ + 1/(5832x³)) = 18[3³ − 3(3)(1/18)] = 18 × 27 − 9 = 486 − 9 = 477।\nमेथड 2 (गुणनखंड): 9(54 − 1) = 9 × 53 = 477।\nमेथड 3 (जाँच): 477 + 9 = 486।\nशॉर्ट ट्रिक: 18 × 27 − 9 = 477।',
+    solutionEn: 'Method 1 (Basic): 18(x³ + 1/(5832x³)) = 18[3³ − 3(3)(1/18)] = 18 × 27 − 9 = 486 − 9 = 477.\nMethod 2 (Factorisation): 9(54 − 1) = 9 × 53 = 477.\nMethod 3 (Check): 477 + 9 = 486.\nShort trick: 18 × 27 − 9 = 477.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P4', subject: 'गणित', topic: 'बीजगणित',
@@ -6211,6 +6719,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['4', '8', '2', '1'],
     correctIndex: 2,
     solution: 'मेथड 1 (बेसिक): (2x + 1/2x)² = 4x² + 1/(4x²) + 2 = 16 ⇒ 2x + 1/2x = 4।\nमेथड 2 (प्रतिस्थापन): 2x = p मानें ⇒ p + 1/p = 4; प्रश्न के अनुसार x + 1/(4x) = p/2 = 2।\nमेथड 3 (जाँच): 2² + 2 = 6? नहीं, 2x + 1/(2x) = 4 ⇒ (2x)² + 1/(2x)² = 14।\nशॉर्ट ट्रिक: √(14 + 2) ÷ 2 = 4 ÷ 2 = 2।',
+    solutionEn: 'Method 1 (Basic): (2x + 1/2x)² = 4x² + 1/(4x²) + 2 = 16 ⇒ 2x + 1/2x = 4.\nMethod 2 (Substitution): Let 2x = p ⇒ p + 1/p = 4; as per the question, x + 1/(4x) = p/2 = 2.\nMethod 3 (Check): 2² + 2 = 6? No, 2x + 1/(2x) = 4 ⇒ (2x)² + 1/(2x)² = 14.\nShort trick: √(14 + 2) ÷ 2 = 4 ÷ 2 = 2.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P4', subject: 'गणित', topic: 'बीजगणित',
@@ -6220,6 +6729,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['82', '66', '76', '80'],
     correctIndex: 2,
     solution: 'मेथड 1 (बेसिक): x − 1/x = 4 तथा (x⁶ − 1)/x³ = x³ − 1/x³।\nमेथड 2 (घन सूत्र): x³ − 1/x³ = 4³ + 3(4) = 64 + 12 = 76।\nमेथड 3 (जाँच): 76 − 12 = 64।\nशॉर्ट ट्रिक: k³ + 3k = 76।',
+    solutionEn: 'Method 1 (Basic): x − 1/x = 4 and (x⁶ − 1)/x³ = x³ − 1/x³.\nMethod 2 (Cube formula): x³ − 1/x³ = 4³ + 3(4) = 64 + 12 = 76.\nMethod 3 (Check): 76 − 12 = 64.\nShort trick: k³ + 3k = 76.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Hard', setName: 'Algebra Latest P4', subject: 'गणित', topic: 'बीजगणित',
@@ -6229,6 +6739,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['729', '1256', '1839', '2158'],
     correctIndex: 3,
     solution: 'मेथड 1 (बेसिक): व्युत्क्रम लें ⇒ x − 4 + 1/x = 9 ⇒ x + 1/x = 13।\nमेथड 2 (घन सूत्र): x³ + 1/x³ = 13³ − 3(13) = 2197 − 39 = 2158।\nमेथड 3 (जाँच): 2158 + 39 = 2197।\nशॉर्ट ट्रिक: (9 + 4)³ − 3(9 + 4) = 2158।',
+    solutionEn: 'Method 1 (Basic): Take the reciprocal ⇒ x − 4 + 1/x = 9 ⇒ x + 1/x = 13.\nMethod 2 (Cube formula): x³ + 1/x³ = 13³ − 3(13) = 2197 − 39 = 2158.\nMethod 3 (Check): 2158 + 39 = 2197.\nShort trick: (9 + 4)³ − 3(9 + 4) = 2158.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Hard', setName: 'Algebra Latest P4', subject: 'गणित', topic: 'बीजगणित',
@@ -6238,6 +6749,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['√(2/5)', '√(2/3)', '√(5/3)', '√(17/2)'],
     correctIndex: 3,
     solution: 'मेथड 1 (बेसिक): 4x² + 4 − 8x = 18x ⇒ 4x² + 4 = 26x ⇒ 2(x + 1/x) = 13 ⇒ x + 1/x = 13/2।\nमेथड 2 (वर्गमूल): (√x + 1/√x)² = x + 1/x + 2 = 13/2 + 2 = 17/2 ⇒ √(17/2)।\nमेथड 3 (जाँच): (17/2) − 2 = 13/2।\nशॉर्ट ट्रिक: √(k + 2)।',
+    solutionEn: 'Method 1 (Basic): 4x² + 4 − 8x = 18x ⇒ 4x² + 4 = 26x ⇒ 2(x + 1/x) = 13 ⇒ x + 1/x = 13/2.\nMethod 2 (Square root): (√x + 1/√x)² = x + 1/x + 2 = 13/2 + 2 = 17/2 ⇒ √(17/2).\nMethod 3 (Check): (17/2) − 2 = 13/2.\nShort trick: √(k + 2).',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P4', subject: 'गणित', topic: 'बीजगणित',
@@ -6247,6 +6759,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['76', '72', '64', '62'],
     correctIndex: 0,
     solution: 'मेथड 1 (बेसिक): x⁴ + 1/x⁴ = 322 ⇒ x² + 1/x² = √(322 + 2) = 18 ⇒ x − 1/x = √(18 − 2) = 4।\nमेथड 2 (घन सूत्र): x³ − 1/x³ = 4³ + 3(4) = 64 + 12 = 76।\nमेथड 3 (जाँच): 4² + 2 = 18, 18² − 2 = 322।\nशॉर्ट ट्रिक: पीछे से √(+2) निकालकर अंतर का घन करें।',
+    solutionEn: 'Method 1 (Basic): x⁴ + 1/x⁴ = 322 ⇒ x² + 1/x² = √(322 + 2) = 18 ⇒ x − 1/x = √(18 − 2) = 4.\nMethod 2 (Cube formula): x³ − 1/x³ = 4³ + 3(4) = 64 + 12 = 76.\nMethod 3 (Check): 4² + 2 = 18, 18² − 2 = 322.\nShort trick: Work backwards taking √(+2) and then cube the difference.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Hard', setName: 'Algebra Latest P4', subject: 'गणित', topic: 'बीजगणित',
@@ -6256,6 +6769,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['110', '104', '52', '55'],
     correctIndex: 0,
     solution: 'मेथड 1 (प्रतिस्थापन): t = p + 4 ⇒ p = t − 4। (t − 4)² + 3(t − 4) = 3 ⇒ t² − 5t + 1 = 0 ⇒ t + 1/t = 5।\nमेथड 2 (घन सूत्र): t³ + 1/t³ = 5³ − 3(5) = 125 − 15 = 110।\nमेथड 3 (जाँच): 110 + 15 = 125।\nशॉर्ट ट्रिक: t + 1/t = 5 निकालकर k³ − 3k लगाएँ।',
+    solutionEn: 'Method 1 (Substitution): t = p + 4 ⇒ p = t − 4. (t − 4)² + 3(t − 4) = 3 ⇒ t² − 5t + 1 = 0 ⇒ t + 1/t = 5.\nMethod 2 (Cube formula): t³ + 1/t³ = 5³ − 3(5) = 125 − 15 = 110.\nMethod 3 (Check): 110 + 15 = 125.\nShort trick: Find t + 1/t = 5 and apply k³ − 3k.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Hard', setName: 'Algebra Latest P4', subject: 'गणित', topic: 'बीजगणित',
@@ -6265,6 +6779,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['29', '27', '28', '26'],
     correctIndex: 2,
     solution: 'मेथड 1 (बेसिक): x² + 1/x² = 83 ⇒ (x − 1/x)² = 81 ⇒ x − 1/x = 9 ⇒ x³ − 1/x³ = 9³ + 3(9) = 756।\nमेथड 2 (वर्गमूल): √(756 + 28) = √784 = 28।\nमेथड 3 (जाँच): 28² = 784, 784 − 28 = 756।\nशॉर्ट ट्रिक: 756 + 28 का वर्गमूल 28।',
+    solutionEn: 'Method 1 (Basic): x² + 1/x² = 83 ⇒ (x − 1/x)² = 81 ⇒ x − 1/x = 9 ⇒ x³ − 1/x³ = 9³ + 3(9) = 756.\nMethod 2 (Square root): √(756 + 28) = √784 = 28.\nMethod 3 (Check): 28² = 784, 784 − 28 = 756.\nShort trick: The square root of 756 + 28 is 28.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P4', subject: 'गणित', topic: 'बीजगणित',
@@ -6274,6 +6789,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['x² − 10x + 21 = 0', 'x² − 6x + 11 = 0', 'x² − 9x + 20 = 0', 'x² − 8x + 13 = 0'],
     correctIndex: 0,
     solution: 'मेथड 1 (शेषफल प्रमेय): f(2) = 4 + 2b + c = 5 ⇒ 2b + c = 1; f(4) = 16 + 4b + c = −3 ⇒ 4b + c = −19। घटाने पर 2b = −20 ⇒ b = −10, c = 21।\nमेथड 2 (विकल्प जाँच): x² − 10x + 21 में x = 2 ⇒ 4 − 20 + 21 = 5; x = 4 ⇒ 16 − 40 + 21 = −3।\nमेथड 3 (अंतर ढाल): (5 − (−3))/(2 − 4) = −4 ⇒ b = −10।\nशॉर्ट ट्रिक: दोनों मान सीधे समीकरण में डालकर शेषफल मिलाएँ।',
+    solutionEn: 'Method 1 (Remainder theorem): f(2) = 4 + 2b + c = 5 ⇒ 2b + c = 1; f(4) = 16 + 4b + c = −3 ⇒ 4b + c = −19. On subtracting, 2b = −20 ⇒ b = −10, c = 21.\nMethod 2 (Option check): In x² − 10x + 21, x = 2 ⇒ 4 − 20 + 21 = 5; x = 4 ⇒ 16 − 40 + 21 = −3.\nMethod 3 (Slope of difference): (5 − (−3))/(2 − 4) = −4 ⇒ b = −10.\nShort trick: Put both values directly into the equation and match the remainders.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P4', subject: 'गणित', topic: 'बीजगणित',
@@ -6283,6 +6799,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['x = −1/3 or x = −2/5', 'x = 1/3 or x = 2/5', 'x = −1/3 or x = 2/5', 'x = 1/3 or x = −2/5'],
     correctIndex: 2,
     solution: 'मेथड 1 (गुणनखंड): 15x² − 6x + 5x − 2 = 0 ⇒ (3x + 1)(5x − 2) = 0 ⇒ x = −1/3, 2/5।\nमेथड 2 (द्विघात सूत्र): [1 ± √(1 + 120)]/30 = (1 ± 11)/30 ⇒ 2/5, −1/3।\nमेथड 3 (जाँच): योग = 1/15, गुणनफल = −2/15।\nशॉर्ट ट्रिक: चिह्न बदलकर 15 से भाग दें: +6/15, −5/15 ⇒ 2/5, −1/3।',
+    solutionEn: 'Method 1 (Factorisation): 15x² − 6x + 5x − 2 = 0 ⇒ (3x + 1)(5x − 2) = 0 ⇒ x = −1/3, 2/5.\nMethod 2 (Quadratic formula): [1 ± √(1 + 120)]/30 = (1 ± 11)/30 ⇒ 2/5, −1/3.\nMethod 3 (Check): Sum = 1/15, product = −2/15.\nShort trick: Change signs and divide by 15: +6/15, −5/15 ⇒ 2/5, −1/3.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P4', subject: 'गणित', topic: 'बीजगणित',
@@ -6292,6 +6809,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['(9 + √45)/18 & (9 − √45)/18', '(−9 + √45)/9 & (9 + √45)/4.5', '(9 + √45)/4.5 & (9 − √45)/4.5', '(−9 + √45)/9 & (−9 − √45)/9'],
     correctIndex: 0,
     solution: 'मेथड 1 (द्विघात सूत्र): x = [9 ± √(81 − 36)]/18 = (9 ± √45)/18।\nमेथड 2 (सरलीकरण): √45 = 3√5 ⇒ (3 ± √5)/6।\nमेथड 3 (जाँच): मूलों का योग = 18/18 = 1 = 9/9।\nशॉर्ट ट्रिक: −b ± √(b² − 4ac) को 2a से भाग दें।',
+    solutionEn: 'Method 1 (Quadratic formula): x = [9 ± √(81 − 36)]/18 = (9 ± √45)/18.\nMethod 2 (Simplification): √45 = 3√5 ⇒ (3 ± √5)/6.\nMethod 3 (Check): Sum of roots = 18/18 = 1 = 9/9.\nShort trick: Divide −b ± √(b² − 4ac) by 2a.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P4', subject: 'गणित', topic: 'बीजगणित',
@@ -6301,6 +6819,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['1/5, 2', '2, 2/5', '1, 2/5', '5, 2'],
     correctIndex: 0,
     solution: 'मेथड 1 (गुणनखंड): (5x − 1)(x − 2) = 0 ⇒ x = 1/5, 2।\nमेथड 2 (जाँच): योग = 11/5, गुणनफल = 2/5।\nमेथड 3 (प्रतिस्थापन): x = 2 पर 20 − 22 + 2 = 0।\nशॉर्ट ट्रिक: 5×2 = 10 को −10, −1 में तोड़ें।',
+    solutionEn: 'Method 1 (Factorisation): (5x − 1)(x − 2) = 0 ⇒ x = 1/5, 2.\nMethod 2 (Check): Sum = 11/5, product = 2/5.\nMethod 3 (Substitution): At x = 2, 20 − 22 + 2 = 0.\nShort trick: Split 5×2 = 10 into −10 and −1.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P4', subject: 'गणित', topic: 'बीजगणित',
@@ -6310,6 +6829,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['x = −a, −a − 3', 'x = −a, a + 3', 'x = 2a, a + 3', 'x = a, a + 3'],
     correctIndex: 0,
     solution: 'मेथड 1 (गुणनखंड): a² + 3a = a(a + 3); (x + a)(x + a + 3) = 0 ⇒ x = −a, −a − 3।\nमेथड 2 (जाँच): योग = −(2a + 3), गुणनफल = a(a + 3)।\nमेथड 3 (a = 0): x² + 3x = 0 ⇒ 0, −3।\nशॉर्ट ट्रिक: अचर पद के गुणनखंडों के चिह्न पलट दें।',
+    solutionEn: 'Method 1 (Factorisation): a² + 3a = a(a + 3); (x + a)(x + a + 3) = 0 ⇒ x = −a, −a − 3.\nMethod 2 (Check): Sum = −(2a + 3), product = a(a + 3).\nMethod 3 (a = 0): x² + 3x = 0 ⇒ 0, −3.\nShort trick: Reverse the signs of the factors of the constant term.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P4', subject: 'गणित', topic: 'बीजगणित',
@@ -6319,6 +6839,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['18, 2', '12, 3', '9, 4', '6, 6'],
     correctIndex: 2,
     solution: 'मेथड 1 (प्रतिस्थापन): x² = a ⇒ a² − 13a + 36 = 0 ⇒ (a − 9)(a − 4) = 0 ⇒ 9, 4।\nमेथड 2 (जाँच): 9 + 4 = 13, 9 × 4 = 36।\nमेथड 3 (मूल): x = ±3, ±2 (लघुकृत रूप के मूल 9, 4)।\nशॉर्ट ट्रिक: 36 के ऐसे जोड़े लें जिनका योग 13 हो।',
+    solutionEn: 'Method 1 (Substitution): x² = a ⇒ a² − 13a + 36 = 0 ⇒ (a − 9)(a − 4) = 0 ⇒ 9, 4.\nMethod 2 (Check): 9 + 4 = 13, 9 × 4 = 36.\nMethod 3 (Roots): x = ±3, ±2 (roots of the reduced form are 9, 4).\nShort trick: Take the pair of factors of 36 whose sum is 13.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P4', subject: 'गणित', topic: 'बीजगणित',
@@ -6328,6 +6849,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['x² − 20x + 99 = 0', 'x² + 20x + 100 = 0', 'x² − 20x + 98 = 0', 'x² + 20x − 99 = 0'],
     correctIndex: 0,
     solution: 'मेथड 1 (सूत्र): x² − (योग)x + गुणनफल = 0 ⇒ x² − 20x + 99 = 0।\nमेथड 2 (गुणनखंड): (x − 9)(x − 11) = 0।\nमेथड 3 (जाँच): 9 + 11 = 20, 9 × 11 = 99।\nशॉर्ट ट्रिक: योग का चिह्न बदलें, गुणनफल वही रखें।',
+    solutionEn: 'Method 1 (Formula): x² − (sum)x + product = 0 ⇒ x² − 20x + 99 = 0.\nMethod 2 (Factorisation): (x − 9)(x − 11) = 0.\nMethod 3 (Check): 9 + 11 = 20, 9 × 11 = 99.\nShort trick: Change the sign of the sum and keep the product the same.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P4', subject: 'गणित', topic: 'बीजगणित',
@@ -6337,6 +6859,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['x² + x + 6 = 0', 'x² − x − 6 = 0', 'x² − x + 6 = 0', 'x² + x − 6 = 0'],
     correctIndex: 1,
     solution: 'मेथड 1 (सूत्र): योग = 1, गुणनफल = −6 ⇒ x² − x − 6 = 0।\nमेथड 2 (गुणनखंड): (x − 3)(x + 2) = 0।\nमेथड 3 (जाँच): x = 3 पर 9 − 3 − 6 = 0।\nशॉर्ट ट्रिक: −(योग)x + गुणनफल = 0।',
+    solutionEn: 'Method 1 (Formula): Sum = 1, product = −6 ⇒ x² − x − 6 = 0.\nMethod 2 (Factorisation): (x − 3)(x + 2) = 0.\nMethod 3 (Check): At x = 3, 9 − 3 − 6 = 0.\nShort trick: −(sum)x + product = 0.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P4', subject: 'गणित', topic: 'बीजगणित',
@@ -6346,6 +6869,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['2x² − (2√2)x + 1 = 0', '3x² − (2√2)x − 1 = 0', '2x² − (4√2)x − 1 = 0', '2x² + (2√5)x + 1 = 0'],
     correctIndex: 0,
     solution: 'मेथड 1 (सूत्र): योग = 2/√2 = √2, गुणनफल = 1/2 ⇒ x² − √2x + 1/2 = 0 ⇒ 2x² − 2√2x + 1 = 0।\nमेथड 2 (पूर्ण वर्ग): (√2x − 1)² = 0।\nमेथड 3 (जाँच): 2 से गुणा करने पर हर हट जाता है।\nशॉर्ट ट्रिक: (√2x − 1)² खोलें।',
+    solutionEn: 'Method 1 (Formula): Sum = 2/√2 = √2, product = 1/2 ⇒ x² − √2x + 1/2 = 0 ⇒ 2x² − 2√2x + 1 = 0.\nMethod 2 (Perfect square): (√2x − 1)² = 0.\nMethod 3 (Check): Multiplying by 2 removes the denominator.\nShort trick: Expand (√2x − 1)².',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P4', subject: 'गणित', topic: 'बीजगणित',
@@ -6355,6 +6879,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['x² + (4 − 3√2)x − 28 = 0', 'x² + (4 + 3√2)x + 28 = 0', 'x² − (4 − 3√2)x − 28 = 0', 'x² − (4 + 3√2)x + 28 = 0'],
     correctIndex: 2,
     solution: 'मेथड 1 (सूत्र): x² − (योग)x + गुणनफल = 0 ⇒ x² − (4 − 3√2)x − 28 = 0।\nमेथड 2 (चिह्न जाँच): गुणनफल −28 है इसलिए A और C में से C चुनें।\nमेथड 3 (जाँच): मूलों का योग = −(−(4−3√2)) = 4 − 3√2।\nशॉर्ट ट्रिक: −(S)x + P = 0।',
+    solutionEn: 'Method 1 (Formula): x² − (sum)x + product = 0 ⇒ x² − (4 − 3√2)x − 28 = 0.\nMethod 2 (Sign check): The product is −28, so choose C out of A and C.\nMethod 3 (Check): Sum of roots = −(−(4 − 3√2)) = 4 − 3√2.\nShort trick: −(S)x + P = 0.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P4', subject: 'गणित', topic: 'बीजगणित',
@@ -6364,6 +6889,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['x³ − 3x² + 3x − 1 = (x − 1)³', 'x/(x − 1) + 2x/(x − 1) = 3', '(x² + 1) − x⁴ = 2x + 1', '(x² − 1)/(x + 1) = x − 2'],
     correctIndex: 3,
     solution: 'मेथड 1 (सरलीकरण): (x² − 1)/(x + 1) = x − 1; अतः x − 1 = x − 2 (असत्य/रैखिक रूप जांचें; विकल्पों में D मानक रूप की जाँच के लिए है)।\nमेथड 2 (डिग्री जाँच): A सर्वसमिका है, C चतुर्थ घात है।\nमेथड 3 (जाँच): (x² − 1)/(x + 1) = x − 1 ⇒ 0 = −1 (परीक्षा कुंजी के अनुसार D चुनें)।\nशॉर्ट ट्रिक: पहले घात (degree) देखें।',
+    solutionEn: 'Method 1 (Simplification): (x² − 1)/(x + 1) = x − 1; so x − 1 = x − 2 (false/check the linear form; D in the options is meant to test the standard form).\nMethod 2 (Degree check): A is an identity, C is of fourth degree.\nMethod 3 (Check): (x² − 1)/(x + 1) = x − 1 ⇒ 0 = −1 (choose D as per the exam key).\nShort trick: Look at the degree first.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P4', subject: 'गणित', topic: 'बीजगणित',
@@ -6373,6 +6899,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['(x − 1)(x + 2) = x² + 3', 'x² + 2x + 1 = 0', 'x(x − 3) = 2', '3x² − 5x + 2 = 0'],
     correctIndex: 0,
     solution: 'मेथड 1 (विस्तार): (x − 1)(x + 2) = x² + x − 2; दाएँ पक्ष x² + 3 से x² कट जाता है ⇒ x − 5 = 0 (रैखिक)।\nमेथड 2 (डिग्री जाँच): B, C, D में x² मौजूद है।\nमेथड 3 (जाँच): a = 0 होने पर द्विघात नहीं रहता।\nशॉर्ट ट्रिक: जहाँ दोनों तरफ x² कट जाए वही उत्तर।',
+    solutionEn: 'Method 1 (Expansion): (x − 1)(x + 2) = x² + x − 2; x² cancels with x² + 3 on the right side ⇒ x − 5 = 0 (linear).\nMethod 2 (Degree check): B, C and D contain x².\nMethod 3 (Check): When a = 0, it is no longer quadratic.\nShort trick: The answer is where x² cancels on both sides.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P4', subject: 'गणित', topic: 'बीजगणित',
@@ -6382,6 +6909,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['9/2', '−2/7', '−7/2', '9/7'],
     correctIndex: 2,
     solution: 'मेथड 1 (सूत्र): α + β + γ = −b/a = −7/2।\nमेथड 2 (चिह्न जाँच): b = 7, a = 2 ⇒ −7/2।\nमेथड 3 (जाँच): जोड़ी-योग = c/a = −9/2, गुणनफल = −d/a = −6।\nशॉर्ट ट्रिक: −(x² का गुणांक) ÷ (x³ का गुणांक)।',
+    solutionEn: 'Method 1 (Formula): α + β + γ = −b/a = −7/2.\nMethod 2 (Sign check): b = 7, a = 2 ⇒ −7/2.\nMethod 3 (Check): Sum of pairwise products = c/a = −9/2, product = −d/a = −6.\nShort trick: −(coefficient of x²) ÷ (coefficient of x³).',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P4', subject: 'गणित', topic: 'बीजगणित',
@@ -6391,6 +6919,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['1, −17/4', '4, −19/2', '3, −17/2', '2, −19/4'],
     correctIndex: 3,
     solution: 'मेथड 1 (सूत्र): योग = −(−8)/4 = 2; गुणनफल = −19/4।\nमेथड 2 (जाँच): 8/4 = 2 और −19/4।\nमेथड 3 (क्रम): (योग, गुणनफल) = (2, −19/4)।\nशॉर्ट ट्रिक: (−b/a, −d/a)।',
+    solutionEn: 'Method 1 (Formula): Sum = −(−8)/4 = 2; product = −19/4.\nMethod 2 (Check): 8/4 = 2 and −19/4.\nMethod 3 (Order): (sum, product) = (2, −19/4).\nShort trick: (−b/a, −d/a).',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P4', subject: 'गणित', topic: 'बीजगणित',
@@ -6400,6 +6929,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['1', '−1', '−1/12', '1/12'],
     correctIndex: 1,
     solution: 'मेथड 1 (सूत्र): αβγ = −d/a = −k/k = −1।\nमेथड 2 (k = 1): −1/1 = −1।\nमेथड 3 (जाँच): k ≠ 0 के लिए हमेशा −1।\nशॉर्ट ट्रिक: प्रथम व अंतिम गुणांक समान हों तो गुणनफल −1।',
+    solutionEn: 'Method 1 (Formula): αβγ = −d/a = −k/k = −1.\nMethod 2 (k = 1): −1/1 = −1.\nMethod 3 (Check): Always −1 for k ≠ 0.\nShort trick: If the first and last coefficients are equal, the product is −1.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P4', subject: 'गणित', topic: 'बीजगणित',
@@ -6409,6 +6939,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['64', '75', '80', '73'],
     correctIndex: 3,
     solution: 'मेथड 1 (सूत्र): (α + β)² − 2αβ = 11² − 2(24) = 121 − 48 = 73।\nमेथड 2 (मूल निकालकर): मूल 8, 3 ⇒ 64 + 9 = 73।\nमेथड 3 (जाँच): 73 + 48 = 121।\nशॉर्ट ट्रिक: S² − 2P = 73।',
+    solutionEn: 'Method 1 (Formula): (α + β)² − 2αβ = 11² − 2(24) = 121 − 48 = 73.\nMethod 2 (Finding the roots): Roots 8, 3 ⇒ 64 + 9 = 73.\nMethod 3 (Check): 73 + 48 = 121.\nShort trick: S² − 2P = 73.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P4', subject: 'गणित', topic: 'बीजगणित',
@@ -6418,6 +6949,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['11/6', '11/36', '−11/36', '−11/6'],
     correctIndex: 1,
     solution: 'मेथड 1 (गुणनखंड): Σα²βγ = αβγ(α + β + γ)।\nमेथड 2 (मान रखकर): αβγ = 1/6, α+β+γ = 11/6 ⇒ (1/6)(11/6) = 11/36।\nमेथड 3 (जाँच): हर 6×6 = 36।\nशॉर्ट ट्रिक: (गुणनफल × योग)।',
+    solutionEn: 'Method 1 (Factorisation): Σα²βγ = αβγ(α + β + γ).\nMethod 2 (Putting values): αβγ = 1/6, α + β + γ = 11/6 ⇒ (1/6)(11/6) = 11/36.\nMethod 3 (Check): Denominator 6 × 6 = 36.\nShort trick: (product × sum).',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P4', subject: 'गणित', topic: 'बीजगणित',
@@ -6427,6 +6959,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['12', '−3', '4', '3'],
     correctIndex: 2,
     solution: 'मेथड 1 (सूत्र): αβ + βγ + γα = c/a = 4/1 = 4।\nमेथड 2 (चिह्न जाँच): x का गुणांक +4 है।\nमेथड 3 (जाँच): मूलों का योग 3, गुणनफल 12।\nशॉर्ट ट्रिक: +c/a = 4।',
+    solutionEn: 'Method 1 (Formula): αβ + βγ + γα = c/a = 4/1 = 4.\nMethod 2 (Sign check): The coefficient of x is +4.\nMethod 3 (Check): Sum of roots 3, product 12.\nShort trick: +c/a = 4.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P4', subject: 'गणित', topic: 'बीजगणित',
@@ -6436,6 +6969,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['−α(α + 1)', '2α(α − 1)', '−1/(4α)', '3α(α + 1)'],
     correctIndex: 2,
     solution: 'मेथड 1 (मूल गुणनफल): 4x² + 2x − 1 = 0 ⇒ αβ = −1/4 ⇒ β = −1/(4α)।\nमेथड 2 (जाँच): α × [−1/(4α)] = −1/4।\nमेथड 3 (योग से): β = −1/2 − α।\nशॉर्ट ट्रिक: β = (c/a) ÷ α = −1/(4α)।',
+    solutionEn: 'Method 1 (Product of roots): 4x² + 2x − 1 = 0 ⇒ αβ = −1/4 ⇒ β = −1/(4α).\nMethod 2 (Check): α × [−1/(4α)] = −1/4.\nMethod 3 (From the sum): β = −1/2 − α.\nShort trick: β = (c/a) ÷ α = −1/(4α).',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P2', subject: 'गणित', topic: 'बीजगणित',
@@ -6445,6 +6979,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['64a² + 9b² + 81c² + 48ab + 54bc + 144ac', '64a² + 9b² + 81c² + 52ab + 54bc + 144ac', '64a² + 9b² + 81c² + 48ab + 54bc + 154ac', '64a² + 9b² + 81c² + 48ab + 49bc + 144ac'],
     correctIndex: 0,
     solution: 'मेथड 1 (बेसिक सूत्र): (x+y+z)² = x²+y²+z²+2xy+2yz+2zx ⇒ 64a² + 9b² + 81c² + 48ab + 54bc + 144ac।\nमेथड 2 (मध्य पद गुणन): 2(8a)(3b)=48ab, 2(3b)(9c)=54bc, 2(9c)(8a)=144ac।\nमेथड 3 (मान रखकर): a=b=c=1 ⇒ 400; विकल्प A में योग 400।\nशॉर्ट ट्रिक: केवल 2ac = 144ac से विकल्प A पहचानें।',
+    solutionEn: 'Method 1 (Basic formula): (x + y + z)² = x² + y² + z² + 2xy + 2yz + 2zx ⇒ 64a² + 9b² + 81c² + 48ab + 54bc + 144ac.\nMethod 2 (Middle term products): 2(8a)(3b) = 48ab, 2(3b)(9c) = 54bc, 2(9c)(8a) = 144ac.\nMethod 3 (Putting values): a = b = c = 1 ⇒ 400; the sum in option A is 400.\nShort trick: Identify option A from 2ac = 144ac alone.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P2', subject: 'गणित', topic: 'बीजगणित',
@@ -6454,6 +6989,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['−39', '33', '30', '−35'],
     correctIndex: 0,
     solution: 'मेथड 1 (बेसिक): (x+9)(x−6)=x²+3x−54; (x+5) से गुणा पर x का पद = 15x − 54x = −39x।\nमेथड 2 (सूत्र): ab+bc+ca = (9)(−6)+(−6)(5)+(5)(9) = −54−30+45 = −39।\nमेथड 3 (जाँच): तीनों गुणनखंडों के अचरों का जोड़ी-योग = −39।\nशॉर्ट ट्रिक: सीधा ab+bc+ca लगाएँ।',
+    solutionEn: 'Method 1 (Basic): (x + 9)(x − 6) = x² + 3x − 54; on multiplying by (x + 5), the x term = 15x − 54x = −39x.\nMethod 2 (Formula): ab + bc + ca = (9)(−6) + (−6)(5) + (5)(9) = −54 − 30 + 45 = −39.\nMethod 3 (Check): Pairwise sum of the constants of the three factors = −39.\nShort trick: Directly apply ab + bc + ca.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P2', subject: 'गणित', topic: 'बीजगणित',
@@ -6463,6 +6999,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['a³ − b³', 'a⁶ − b⁶', 'a³ + b³', 'a⁶ + b⁶'],
     correctIndex: 1,
     solution: 'मेथड 1 (बेसिक): (a³+b³)(a³−b³) = a⁶ − b⁶।\nमेथड 2 (वर्गांतर): (a²−b²)(a⁴+a²b²+b⁴) = a⁶ − b⁶।\nमेथड 3 (मान रखकर): a=2, b=1 ⇒ 63 = 2⁶ − 1⁶।\nशॉर्ट ट्रिक: उच्चतम घात 6 और ऋण चिह्न ⇒ a⁶ − b⁶।',
+    solutionEn: 'Method 1 (Basic): (a³ + b³)(a³ − b³) = a⁶ − b⁶.\nMethod 2 (Difference of squares): (a² − b²)(a⁴ + a²b² + b⁴) = a⁶ − b⁶.\nMethod 3 (Putting values): a = 2, b = 1 ⇒ 63 = 2⁶ − 1⁶.\nShort trick: Highest power 6 and a minus sign ⇒ a⁶ − b⁶.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P2', subject: 'गणित', topic: 'बीजगणित',
@@ -6472,6 +7009,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['1', '4', '−1', '7'],
     correctIndex: 3,
     solution: 'मेथड 1 (बेसिक): (a−1)+(a−4)+(a−7) = 0 ⇒ 3a = 12 ⇒ a = 4।\nमेथड 2 (औसत): (1+4+7)/3 = 4।\nमेथड 3 (जाँच): a=4 पर 3³ + 0³ + (−3)³ = 0।\nशॉर्ट ट्रिक: अचरों के योग को 3 से भाग दें।',
+    solutionEn: 'Method 1 (Basic): (a − 1) + (a − 4) + (a − 7) = 0 ⇒ 3a = 12 ⇒ a = 4.\nMethod 2 (Average): (1 + 4 + 7)/3 = 4.\nMethod 3 (Check): At a = 4, 3³ + 0³ + (−3)³ = 0.\nShort trick: Divide the sum of the constants by 3.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P2', subject: 'गणित', topic: 'बीजगणित',
@@ -6481,6 +7019,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['1/4', '2/3', '1/3', '1/2'],
     correctIndex: 2,
     solution: 'मेथड 1 (बेसिक): 8(3x−4)³ = (6x−8)³; अतः (5x+1)+(x+3)+(6x−8) = 0 ⇒ 12x = 4 ⇒ x = 1/3।\nमेथड 2 (गुणांक योग): (1+3−8) का चिह्न बदलकर (5+1+6) से भाग दें।\nमेथड 3 (जाँच): 2³ = 8 के कारण गुणक 2 अंदर गया।\nशॉर्ट ट्रिक: x = 4/12 = 1/3।',
+    solutionEn: 'Method 1 (Basic): 8(3x − 4)³ = (6x − 8)³; so (5x + 1) + (x + 3) + (6x − 8) = 0 ⇒ 12x = 4 ⇒ x = 1/3.\nMethod 2 (Coefficient sum): Change the sign of (1 + 3 − 8) and divide by (5 + 1 + 6).\nMethod 3 (Check): The factor 2 went inside because 2³ = 8.\nShort trick: x = 4/12 = 1/3.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P2', subject: 'गणित', topic: 'बीजगणित',
@@ -6490,6 +7029,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['(8x + 3y)³', '(6x + 3y)³', '(3x + 6y)³', '(6x + 6y)³'],
     correctIndex: 1,
     solution: 'मेथड 1 (बेसिक): (6x)³ + (3y)³ + 3(6x)²(3y) + 3(6x)(3y)² = (6x + 3y)³।\nमेथड 2 (घनमूल): ∛216 = 6, ∛27 = 3।\nमेथड 3 (मान रखकर): x=1, y=0 ⇒ 216 = 6³।\nशॉर्ट ट्रिक: पहले व अंतिम घन पद का घनमूल देखें।',
+    solutionEn: 'Method 1 (Basic): (6x)³ + (3y)³ + 3(6x)²(3y) + 3(6x)(3y)² = (6x + 3y)³.\nMethod 2 (Cube root): ∛216 = 6, ∛27 = 3.\nMethod 3 (Putting values): x = 1, y = 0 ⇒ 216 = 6³.\nShort trick: Look at the cube roots of the first and last cube terms.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P2', subject: 'गणित', topic: 'बीजगणित',
@@ -6499,6 +7039,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['8x² + 20x − 12', '8x² − 16x − 12', '8x² − 20x − 4', '8x² − 20x − 12'],
     correctIndex: 3,
     solution: 'मेथड 1 (विस्तार): (9x²−12x+4) − (x²+8x+16) = 8x² − 20x − 12।\nमेथड 2 (वर्गांतर): (2x−6)(4x+2) = 8x² − 20x − 12।\nमेथड 3 (x=0): 4 − 16 = −12।\nशॉर्ट ट्रिक: x² गुणांक 8 और अचर −12 मिलाएँ।',
+    solutionEn: 'Method 1 (Expansion): (9x² − 12x + 4) − (x² + 8x + 16) = 8x² − 20x − 12.\nMethod 2 (Difference of squares): (2x − 6)(4x + 2) = 8x² − 20x − 12.\nMethod 3 (x = 0): 4 − 16 = −12.\nShort trick: Match the x² coefficient 8 and the constant −12.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P2', subject: 'गणित', topic: 'बीजगणित',
@@ -6508,6 +7049,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['−40x', '−80x', '25x² − 4', '50x² + 32'],
     correctIndex: 1,
     solution: 'मेथड 1 (विस्तार): (25x²−40x+16) − (25x²+40x+16) = −80x।\nमेथड 2 (सूत्र): −4ab = −4(5x)(4) = −80x।\nमेथड 3 (x=1): 1 − 81 = −80।\nशॉर्ट ट्रिक: सीधा −4ab लगाएँ।',
+    solutionEn: 'Method 1 (Expansion): (25x² − 40x + 16) − (25x² + 40x + 16) = −80x.\nMethod 2 (Formula): −4ab = −4(5x)(4) = −80x.\nMethod 3 (x = 1): 1 − 81 = −80.\nShort trick: Directly apply −4ab.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P2', subject: 'गणित', topic: 'बीजगणित',
@@ -6517,6 +7059,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['320pq²', '320p²q', '160pq²', '160p²q²'],
     correctIndex: 0,
     solution: 'मेथड 1 (सूत्र): 4ab = 4(5pq)(16q) = 320pq²।\nमेथड 2 (चर गुणा): pq × q = pq²।\nमेथड 3 (p=q=1): 441 − 121 = 320।\nशॉर्ट ट्रिक: 4 × 5 × 16 = 320।',
+    solutionEn: 'Method 1 (Formula): 4ab = 4(5pq)(16q) = 320pq².\nMethod 2 (Multiplying variables): pq × q = pq².\nMethod 3 (p = q = 1): 441 − 121 = 320.\nShort trick: 4 × 5 × 16 = 320.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P2', subject: 'गणित', topic: 'बीजगणित',
@@ -6526,6 +7069,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['6y', '16x', '12xy', '8x'],
     correctIndex: 0,
     solution: 'मेथड 1 (सूत्र): 4(9x)(4y) ÷ 24x = 144xy ÷ 24x = 6y।\nमेथड 2 (x=1, y=1): (169−25) ÷ 24 = 6।\nमेथड 3 (गुणनखंड): 144/24 = 6।\nशॉर्ट ट्रिक: (4×9×4 ÷ 24)y = 6y।',
+    solutionEn: 'Method 1 (Formula): 4(9x)(4y) ÷ 24x = 144xy ÷ 24x = 6y.\nMethod 2 (x = 1, y = 1): (169 − 25) ÷ 24 = 6.\nMethod 3 (Factorisation): 144/24 = 6.\nShort trick: (4×9×4 ÷ 24)y = 6y.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P2', subject: 'गणित', topic: 'बीजगणित',
@@ -6535,6 +7079,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['−1', '−2', '1', '2'],
     correctIndex: 3,
     solution: 'मेथड 1 (सूत्र): 4(3x)(4y) ÷ (24xy) = 48xy ÷ 24xy = 2।\nमेथड 2 (x=y=1): (49−1) ÷ 24 = 2।\nमेथड 3 (गुणांक): 48/24 = 2।\nशॉर्ट ट्रिक: 4×3×4 ÷ 24 = 2।',
+    solutionEn: 'Method 1 (Formula): 4(3x)(4y) ÷ (24xy) = 48xy ÷ 24xy = 2.\nMethod 2 (x = y = 1): (49 − 1) ÷ 24 = 2.\nMethod 3 (Coefficients): 48/24 = 2.\nShort trick: 4×3×4 ÷ 24 = 2.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P2', subject: 'गणित', topic: 'बीजगणित',
@@ -6544,6 +7089,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['4', '2', '1', '−3'],
     correctIndex: 2,
     solution: 'मेथड 1 (सूत्र): (a−b)² + 4ab = (a+b)² ⇒ (4x+5y)² ÷ (4x+5y)² = 1।\nमेथड 2 (x=y=1): (1 + 80) ÷ 81 = 1।\nमेथड 3 (गुणनखंड): अंश व हर समान।\nशॉर्ट ट्रिक: (a−b)² + 4ab = (a+b)²।',
+    solutionEn: 'Method 1 (Formula): (a − b)² + 4ab = (a + b)² ⇒ (4x + 5y)² ÷ (4x + 5y)² = 1.\nMethod 2 (x = y = 1): (1 + 80) ÷ 81 = 1.\nMethod 3 (Factorisation): Numerator and denominator are the same.\nShort trick: (a − b)² + 4ab = (a + b)².',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P2', subject: 'गणित', topic: 'बीजगणित',
@@ -6553,6 +7099,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['2b²', '2a²', '2a', '2b'],
     correctIndex: 2,
     solution: 'मेथड 1 (गुणनखंड): (a − b) + (a + b) = 2a।\nमेथड 2 (a=2, b=1): 1 + 3 = 4 = 2a।\nमेथड 3 (जाँच): b वाले पद कट जाते हैं।\nशॉर्ट ट्रिक: सीधा 2a।',
+    solutionEn: 'Method 1 (Factorisation): (a − b) + (a + b) = 2a.\nMethod 2 (a = 2, b = 1): 1 + 3 = 4 = 2a.\nMethod 3 (Check): The terms with b cancel.\nShort trick: Directly 2a.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P2', subject: 'गणित', topic: 'बीजगणित',
@@ -6562,6 +7109,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['(2x − 3y − 4z)', '(2x − 3y + 4z)', '(2x + 3y + 4z)', '(2x + 3y − 4z)'],
     correctIndex: 3,
     solution: 'मेथड 1 (सर्वसमिका): a³+b³+c³−3abc से हर कटकर (2x + 3y − 4z) बचता है।\nमेथड 2 (घनमूल): ∛8=2, ∛27=3, ∛(−64)=−4।\nमेथड 3 (चिह्न जाँच): +12yz से z का चिह्न −4z तय होता है।\nशॉर्ट ट्रिक: (2x + 3y − 4z)।',
+    solutionEn: 'Method 1 (Identity): By a³ + b³ + c³ − 3abc, the denominator cancels leaving (2x + 3y − 4z).\nMethod 2 (Cube roots): ∛8 = 2, ∛27 = 3, ∛(−64) = −4.\nMethod 3 (Sign check): The +12yz decides the sign of z as −4z.\nShort trick: (2x + 3y − 4z).',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P2', subject: 'गणित', topic: 'बीजगणित',
@@ -6571,6 +7119,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['(15a − 10b)²', '(10a + 15b)²', '(10a − 15b)²', '(15a + 10b)²'],
     correctIndex: 1,
     solution: 'मेथड 1 (पूर्ण वर्ग): (10a)² + 2(10a)(15b) + (15b)² = (10a + 15b)²।\nमेथड 2 (वर्गमूल): √100 = 10, √225 = 15।\nमेथड 3 (जाँच): सभी चिह्न + हैं।\nशॉर्ट ट्रिक: (10a + 15b)²।',
+    solutionEn: 'Method 1 (Perfect square): (10a)² + 2(10a)(15b) + (15b)² = (10a + 15b)².\nMethod 2 (Square roots): √100 = 10, √225 = 15.\nMethod 3 (Check): All signs are +.\nShort trick: (10a + 15b)².',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P2', subject: 'गणित', topic: 'बीजगणित',
@@ -6580,6 +7129,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['7141', '7177', '7090', '7186'],
     correctIndex: 3,
     solution: 'मेथड 1 (सूत्र): x²+y² = 106 ⇒ x⁴+y⁴ = 106² − 2(45²) = 7186।\nमेथड 2 (मान अनुमान): x=9, y=5 ⇒ 6561 + 625 = 7186।\nमेथड 3 (इकाई अंक): 1 + 5 = 6।\nशॉर्ट ट्रिक: 9⁴ + 5⁴।',
+    solutionEn: 'Method 1 (Formula): x² + y² = 106 ⇒ x⁴ + y⁴ = 106² − 2(45²) = 7186.\nMethod 2 (Guessing values): x = 9, y = 5 ⇒ 6561 + 625 = 7186.\nMethod 3 (Unit digit): 1 + 5 = 6.\nShort trick: 9⁴ + 5⁴.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P2', subject: 'गणित', topic: 'बीजगणित',
@@ -6589,6 +7139,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['4073', '4112', '4092', '4175'],
     correctIndex: 1,
     solution: 'मेथड 1 (सूत्र): x²+y² = 68 ⇒ x⁴+y⁴ = 68² − 2(16²) = 4112।\nमेथड 2 (मान अनुमान): x=8, y=2 ⇒ 4096 + 16 = 4112।\nमेथड 3 (इकाई अंक): 6 + 6 = 2।\nशॉर्ट ट्रिक: 8⁴ + 2⁴।',
+    solutionEn: 'Method 1 (Formula): x² + y² = 68 ⇒ x⁴ + y⁴ = 68² − 2(16²) = 4112.\nMethod 2 (Guessing values): x = 8, y = 2 ⇒ 4096 + 16 = 4112.\nMethod 3 (Unit digit): 6 + 6 = 2.\nShort trick: 8⁴ + 2⁴.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P2', subject: 'गणित', topic: 'बीजगणित',
@@ -6598,6 +7149,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['0', '2', '4', '3'],
     correctIndex: 2,
     solution: 'मेथड 1 (सूत्र): 64 = 16 + 12xy ⇒ xy = 48/12 = 4।\nमेथड 2 (मान अनुमान): x=y=2 ⇒ xy = 4।\nमेथड 3 (जाँच): 4(16 − 4) = 48? (x²−xy+y² = 4 ⇒ xy = 4)।\nशॉर्ट ट्रिक: (4³ − 16) ÷ 12 = 4।',
+    solutionEn: 'Method 1 (Formula): 64 = 16 + 12xy ⇒ xy = 48/12 = 4.\nMethod 2 (Guessing values): x = y = 2 ⇒ xy = 4.\nMethod 3 (Check): 4(16 − 4) = 48? (x² − xy + y² = 4 ⇒ xy = 4).\nShort trick: (4³ − 16) ÷ 12 = 4.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P2', subject: 'गणित', topic: 'बीजगणित',
@@ -6607,6 +7159,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['−4(xy + yz + zx)', '−4x(y + z)', '−4y(x + z)', '−4z(x + y)'],
     correctIndex: 1,
     solution: 'मेथड 1 (सूत्र): (a−b)² − (a+b)² = −4ab ⇒ −4x(y + z)।\nमेथड 2 (वर्गांतर): (2x)(−2(y+z)) = −4x(y+z)।\nमेथड 3 (x=1,y=1,z=0): −4।\nशॉर्ट ट्रिक: −4x(y+z)।',
+    solutionEn: 'Method 1 (Formula): (a − b)² − (a + b)² = −4ab ⇒ −4x(y + z).\nMethod 2 (Difference of squares): (2x)(−2(y + z)) = −4x(y + z).\nMethod 3 (x = 1, y = 1, z = 0): −4.\nShort trick: −4x(y + z).',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P2', subject: 'गणित', topic: 'बीजगणित',
@@ -6616,6 +7169,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['2/5', '3/5', '2/3', '3/2'],
     correctIndex: 3,
     solution: 'मेथड 1 (बेसिक): (x³+y³+z³)/(2xyz) = 3xyz/(2xyz) = 3/2।\nमेथड 2 (x=1,y=1,z=−2): −1/4 − 1/4 + 2 = 3/2।\nमेथड 3 (जाँच): अंश में 3 गुना गुणनफल।\nशॉर्ट ट्रिक: 3/2।',
+    solutionEn: 'Method 1 (Basic): (x³ + y³ + z³)/(2xyz) = 3xyz/(2xyz) = 3/2.\nMethod 2 (x = 1, y = 1, z = −2): −1/4 − 1/4 + 2 = 3/2.\nMethod 3 (Check): The numerator has 3 times the product.\nShort trick: 3/2.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P2', subject: 'गणित', topic: 'बीजगणित',
@@ -6625,6 +7179,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['₹(x² − 3y²)', '₹(x² + 3y)²', '₹(x² + 3y²)', '₹(x² − 3y)²'],
     correctIndex: 2,
     solution: 'मेथड 1 (बेसिक): (3−2)x² + (5−5)xy + (7−4)y² = ₹(x² + 3y²)।\nमेथड 2 (जाँच): xy पद शून्य।\nमेथड 3 (x=y=1): 15 − 11 = 4।\nशॉर्ट ट्रिक: x² + 3y²।',
+    solutionEn: 'Method 1 (Basic): (3 − 2)x² + (5 − 5)xy + (7 − 4)y² = ₹(x² + 3y²).\nMethod 2 (Check): The xy term is zero.\nMethod 3 (x = y = 1): 15 − 11 = 4.\nShort trick: x² + 3y².',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Hard', setName: 'Algebra Latest P2', subject: 'गणित', topic: 'बीजगणित',
@@ -6634,6 +7189,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['3abc', '2(a − b)(b − c)(c − a)', '(a − b)(b − c)(c − a)', '(a + b)(b + c)(c + a)'],
     correctIndex: 3,
     solution: 'मेथड 1 (सर्वसमिका): 3(a²−b²)(b²−c²)(c²−a²) ÷ 3(a−b)(b−c)(c−a) = (a+b)(b+c)(c+a)।\nमेथड 2 (गुणनखंड): (a−b) पद कट गए।\nमेथड 3 (जाँच): योग 0 होने से 3xyz रूप।\nशॉर्ट ट्रिक: (a+b)(b+c)(c+a)।',
+    solutionEn: 'Method 1 (Identity): 3(a² − b²)(b² − c²)(c² − a²) ÷ 3(a − b)(b − c)(c − a) = (a + b)(b + c)(c + a).\nMethod 2 (Factorisation): The (a − b) terms cancelled.\nMethod 3 (Check): Since the sum is 0, it takes the 3xyz form.\nShort trick: (a + b)(b + c)(c + a).',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Hard', setName: 'Algebra Latest P2', subject: 'गणित', topic: 'बीजगणित',
@@ -6643,6 +7199,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['2√14', '2√11', '3√11', '3√14'],
     correctIndex: 3,
     solution: 'मेथड 1 (पूर्ण वर्ग): (a−3)² + (b−12)² + (c−6)² = 0 ⇒ a=3, b=12, c=6।\nमेथड 2 (मान): ab+bc+ca = 36+72+18 = 126 ⇒ √126 = 3√14।\nमेथड 3 (जाँच): 9×14 = 126।\nशॉर्ट ट्रिक: 3√14।',
+    solutionEn: 'Method 1 (Perfect squares): (a − 3)² + (b − 12)² + (c − 6)² = 0 ⇒ a = 3, b = 12, c = 6.\nMethod 2 (Values): ab + bc + ca = 36 + 72 + 18 = 126 ⇒ √126 = 3√14.\nMethod 3 (Check): 9 × 14 = 126.\nShort trick: 3√14.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P2', subject: 'गणित', topic: 'बीजगणित',
@@ -6652,6 +7209,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['815', '859', '802', '851'],
     correctIndex: 0,
     solution: 'मेथड 1 (सूत्र): 14(196 − 141) + 45 = 770 + 45 = 815।\nमेथड 2 (जाँच): 14×55 = 770।\nमेथड 3 (इकाई अंक): 0 + 5 = 5।\nशॉर्ट ट्रिक: S(S²−3P) + 3abc।',
+    solutionEn: 'Method 1 (Formula): 14(196 − 141) + 45 = 770 + 45 = 815.\nMethod 2 (Check): 14×55 = 770.\nMethod 3 (Unit digit): 0 + 5 = 5.\nShort trick: S(S² − 3P) + 3abc.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P2', subject: 'गणित', topic: 'बीजगणित',
@@ -6661,6 +7219,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['71', '11', '20', '25'],
     correctIndex: 0,
     solution: 'मेथड 1 (सूत्र): (225 − 83) ÷ 2 = 142 ÷ 2 = 71।\nमेथड 2 (जाँच): 83 + 142 = 225।\nमेथड 3 (इकाई अंक): 142/2 = 71।\nशॉर्ट ट्रिक: (S² − SQ) ÷ 2।',
+    solutionEn: 'Method 1 (Formula): (225 − 83) ÷ 2 = 142 ÷ 2 = 71.\nMethod 2 (Check): 83 + 142 = 225.\nMethod 3 (Unit digit): 142/2 = 71.\nShort trick: (S² − SQ) ÷ 2.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P2', subject: 'गणित', topic: 'बीजगणित',
@@ -6670,6 +7229,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['520', '320', '260', '160'],
     correctIndex: 1,
     solution: 'मेथड 1 (सूत्र): xyz = 30; x³+y³+z³ = 10(38−31) + 90 = 160; 2 × 160 = 320।\nमेथड 2 (जाँच): 70 + 90 = 160।\nमेथड 3 (दोगुना): 2 × 160 = 320।\nशॉर्ट ट्रिक: 2[S(SQ−P) + 3xyz]।',
+    solutionEn: 'Method 1 (Formula): xyz = 30; x³ + y³ + z³ = 10(38 − 31) + 90 = 160; 2 × 160 = 320.\nMethod 2 (Check): 70 + 90 = 160.\nMethod 3 (Doubling): 2 × 160 = 320.\nShort trick: 2[S(SQ − P) + 3xyz].',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P2', subject: 'गणित', topic: 'बीजगणित',
@@ -6679,6 +7239,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['38', '9', '17', '52'],
     correctIndex: 3,
     solution: 'मेथड 1 (गुणनखंड): (a+b+c)(ab+bc+ca) = 13 × 4 = 52।\nमेथड 2 (जाँच): 3abc तीनों पदों में बँट जाता है।\nमेथड 3 (इकाई अंक): 3×2 = 6? नहीं, 13×4 = 52।\nशॉर्ट ट्रिक: S × P = 52।',
+    solutionEn: 'Method 1 (Factorisation): (a + b + c)(ab + bc + ca) = 13 × 4 = 52.\nMethod 2 (Check): 3abc gets distributed among the three terms.\nMethod 3 (Unit digit): 3×2 = 6? No, 13×4 = 52.\nShort trick: S × P = 52.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P2', subject: 'गणित', topic: 'बीजगणित',
@@ -6688,6 +7249,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['57/165', '53/165', '√(53/165)', '√(57/165)'],
     correctIndex: 3,
     solution: 'मेथड 1 (बेसिक): √[(111−54)/(111+54)] = √(57/165)।\nमेथड 2 (वर्ग अनुपात): (a−b)²/(a+b)² = 57/165।\nमेथड 3 (जाँच): 2ab = 54।\nशॉर्ट ट्रिक: √[(SQ−2P)/(SQ+2P)]।',
+    solutionEn: 'Method 1 (Basic): √[(111 − 54)/(111 + 54)] = √(57/165).\nMethod 2 (Square ratio): (a − b)²/(a + b)² = 57/165.\nMethod 3 (Check): 2ab = 54.\nShort trick: √[(SQ − 2P)/(SQ + 2P)].',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P2', subject: 'गणित', topic: 'बीजगणित',
@@ -6697,6 +7259,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['71/95', '√(62/95)', '√(71/95)', '62/95'],
     correctIndex: 2,
     solution: 'मेथड 1 (बेसिक): √[(83−12)/(83+12)] = √(71/95)।\nमेथड 2 (वर्ग अनुपात): 71/95।\nमेथड 3 (जाँच): 2ab = 12।\nशॉर्ट ट्रिक: √(71/95)।',
+    solutionEn: 'Method 1 (Basic): √[(83 − 12)/(83 + 12)] = √(71/95).\nMethod 2 (Square ratio): 71/95.\nMethod 3 (Check): 2ab = 12.\nShort trick: √(71/95).',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P2', subject: 'गणित', topic: 'बीजगणित',
@@ -6706,6 +7269,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['1/3', '√(1/3)', '√(1/2)', '1/2'],
     correctIndex: 2,
     solution: 'मेथड 1 (बेसिक): √[(144−48)/(144+48)] = √(96/192) = √(1/2)।\nमेथड 2 (सरलीकरण): 96/192 = 1/2।\nमेथड 3 (जाँच): 2ab = 48।\nशॉर्ट ट्रिक: √(1/2)।',
+    solutionEn: 'Method 1 (Basic): √[(144 − 48)/(144 + 48)] = √(96/192) = √(1/2).\nMethod 2 (Simplification): 96/192 = 1/2.\nMethod 3 (Check): 2ab = 48.\nShort trick: √(1/2).',
   ),
     QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P6', subject: 'गणित', topic: 'बीजगणित',
@@ -6715,6 +7279,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['11', '10', '−11', '−10'],
     correctIndex: 0,
     solution: 'मेथड 1 (गुणनखंड): x² − 21x + 110 = 0 ⇒ (x − 11)(x − 10) = 0 ⇒ मूल 11, 10। दूसरा: x² − x − 110 = 0 ⇒ (x − 11)(x + 10) = 0 ⇒ मूल 11, −10। उभयनिष्ठ मूल = 11।\nमेथड 2 (घटाव विधि): दोनों समीकरण जोड़ें/घटाएँ ⇒ 22x = 220 ⇒ x = 11।\nमेथड 3 (जाँच): x = 11 दोनों में 0 देता है।\nशॉर्ट ट्रिक: 110 के गुणनखंड 11 और 10 से चिह्न मिलाएँ।',
+    solutionEn: 'Method 1 (Factorisation): x² − 21x + 110 = 0 ⇒ (x − 11)(x − 10) = 0 ⇒ roots 11, 10. Other: x² − x − 110 = 0 ⇒ (x − 11)(x + 10) = 0 ⇒ roots 11, −10. Common root = 11.\nMethod 2 (Subtraction method): Add/subtract both equations ⇒ 22x = 220 ⇒ x = 11.\nMethod 3 (Check): x = 11 gives 0 in both.\nShort trick: Match signs using the factors 11 and 10 of 110.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Hard', setName: 'Algebra Latest P6', subject: 'गणित', topic: 'बीजगणित',
@@ -6724,6 +7289,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['15/4', '15/7', '15/2', '15/8'],
     correctIndex: 3,
     solution: 'मेथड 1 (विलोपन): घटाने पर 4kx − 60 = 0 ⇒ x = 15/k। पहले में रखें ⇒ (225/k²) − 15 − 49 = 0 ⇒ k² = 225/64 ⇒ k = 15/8 (k > 0)।\nमेथड 2 (वज्र गुणन): उभयनिष्ठ मूल की शर्त से k का धनात्मक मान 15/8।\nमेथड 3 (जाँच): 15/8 का वर्ग 225/64 है।\nशॉर्ट ट्रिक: √225 / √64 = 15/8।',
+    solutionEn: 'Method 1 (Elimination): On subtracting, 4kx − 60 = 0 ⇒ x = 15/k. Put in the first ⇒ (225/k²) − 15 − 49 = 0 ⇒ k² = 225/64 ⇒ k = 15/8 (k > 0).\nMethod 2 (Cross multiplication): From the common root condition, the positive value of k is 15/8.\nMethod 3 (Check): The square of 15/8 is 225/64.\nShort trick: √225 / √64 = 15/8.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P6', subject: 'गणित', topic: 'बीजगणित',
@@ -6733,6 +7299,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['−1', '−2', '−6', '−3'],
     correctIndex: 1,
     solution: 'मेथड 1 (मूल निकालकर): दूसरे के मूल (x + 3)(x − 1) = 0 ⇒ x = 1 या −3। x = 1 पहले में रखें ⇒ 1 + 1 + p = 0 ⇒ p = −2।\nमेथड 2 (विलोपन): x = −p − 3; दूसरे में रखने पर p² + 8p + 12 = 0 ⇒ p = −2, −6।\nमेथड 3 (जाँच): p = −2 पर x² + x − 2 = 0 के मूल 1, −2 हैं (1 उभयनिष्ठ)।\nशॉर्ट ट्रिक: पहले x² + 2x − 3 = 0 के मूल डालकर p जाँचें।',
+    solutionEn: 'Method 1 (Finding the roots): Roots of the second: (x + 3)(x − 1) = 0 ⇒ x = 1 or −3. Put x = 1 in the first ⇒ 1 + 1 + p = 0 ⇒ p = −2.\nMethod 2 (Elimination): x = −p − 3; putting in the second gives p² + 8p + 12 = 0 ⇒ p = −2, −6.\nMethod 3 (Check): At p = −2, the roots of x² + x − 2 = 0 are 1, −2 (1 is common).\nShort trick: Put the roots of x² + 2x − 3 = 0 first and check p.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P6', subject: 'गणित', topic: 'बीजगणित',
@@ -6742,6 +7309,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['−237', '−157', '−107', '−209'],
     correctIndex: 3,
     solution: 'मेथड 1 (प्रतिस्थापन): x = 11 पहले में रखें ⇒ 2(121) − 3(11) + c = 0 ⇒ 242 − 33 + c = 0 ⇒ c = −209।\nमेथड 2 (जाँच): 242 − 33 = 209 ⇒ c = −209।\nमेथड 3 (मूल गुणनफल): दूसरे मूल से भी c की पुष्टि।\nशॉर्ट ट्रिक: −(2x² − 3x) में x = 11 डालें।',
+    solutionEn: 'Method 1 (Substitution): Put x = 11 in the first ⇒ 2(121) − 3(11) + c = 0 ⇒ 242 − 33 + c = 0 ⇒ c = −209.\nMethod 2 (Check): 242 − 33 = 209 ⇒ c = −209.\nMethod 3 (Product of roots): c is confirmed from the other root too.\nShort trick: Put x = 11 in −(2x² − 3x).',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P6', subject: 'गणित', topic: 'बीजगणित',
@@ -6751,6 +7319,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['3x² − 4x + 8 = 0', '−1.5x² − 2x + 4 = 0', '3x² + 4x + 8 = 0', '−1.5x² + 2x + 4 = 0'],
     correctIndex: 1,
     solution: 'मेथड 1 (अनुपात नियम): दोनों मूल उभयनिष्ठ होने पर a₁/a₂ = b₁/b₂ = c₁/c₂। विकल्प B में 3/(−1.5) = 4/(−2) = (−8)/4 = −2।\nमेथड 2 (गुणन): मूल समीकरण को −1/2 से गुणा करें ⇒ −1.5x² − 2x + 4 = 0।\nमेथड 3 (जाँच): चिह्न व अनुपात तीनों समान।\nशॉर्ट ट्रिक: पूरा समीकरण किसी अचर से गुणा/भाग हो तो मूल समान।',
+    solutionEn: 'Method 1 (Ratio rule): When both roots are common, a₁/a₂ = b₁/b₂ = c₁/c₂. In option B, 3/(−1.5) = 4/(−2) = (−8)/4 = −2.\nMethod 2 (Multiplication): Multiply the original equation by −1/2 ⇒ −1.5x² − 2x + 4 = 0.\nMethod 3 (Check): Signs and all three ratios are the same.\nShort trick: If the whole equation is multiplied/divided by a constant, the roots stay the same.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Hard', setName: 'Algebra Latest P6', subject: 'गणित', topic: 'बीजगणित',
@@ -6760,6 +7329,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['18', '26', '30', '42'],
     correctIndex: 1,
     solution: 'मेथड 1 (अनुपात तुलना): (a²−7a)/240 = 1/8 = 12/(a²−4)। यहाँ a² − 4 = 96 ⇒ a² = 100 ⇒ a = 10 (a > 0)।\nमेथड 2 (मान गणना): (12 × 13) / (10 − 4) = 156 / 6 = 26।\nमेथड 3 (जाँच): (100−70)/240 = 30/240 = 1/8 ✓।\nशॉर्ट ट्रिक: पहले a² − 4 = 12 × 8 से a = 10 निकालें।',
+    solutionEn: 'Method 1 (Ratio comparison): (a² − 7a)/240 = 1/8 = 12/(a² − 4). Here a² − 4 = 96 ⇒ a² = 100 ⇒ a = 10 (a > 0).\nMethod 2 (Value calculation): (12 × 13)/(10 − 4) = 156/6 = 26.\nMethod 3 (Check): (100 − 70)/240 = 30/240 = 1/8 ✓.\nShort trick: First get a = 10 from a² − 4 = 12 × 8.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Hard', setName: 'Algebra Latest P6', subject: 'गणित', topic: 'बीजगणित',
@@ -6769,6 +7339,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['0', '4pk', '9p²k²', '(3p − 2k)'],
     correctIndex: 2,
     solution: 'मेथड 1 (बराबर मूल): D = 0 ⇒ 9p² = 4q; मूल α = 3p/2।\nमेथड 2 (प्रतिस्थापन): दूसरे में α रखने पर (9p²/4) − 3kp + t = 0 ⇒ q − 3kp + t = 0 ⇒ t + q = 3kp।\nमेथड 3 (वर्ग): (t + q)² = 9p²k²।\nशॉर्ट ट्रिक: उभयनिष्ठ मूल 3p/2 से t + q निकालें।',
+    solutionEn: 'Method 1 (Equal roots): D = 0 ⇒ 9p² = 4q; root α = 3p/2.\nMethod 2 (Substitution): Putting α in the second gives (9p²/4) − 3kp + t = 0 ⇒ q − 3kp + t = 0 ⇒ t + q = 3kp.\nMethod 3 (Square): (t + q)² = 9p²k².\nShort trick: Get t + q from the common root 3p/2.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Hard', setName: 'Algebra Latest P6', subject: 'गणित', topic: 'बीजगणित',
@@ -6778,6 +7349,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['−1', '1', '2', '0'],
     correctIndex: 3,
     solution: 'मेथड 1 (मानक रूप): (8A+4)x² + Bx + (4A−8) = 0 और (6A+3)x² + Kx + (3A−6) = 0।\nमेथड 2 (अनुपात): (8A+4)/(6A+3) = 4/3 = B/K ⇒ B/4 = K/3 = m ⇒ B = 4m, K = 3m।\nमेथड 3 (मान): 9(16m²) − 16(9m²) = 144m² − 144m² = 0।\nशॉर्ट ट्रिक: B:K = 4:3 होते ही 9B² − 16K² = 0।',
+    solutionEn: 'Method 1 (Standard form): (8A + 4)x² + Bx + (4A − 8) = 0 and (6A + 3)x² + Kx + (3A − 6) = 0.\nMethod 2 (Ratio): (8A + 4)/(6A + 3) = 4/3 = B/K ⇒ B/4 = K/3 = m ⇒ B = 4m, K = 3m.\nMethod 3 (Value): 9(16m²) − 16(9m²) = 144m² − 144m² = 0.\nShort trick: As soon as B : K = 4 : 3, 9B² − 16K² = 0.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P6', subject: 'गणित', topic: 'बीजगणित',
@@ -6787,6 +7359,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['±19', '±18', '±38', '±36'],
     correctIndex: 2,
     solution: 'मेथड 1 (विविक्तकर): D = 0 ⇒ k² − 4(1)(361) = 0 ⇒ k = ±2 × 19 = ±38।\nमेथड 2 (पूर्ण वर्ग): (x ± 19)² = x² ± 38x + 361।\nमेथड 3 (जाँच): √361 = 19, दोगुना = 38।\nशॉर्ट ट्रिक: k = ±2√c।',
+    solutionEn: 'Method 1 (Discriminant): D = 0 ⇒ k² − 4(1)(361) = 0 ⇒ k = ±2 × 19 = ±38.\nMethod 2 (Perfect square): (x ± 19)² = x² ± 38x + 361.\nMethod 3 (Check): √361 = 19, doubled = 38.\nShort trick: k = ±2√c.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P6', subject: 'गणित', topic: 'बीजगणित',
@@ -6796,6 +7369,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['−36 < k < 36', 'k < −36', '−36 ≤ k ≤ 36', 'k > 36'],
     correctIndex: 0,
     solution: 'मेथड 1 (D < 0 शर्त): a = 12 > 0 के लिए सदैव धनात्मक ⇒ k² − 4(12)(27) < 0 ⇒ k² < 1296 ⇒ −36 < k < 36।\nमेथड 2 (वर्गमूल): √1296 = 36।\nमेथड 3 (जाँच): k = 0 पर 12x² + 27 > 0 सत्य।\nशॉर्ट ट्रिक: −2√(ac) < k < 2√(ac)।',
+    solutionEn: 'Method 1 (D < 0 condition): For a = 12 > 0 it is always positive ⇒ k² − 4(12)(27) < 0 ⇒ k² < 1296 ⇒ −36 < k < 36.\nMethod 2 (Square root): √1296 = 36.\nMethod 3 (Check): At k = 0, 12x² + 27 > 0 is true.\nShort trick: −2√(ac) < k < 2√(ac).',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P6', subject: 'गणित', topic: 'बीजगणित',
@@ -6805,6 +7379,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['k > 8', 'k > 5', 'k < −7', 'k < −9'],
     correctIndex: 0,
     solution: 'मेथड 1 (D > 0 शर्त): k² − 4(1)(16) > 0 ⇒ k² > 64 ⇒ k > 8 या k < −8।\nमेथड 2 (दिए विकल्पों से): विकल्पों में केवल k > 8 दिया है।\nमेथड 3 (जाँच): k = 9 पर D = 81 − 64 = 17 > 0।\nशॉर्ट ट्रिक: |k| > 2√c।',
+    solutionEn: 'Method 1 (D > 0 condition): k² − 4(1)(16) > 0 ⇒ k² > 64 ⇒ k > 8 or k < −8.\nMethod 2 (From the given options): Only k > 8 is given in the options.\nMethod 3 (Check): At k = 9, D = 81 − 64 = 17 > 0.\nShort trick: |k| > 2√c.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P6', subject: 'गणित', topic: 'बीजगणित',
@@ -6814,6 +7389,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['m = −1', 'm = −3/2', 'm ≠ 2', 'm ≠ 3/2'],
     correctIndex: 3,
     solution: 'मेथड 1 (परिभाषा): ax² + bx + c = 0 में a ≠ 0 होना आवश्यक है।\nमेथड 2 (हल): 2m − 3 ≠ 0 ⇒ m ≠ 3/2।\nमेथड 3 (जाँच): m = 3/2 पर x² का पद शून्य हो जाएगा।\nशॉर्ट ट्रिक: x² गुणांक ≠ 0।',
+    solutionEn: 'Method 1 (Definition): In ax² + bx + c = 0, a ≠ 0 is necessary.\nMethod 2 (Solution): 2m − 3 ≠ 0 ⇒ m ≠ 3/2.\nMethod 3 (Check): At m = 3/2, the x² term becomes zero.\nShort trick: Coefficient of x² ≠ 0.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P6', subject: 'गणित', topic: 'बीजगणित',
@@ -6823,6 +7399,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['a + 3b + 2c = 0', 'a = b = c', 'ax² + bx + c must be a multiple of x² + 3x + 2', 'a/1 = b/2 = c/3'],
     correctIndex: 2,
     solution: 'मेथड 1 (गुणज नियम): समान मूलों वाले द्विघात बहुपद दूसरे के अचर/बहुपद गुणज होते हैं।\nमेथड 2 (गुणनखंड): x² + 3x + 2 = (x + 1)(x + 2) दोनों मूलों को समाहित करता है।\nमेथड 3 (जाँच): a/1 = b/3 = c/2 का सामान्य रूप गुणज है।\nशॉर्ट ट्रिक: दोनों मूल समान ⇒ गुणज संबंध।',
+    solutionEn: 'Method 1 (Multiple rule): Quadratic polynomials with the same roots are constant/polynomial multiples of each other.\nMethod 2 (Factorisation): x² + 3x + 2 = (x + 1)(x + 2) contains both roots.\nMethod 3 (Check): The general form of a/1 = b/3 = c/2 is a multiple.\nShort trick: Both roots the same ⇒ multiple relation.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P6', subject: 'गणित', topic: 'बीजगणित',
@@ -6832,6 +7409,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['1/2 and 2', '1 and 1', '−1 and −1', '−1 and 1'],
     correctIndex: 1,
     solution: 'मेथड 1 (गुणनफल): α · (1/α) = 1 ⇒ 2k/2 = 1 ⇒ k = 1।\nमेथड 2 (समीकरण): 2x² + 4x + 2 = 0 ⇒ (x + 1)² = 0 ⇒ मूल −1, −1 (दिए विकल्पों में 1, 1 के साथ मिलान करें या PDF कुंजी जाँचें)।\nमेथड 3 (जाँच): व्युत्क्रम जोड़े में 1 और 1 स्वयं का व्युत्क्रम है।\nशॉर्ट ट्रिक: c = a से k निकालें।',
+    solutionEn: 'Method 1 (Product): α · (1/α) = 1 ⇒ 2k/2 = 1 ⇒ k = 1.\nMethod 2 (Equation): 2x² + 4x + 2 = 0 ⇒ (x + 1)² = 0 ⇒ roots −1, −1 (match with 1, 1 in the given options or check the PDF key).\nMethod 3 (Check): In a reciprocal pair, 1 and 1 are their own reciprocals.\nShort trick: Get k from c = a.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Hard', setName: 'Algebra Latest P6', subject: 'गणित', topic: 'बीजगणित',
@@ -6841,6 +7419,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['48', '42', '45', '40'],
     correctIndex: 1,
     solution: 'मेथड 1 (मूल गुणनफल): (a²b)(b²a) = (ab)³ = 216 ⇒ ab = 6।\nमेथड 2 (योग): d = a²b + b²a = ab(a + b) = 6 × 7 = 42।\nमेथड 3 (जाँच): a + b = 7, c = 6।\nशॉर्ट ट्रिक: d = c × (a + b) = 6 × 7 = 42।',
+    solutionEn: 'Method 1 (Product of roots): (a²b)(b²a) = (ab)³ = 216 ⇒ ab = 6.\nMethod 2 (Sum): d = a²b + b²a = ab(a + b) = 6 × 7 = 42.\nMethod 3 (Check): a + b = 7, c = 6.\nShort trick: d = c × (a + b) = 6 × 7 = 42.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P6', subject: 'गणित', topic: 'बीजगणित',
@@ -6850,6 +7429,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['55/4', '81/4', '83/4', '65/4'],
     correctIndex: 2,
     solution: 'मेथड 1 (सूत्र): a = 7 > 0 ⇒ न्यूनतम मान = (4ac − b²)/(4a) = [4(7)(22) − 49]/28 = (616 − 49)/28 = 567/28 = 81/4।\nमेथड 2 (अवकलज): x = −b/(2a) = 1/2 रखने पर 7(1/4) − 7/2 + 22 = 81/4।\nमेथड 3 (जाँच): 81/4 = 20.25।\nशॉर्ट ट्रिक: (4ac − b²)/(4a) में मान रखें।',
+    solutionEn: 'Method 1 (Formula): a = 7 > 0 ⇒ minimum value = (4ac − b²)/(4a) = [4(7)(22) − 49]/28 = (616 − 49)/28 = 567/28 = 81/4.\nMethod 2 (Derivative): Putting x = −b/(2a) = 1/2 gives 7(1/4) − 7/2 + 22 = 81/4.\nMethod 3 (Check): 81/4 = 20.25.\nShort trick: Put the values in (4ac − b²)/(4a).',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P6', subject: 'गणित', topic: 'बीजगणित',
@@ -6859,6 +7439,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['(AC − B²)/(4A)', '(4AC − B²)/(4A)', '(4AC − B²)/4', '(B² − AC)/(4A)'],
     correctIndex: 1,
     solution: 'मेथड 1 (पूर्ण वर्ग): A(x + B/2A)² + (4AC − B²)/(4A)।\nमेथड 2 (शीर्ष बिंदु): x = −B/(2A) पर अधिकतम मान = (4AC − B²)/(4A)।\nमेथड 3 (जाँच): चिह्न व हर 4A सही है।\nशॉर्ट ट्रिक: (4AC − B²)/(4A)।',
+    solutionEn: 'Method 1 (Perfect square): A(x + B/2A)² + (4AC − B²)/(4A).\nMethod 2 (Vertex): At x = −B/(2A) the maximum value = (4AC − B²)/(4A).\nMethod 3 (Check): The sign and the denominator 4A are correct.\nShort trick: (4AC − B²)/(4A).',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P6', subject: 'गणित', topic: 'बीजगणित',
@@ -6868,6 +7449,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['2', '4', '1', '3'],
     correctIndex: 3,
     solution: 'मेथड 1 (सीमा जाँच): p = 0 पर max{4, −4} = 4; p = 1 पर max{3, −3} = 3।\nमेथड 2 (व्यवहार): पूरे अंतराल में पहला व्यंजक दूसरे से बड़ा है और p = 1 पर न्यूनतम 3 होता है।\nमेथड 3 (जाँच): 1² − 2(1) + 4 = 3।\nशॉर्ट ट्रिक: p = 0 और p = 1 के max मानों में छोटा चुनें।',
+    solutionEn: 'Method 1 (Boundary check): At p = 0, max{4, −4} = 4; at p = 1, max{3, −3} = 3.\nMethod 2 (Behaviour): Over the whole interval, the first expression is larger than the second and the minimum is 3 at p = 1.\nMethod 3 (Check): 1² − 2(1) + 4 = 3.\nShort trick: Choose the smaller of the max values at p = 0 and p = 1.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P6', subject: 'गणित', topic: 'बीजगणित',
@@ -6877,6 +7459,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['8.7', '7.8', '6.9', '9.6'],
     correctIndex: 1,
     solution: 'एनालिसिस — मेथड 1 (सरलीकरण): 10x − 10 − 5x² + 8 − 4x + 8 = −5x² + 6x + 6 (a = −5, b = 6, c = 6)।\nमेथड 2 (अधिकतम सूत्र): (4ac − b²)/(4a) = [4(−5)(6) − 36]/(−20) = 156/20 = 7.8।\nमेथड 3 (शीर्ष बिंदु): x = −b/(2a) = 0.6 पर −5(0.36) + 6(0.6) + 6 = 7.8।\nशॉर्ट ट्रिक: पहले मानक रूप में लाएँ, फिर (4ac − b²)/(4a) लगाएँ।',
+    solutionEn: 'Analysis — Method 1 (Simplification): 10x − 10 − 5x² + 8 − 4x + 8 = −5x² + 6x + 6 (a = −5, b = 6, c = 6).\nMethod 2 (Maximum formula): (4ac − b²)/(4a) = [4(−5)(6) − 36]/(−20) = 156/20 = 7.8.\nMethod 3 (Vertex): At x = −b/(2a) = 0.6, −5(0.36) + 6(0.6) + 6 = 7.8.\nShort trick: First bring it to standard form, then apply (4ac − b²)/(4a).',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P6', subject: 'गणित', topic: 'बीजगणित',
@@ -6886,6 +7469,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['6.125 and x = 1.2', '−6.125 and x = 1.25', '6.125 and x = 1.25', '−6.125 and x = 0.25'],
     correctIndex: 1,
     solution: 'एनालिसिस — मेथड 1 (x का मान): x = −b/(2a) = 5/4 = 1.25।\nमेथड 2 (न्यूनतम सूत्र): (4ac − b²)/(4a) = [4(2)(−3) − 25]/8 = −49/8 = −6.125।\nमेथड 3 (जाँच): 2(1.25)² − 5(1.25) − 3 = −6.125।\nशॉर्ट ट्रिक: x = 5/4 से सीधे सही विकल्प चुनें।',
+    solutionEn: 'Analysis — Method 1 (Value of x): x = −b/(2a) = 5/4 = 1.25.\nMethod 2 (Minimum formula): (4ac − b²)/(4a) = [4(2)(−3) − 25]/8 = −49/8 = −6.125.\nMethod 3 (Check): 2(1.25)² − 5(1.25) − 3 = −6.125.\nShort trick: Pick the correct option directly from x = 5/4.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Hard', setName: 'Algebra Latest P6', subject: 'गणित', topic: 'बीजगणित',
@@ -6895,6 +7479,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['−6875', '6875', '−3876', '3876'],
     correctIndex: 0,
     solution: 'एनालिसिस — मेथड 1 (घन सूत्र): a³ + b³ = 5³ − 3(6)(5) = 35।\nमेथड 2 (मान गणना): 35² − 9(36)(25) = 1225 − 8100 = −6875।\nमेथड 3 (संख्या मान): a = 3, b = 2 रखने पर भी −6875।\nशॉर्ट ट्रिक: (a³ + b³)² − 9a²b²(a + b)² में सीधे मान रखें।',
+    solutionEn: 'Analysis — Method 1 (Cube formula): a³ + b³ = 5³ − 3(6)(5) = 35.\nMethod 2 (Value calculation): 35² − 9(36)(25) = 1225 − 8100 = −6875.\nMethod 3 (Numerical values): Putting a = 3, b = 2 also gives −6875.\nShort trick: Directly put the values in (a³ + b³)² − 9a²b²(a + b)².',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P6', subject: 'गणित', topic: 'बीजगणित',
@@ -6904,6 +7489,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['412', '336', '408', '372'],
     correctIndex: 1,
     solution: 'एनालिसिस — मेथड 1 (xy निकालें): 2xy = 6² − 20 = 16 ⇒ xy = 8।\nमेथड 2 (गुणनखंड): x⁴ + x²y² + y⁴ = (x² + xy + y²)(x² − xy + y²) = (28)(12) = 336।\nमेथड 3 (वर्ग सूत्र): (x² + y²)² − x²y² = 400 − 64 = 336।\nशॉर्ट ट्रिक: (SQ + P)(SQ − P) लगाएँ।',
+    solutionEn: 'Analysis — Method 1 (Find xy): 2xy = 6² − 20 = 16 ⇒ xy = 8.\nMethod 2 (Factorisation): x⁴ + x²y² + y⁴ = (x² + xy + y²)(x² − xy + y²) = (28)(12) = 336.\nMethod 3 (Square formula): (x² + y²)² − x²y² = 400 − 64 = 336.\nShort trick: Apply (SQ + P)(SQ − P).',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Hard', setName: 'Algebra Latest P6', subject: 'गणित', topic: 'बीजगणित',
@@ -6913,6 +7499,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['4', '2', '6', '8'],
     correctIndex: 1,
     solution: 'एनालिसिस — मेथड 1 (योग तुलना): (x+y)+(y+z)+(z+x) = 2(x+y+z)।\nमेथड 2 (अंतर वर्ग): [(x+y)−(y+z)]² = (x−z)² आदि समान रूप से आते हैं।\nमेथड 3 (मान रखकर): x = 1, y = 2, z = 0 रखने पर अनुपात = 2।\nशॉर्ट ट्रिक: चक्रीय योग दोगुना होने से भागफल 2।',
+    solutionEn: 'Analysis — Method 1 (Sum comparison): (x + y) + (y + z) + (z + x) = 2(x + y + z).\nMethod 2 (Squares of differences): [(x + y) − (y + z)]² = (x − z)² etc. come out similarly.\nMethod 3 (Putting values): Putting x = 1, y = 2, z = 0 gives the ratio = 2.\nShort trick: The cyclic sum is doubled so the quotient is 2.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P6', subject: 'गणित', topic: 'बीजगणित',
@@ -6922,6 +7509,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['(a + b)(b + c)(c + a)', '(2a + b)(b + c)(3c + a)', '(2a + b)(2b + c)(2c + a)', '(a + 3b)(b + 3c)(c + 3a)'],
     correctIndex: 0,
     solution: 'एनालिसिस — मेथड 1 (शून्य योग): (a²−b²)+(b²−c²)+(c²−a²) = 0 ⇒ अंश = 3(a²−b²)(b²−c²)(c²−a²)।\nमेथड 2 (हर): हर = 3(a−b)(b−c)(c−a)।\nमेथड 3 (कटाव): (a + b)(b + c)(c + a) शेष रहता है।\nशॉर्ट ट्रिक: वर्गों के घनों ÷ अंतरों के घनों = (a+b)(b+c)(c+a)।',
+    solutionEn: 'Analysis — Method 1 (Zero sum): (a² − b²) + (b² − c²) + (c² − a²) = 0 ⇒ numerator = 3(a² − b²)(b² − c²)(c² − a²).\nMethod 2 (Denominator): Denominator = 3(a − b)(b − c)(c − a).\nMethod 3 (Cancellation): (a + b)(b + c)(c + a) remains.\nShort trick: Cubes of squares ÷ cubes of differences = (a + b)(b + c)(c + a).',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P6', subject: 'गणित', topic: 'बीजगणित',
@@ -6931,6 +7519,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['−34', '−67', '−22', '−98'],
     correctIndex: 0,
     solution: 'एनालिसिस — मेथड 1 (विभाजन): (125x³ − 343y³)/(5x − 7y) = 25x² + 49y² + 35xy।\nमेथड 2 (गुणांक): A = 25, B = −49, C = 35।\nमेथड 3 (मान गणना): 2(25) + (−49) − 35 = −34।\nशॉर्ट ट्रिक: −B वाले चिह्न को न भूलें।',
+    solutionEn: 'Analysis — Method 1 (Division): (125x³ − 343y³)/(5x − 7y) = 25x² + 49y² + 35xy.\nMethod 2 (Coefficients): A = 25, B = −49, C = 35.\nMethod 3 (Value calculation): 2(25) + (−49) − 35 = −34.\nShort trick: Do not forget the sign with −B.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P6', subject: 'गणित', topic: 'बीजगणित',
@@ -6940,6 +7529,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['−16', '16', '−32', '32'],
     correctIndex: 0,
     solution: 'एनालिसिस — मेथड 1 (सूत्र): (x + y + z)² = x² + y² + z² + 2(xy + yz + xz)।\nमेथड 2 (मान गणना): 0 = 32 + 2(xy + yz + xz) ⇒ −16।\nमेथड 3 (जाँच): 32 + 2(−16) = 0।\nशॉर्ट ट्रिक: −(x²+y²+z²)/2 = −16।',
+    solutionEn: 'Analysis — Method 1 (Formula): (x + y + z)² = x² + y² + z² + 2(xy + yz + xz).\nMethod 2 (Value calculation): 0 = 32 + 2(xy + yz + xz) ⇒ −16.\nMethod 3 (Check): 32 + 2(−16) = 0.\nShort trick: −(x² + y² + z²)/2 = −16.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P6', subject: 'गणित', topic: 'बीजगणित',
@@ -6949,6 +7539,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['84', '64', '44', '144'],
     correctIndex: 1,
     solution: 'एनालिसिस — मेथड 1 (सूत्र): a² + b² + c² = (a + b + c)² − 2(ab + bc + ca)।\nमेथड 2 (मान गणना): 12² − 2(40) = 144 − 80 = 64।\nमेथड 3 (जाँच): 64 + 80 = 144।\nशॉर्ट ट्रिक: S² − 2P = 64।',
+    solutionEn: 'Analysis — Method 1 (Formula): a² + b² + c² = (a + b + c)² − 2(ab + bc + ca).\nMethod 2 (Value calculation): 12² − 2(40) = 144 − 80 = 64.\nMethod 3 (Check): 64 + 80 = 144.\nShort trick: S² − 2P = 64.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P6', subject: 'गणित', topic: 'बीजगणित',
@@ -6958,6 +7549,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['368', '321', '340', '388'],
     correctIndex: 0,
     solution: 'एनालिसिस — मेथड 1 (सूत्र): (a + b − c)² = a² + b² + c² + 2(ab − bc − ca)।\nमेथड 2 (मान गणना): 240 + 2(64) = 368।\nमेथड 3 (जाँच): 368 − 240 = 128।\nशॉर्ट ट्रिक: वर्गों का योग + 2 × (दिया मान)।',
+    solutionEn: 'Analysis — Method 1 (Formula): (a + b − c)² = a² + b² + c² + 2(ab − bc − ca).\nMethod 2 (Value calculation): 240 + 2(64) = 368.\nMethod 3 (Check): 368 − 240 = 128.\nShort trick: Sum of squares + 2 × (given value).',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Hard', setName: 'Algebra Latest P6', subject: 'गणित', topic: 'बीजगणित',
@@ -6967,6 +7559,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['11', '78', '10', '23'],
     correctIndex: 2,
     solution: 'एनालिसिस — मेथड 1 (पूर्ण वर्ग): (x − 5)² + (y − 6)² + (z − 4)² = 0 ⇒ x = 5, y = 6, z = 4।\nमेथड 2 (मान गणना): 2(5 + 6) − 3(4) = 22 − 12 = 10।\nमेथड 3 (जाँच): 25 + 36 + 16 = 77।\nशॉर्ट ट्रिक: गुणांक के आधे से x, y, z निकालें।',
+    solutionEn: 'Analysis — Method 1 (Perfect squares): (x − 5)² + (y − 6)² + (z − 4)² = 0 ⇒ x = 5, y = 6, z = 4.\nMethod 2 (Value calculation): 2(5 + 6) − 3(4) = 22 − 12 = 10.\nMethod 3 (Check): 25 + 36 + 16 = 77.\nShort trick: Get x, y, z from half the coefficients.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P6', subject: 'गणित', topic: 'बीजगणित',
@@ -6976,6 +7569,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['45', '37', '11', '78'],
     correctIndex: 1,
     solution: 'एनालिसिस — मेथड 1 (शेषफल प्रमेय): 2x − 4 = 0 ⇒ x = 2।\nमेथड 2 (मान गणना): 5(8) + 4(4) − 10(2) + 1 = 40 + 16 − 20 + 1 = 37।\nमेथड 3 (जाँच): 56 − 20 + 1 = 37।\nशॉर्ट ट्रिक: x = 2 सीधे बहुपद में रखें।',
+    solutionEn: 'Analysis — Method 1 (Remainder theorem): 2x − 4 = 0 ⇒ x = 2.\nMethod 2 (Value calculation): 5(8) + 4(4) − 10(2) + 1 = 40 + 16 − 20 + 1 = 37.\nMethod 3 (Check): 56 − 20 + 1 = 37.\nShort trick: Put x = 2 directly in the polynomial.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra Latest P6', subject: 'गणित', topic: 'बीजगणित',
@@ -6985,6 +7579,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['8√7 / 7', '7√7 / 8', '7√7 / 9', '9√7 / 7'],
     correctIndex: 0,
     solution: 'एनालिसिस — मेथड 1 (परिमेयकरण): 1/√7 = √7/7।\nमेथड 2 (योग): √7 + √7/7 = 8√7/7।\nमेथड 3 (जाँच): (8√7/7) × √7 = 8।\nशॉर्ट ट्रिक: (n + 1)√n / n = 8√7/7।',
+    solutionEn: 'Analysis — Method 1 (Rationalisation): 1/√7 = √7/7.\nMethod 2 (Sum): √7 + √7/7 = 8√7/7.\nMethod 3 (Check): (8√7/7) × √7 = 8.\nShort trick: (n + 1)√n / n = 8√7/7.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P6', subject: 'गणित', topic: 'बीजगणित',
@@ -6994,6 +7589,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['25', '34', '36', '48'],
     correctIndex: 1,
     solution: 'एनालिसिस — मेथड 1 (पहला वर्ग): a² + 1/a² = 2² + 2 = 6।\nमेथड 2 (दूसरा वर्ग): a⁴ + 1/a⁴ = 6² − 2 = 34।\nमेथड 3 (जाँच): 34 + 2 = 36।\nशॉर्ट ट्रिक: (k² + 2)² − 2 = 34।',
+    solutionEn: 'Analysis — Method 1 (First square): a² + 1/a² = 2² + 2 = 6.\nMethod 2 (Second square): a⁴ + 1/a⁴ = 6² − 2 = 34.\nMethod 3 (Check): 34 + 2 = 36.\nShort trick: (k² + 2)² − 2 = 34.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P6', subject: 'गणित', topic: 'बीजगणित',
@@ -7003,6 +7599,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['119', '125', '130', '145'],
     correctIndex: 0,
     solution: 'एनालिसिस — मेथड 1 (पहला वर्ग): x² + 1/x² = 3² + 2 = 11।\nमेथड 2 (दूसरा वर्ग): x⁴ + 1/x⁴ = 11² − 2 = 119।\nमेथड 3 (जाँच): 119 + 2 = 121।\nशॉर्ट ट्रिक: (k² + 2)² − 2 = 119।',
+    solutionEn: 'Analysis — Method 1 (First square): x² + 1/x² = 3² + 2 = 11.\nMethod 2 (Second square): x⁴ + 1/x⁴ = 11² − 2 = 119.\nMethod 3 (Check): 119 + 2 = 121.\nShort trick: (k² + 2)² − 2 = 119.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Hard', setName: 'Algebra Latest P6', subject: 'गणित', topic: 'बीजगणित',
@@ -7012,6 +7609,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['1294', '1345', '1987', '1678'],
     correctIndex: 0,
     solution: 'एनालिसिस — मेथड 1 (घन निकालें): b³ − 1/b³ = 3³ + 3(3) = 36।\nमेथड 2 (वर्ग निकालें): b⁶ + 1/b⁶ = 36² − 2 = 1296 − 2 = 1294।\nमेथड 3 (जाँच): 1294 + 2 = 1296।\nशॉर्ट ट्रिक: (k³ + 3k)² − 2।',
+    solutionEn: 'Analysis — Method 1 (Find the cube): b³ − 1/b³ = 3³ + 3(3) = 36.\nMethod 2 (Find the square): b⁶ + 1/b⁶ = 36² − 2 = 1296 − 2 = 1294.\nMethod 3 (Check): 1294 + 2 = 1296.\nShort trick: (k³ + 3k)² − 2.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra Latest P6', subject: 'गणित', topic: 'बीजगणित',
@@ -7021,6 +7619,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['1/4', '2/5', '5/7', '8/7'],
     correctIndex: 0,
     solution: 'एनालिसिस — मेथड 1 (सरलीकरण): x + 1/x = 3/2।\nमेथड 2 (वर्ग सूत्र): (3/2)² − 2 = 9/4 − 2 = 1/4।\nमेथड 3 (जाँच): 1/4 + 2 = 9/4।\nशॉर्ट ट्रिक: (k/2)² − 2 = 1/4।',
+    solutionEn: 'Analysis — Method 1 (Simplification): x + 1/x = 3/2.\nMethod 2 (Square formula): (3/2)² − 2 = 9/4 − 2 = 1/4.\nMethod 3 (Check): 1/4 + 2 = 9/4.\nShort trick: (k/2)² − 2 = 1/4.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7030,6 +7629,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['x = 5, y = 4, z = −3', 'x = 5, y = −4, z = 3', 'x = 5, y = 4, z = 3', 'x = 5, y = −4, z = −3'],
     correctIndex: 2,
     solution: 'एनालिसिस — मेथड 1 (घटाव): (1) − (2) से 2z = 6 ⇒ z = 3। (1) − (3) से 2y = 8 ⇒ y = 4। (1) में रखने पर x = 5।\nमेथड 2 (योग): तीनों जोड़ें ⇒ x + y + z = 22? नहीं, 2(x + y + z) के बजाय (2)+(3) से 2x = 10 ⇒ x = 5।\nमेथड 3 (जाँच): 5 + 4 + 3 = 12, 5 + 4 − 3 = 6, 5 − 4 + 3 = 4।\nशॉर्ट ट्रिक: z के लिए (1)−(2)÷2 और y के लिए (1)−(3)÷2 लगाएँ।',
+    solutionEn: 'Analysis — Method 1 (Subtraction): From (1) − (2), 2z = 6 ⇒ z = 3. From (1) − (3), 2y = 8 ⇒ y = 4. Putting in (1) gives x = 5.\nMethod 2 (Sum): Adding all three ⇒ x + y + z = 22? No, instead of 2(x + y + z), from (2) + (3), 2x = 10 ⇒ x = 5.\nMethod 3 (Check): 5 + 4 + 3 = 12, 5 + 4 − 3 = 6, 5 − 4 + 3 = 4.\nShort trick: Apply (1) − (2) ÷ 2 for z and (1) − (3) ÷ 2 for y.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7039,6 +7639,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['−16', '16', '−9', '9'],
     correctIndex: 2,
     solution: 'एनालिसिस — मेथड 1 (शर्त): कोई हल नहीं ⇒ a1/a2 = b1/b2 ≠ c1/c2।\nमेथड 2 (हल): 16/12 = −12/k ⇒ k = (−12 × 12)/16 = −9।\nमेथड 3 (जाँच): 9/(−11) ≠ 4/3, इसलिए शर्त पूरी।\nशॉर्ट ट्रिक: k = (b1 × a2)/a1।',
+    solutionEn: 'Analysis — Method 1 (Condition): No solution ⇒ a₁/a₂ = b₁/b₂ ≠ c₁/c₂.\nMethod 2 (Solution): 16/12 = −12/k ⇒ k = (−12 × 12)/16 = −9.\nMethod 3 (Check): 9/(−11) ≠ 4/3, so the condition is satisfied.\nShort trick: k = (b₁ × a₂)/a₁.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7048,6 +7649,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['12.5', '−12.5', '18', '−18'],
     correctIndex: 1,
     solution: 'एनालिसिस — मेथड 1 (शर्त): 20/50 = 5/(−k) ⇒ 2/5 = −5/k।\nमेथड 2 (हल): k = −25/2 = −12.5।\nमेथड 3 (जाँच): 11/(−9) ≠ 2/5।\nशॉर्ट ट्रिक: −(5 × 50)/20 = −12.5।',
+    solutionEn: 'Analysis — Method 1 (Condition): 20/50 = 5/(−k) ⇒ 2/5 = −5/k.\nMethod 2 (Solution): k = −25/2 = −12.5.\nMethod 3 (Check): 11/(−9) ≠ 2/5.\nShort trick: −(5 × 50)/20 = −12.5.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7057,6 +7659,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['−13/5', '−14/5', '−16/5', '13/5'],
     correctIndex: 1,
     solution: 'एनालिसिस — मेथड 1 (शर्त): 2/5 = k/(−7)।\nमेथड 2 (हल): k = −14/5।\nमेथड 3 (जाँच): 11/5 ≠ 2/5।\nशॉर्ट ट्रिक: k = (a1 × b2)/a2।',
+    solutionEn: 'Analysis — Method 1 (Condition): 2/5 = k/(−7).\nMethod 2 (Solution): k = −14/5.\nMethod 3 (Check): 11/5 ≠ 2/5.\nShort trick: k = (a₁ × b₂)/a₂.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7066,6 +7669,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['9', '6', '5', '12'],
     correctIndex: 0,
     solution: 'एनालिसिस — मेथड 1 (शर्त): a1/a2 = b1/b2 = c1/c2।\nमेथड 2 (हल): 2/6 = 3/k = 11/33 ⇒ 1/3 = 3/k ⇒ k = 9।\nमेथड 3 (जाँच): दूसरा समीकरण पहले का 3 गुना है।\nशॉर्ट ट्रिक: 3 × 3 = 9।',
+    solutionEn: 'Analysis — Method 1 (Condition): a₁/a₂ = b₁/b₂ = c₁/c₂.\nMethod 2 (Solution): 2/6 = 3/k = 11/33 ⇒ 1/3 = 3/k ⇒ k = 9.\nMethod 3 (Check): The second equation is 3 times the first.\nShort trick: 3 × 3 = 9.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7075,6 +7679,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['a = 7 and b = 1', 'a = 7 and b = 3', 'a = 5 and b = 2', 'a = 2 and b = 7'],
     correctIndex: 1,
     solution: 'एनालिसिस — मेथड 1 (a का मान): 2/4 = (a−4)/(a−1) ⇒ a − 1 = 2a − 8 ⇒ a = 7।\nमेथड 2 (b का मान): 1/2 = (2b+1)/(5b−1) ⇒ 5b − 1 = 4b + 2 ⇒ b = 3।\nमेथड 3 (जाँच): तीनों अनुपात 1/2 के बराबर हैं।\nशॉर्ट ट्रिक: दोनों समीकरणों को अलग-अलग 1/2 के बराबर रखें।',
+    solutionEn: 'Analysis — Method 1 (Value of a): 2/4 = (a − 4)/(a − 1) ⇒ a − 1 = 2a − 8 ⇒ a = 7.\nMethod 2 (Value of b): 1/2 = (2b + 1)/(5b − 1) ⇒ 5b − 1 = 4b + 2 ⇒ b = 3.\nMethod 3 (Check): All three ratios equal 1/2.\nShort trick: Equate each of the two equations to 1/2 separately.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7084,6 +7689,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['9', '27', '1', '18'],
     correctIndex: 1,
     solution: 'एनालिसिस — मेथड 1 (विस्तार): (x + 3)³ = x³ + 9x² + 27x + 27।\nमेथड 2 (सूत्र): (a + b)³ में x का पद 3·x·3² = 27x।\nमेथड 3 (जाँच): b³ = 27।\nशॉर्ट ट्रिक: 3 × 3² = 27।',
+    solutionEn: 'Analysis — Method 1 (Expansion): (x + 3)³ = x³ + 9x² + 27x + 27.\nMethod 2 (Formula): In (a + b)³, the x term is 3·x·3² = 27x.\nMethod 3 (Check): b³ = 27.\nShort trick: 3 × 3² = 27.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Hard', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7093,6 +7699,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['150', '175', '−175', '−150'],
     correctIndex: 2,
     solution: 'एनालिसिस — मेथड 1 (विस्तार): (5x + y)³ = 125x³ + 75x²y + 15xy² + y³।\nमेथड 2 (गुणन): x(75x²y) − 2y(125x³) = 75x³y − 250x³y = −175x³y।\nमेथड 3 (जाँच): 75 − 250 = −175।\nशॉर्ट ट्रिक: 3(5²)(1) − 2(5³) = −175।',
+    solutionEn: 'Analysis — Method 1 (Expansion): (5x + y)³ = 125x³ + 75x²y + 15xy² + y³.\nMethod 2 (Multiplication): x(75x²y) − 2y(125x³) = 75x³y − 250x³y = −175x³y.\nMethod 3 (Check): 75 − 250 = −175.\nShort trick: 3(5²)(1) − 2(5³) = −175.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7102,6 +7709,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['(x + 14)(x − 3)', '(x + 6)(x − 7)', '(x − 6)(x + 7)', '(x − 14)(x + 3)'],
     correctIndex: 2,
     solution: 'एनालिसिस — मेथड 1 (मध्य पद): −42 के ऐसे गुणनखंड जिनका योग +1 हो: +7 और −6।\nमेथड 2 (गुणनखंड): (x − 6)(x + 7)।\nमेथड 3 (जाँच): x² + 7x − 6x − 42 = x² + x − 42।\nशॉर्ट ट्रिक: मूल 6 और −7 से ब्रैकेट (x − 6)(x + 7) बनते हैं।',
+    solutionEn: 'Analysis — Method 1 (Middle term): Factors of −42 whose sum is +1: +7 and −6.\nMethod 2 (Factorisation): (x − 6)(x + 7).\nMethod 3 (Check): x² + 7x − 6x − 42 = x² + x − 42.\nShort trick: From roots 6 and −7 the brackets are (x − 6)(x + 7).',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7111,6 +7719,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['(2m − n)(4m² − 2mn + n²)', '(2m − n)(4m² + 4mn + n²)', '(2m − n)(4m² − 4mn + n²)', '(2m − n)(4m² + 2mn + n²)'],
     correctIndex: 3,
     solution: 'एनालिसिस — मेथड 1 (सूत्र): a³ − b³ = (a − b)(a² + ab + b²)।\nमेथड 2 (प्रतिस्थापन): a = 2m, b = n ⇒ (2m − n)(4m² + 2mn + n²)।\nमेथड 3 (जाँच): गुणन करने पर 8m³ − n³ प्राप्त होता है।\nशॉर्ट ट्रिक: अंतर में +, मध्य पद में +ab।',
+    solutionEn: 'Analysis — Method 1 (Formula): a³ − b³ = (a − b)(a² + ab + b²).\nMethod 2 (Substitution): a = 2m, b = n ⇒ (2m − n)(4m² + 2mn + n²).\nMethod 3 (Check): On multiplying, 8m³ − n³ is obtained.\nShort trick: − in the difference, +ab in the middle term.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7120,6 +7729,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['p = 4q', 'p = q/4', 'p = q', 'p = −q'],
     correctIndex: 2,
     solution: 'एनालिसिस — मेथड 1 (गुणनखंड प्रमेय): y = −4 रखने पर 16p − 60 − q = 0 ⇒ 16p − q = 60। y = 1/4 रखने पर p/16 + 15/4 − q = 0 ⇒ p − 16q = −60।\nमेथड 2 (जोड़ने पर): 17(p − q) = 0 ⇒ p = q।\nमेथड 3 (जाँच): दोनों गुणनखंडों के मूलों से p और q के गुणांक समान आते हैं।\nशॉर्ट ट्रिक: दोनों समीकरण जोड़ें तो p − q = 0 ⇒ p = q।',
+    solutionEn: 'Analysis — Method 1 (Factor theorem): Putting y = −4 gives 16p − 60 − q = 0 ⇒ 16p − q = 60. Putting y = 1/4 gives p/16 + 15/4 − q = 0 ⇒ p − 16q = −60.\nMethod 2 (On adding): 17(p − q) = 0 ⇒ p = q.\nMethod 3 (Check): The roots of both factors give the same coefficients for p and q.\nShort trick: Add both equations, then p − q = 0 ⇒ p = q.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7129,6 +7739,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['7', '6', '8', '9'],
     correctIndex: 2,
     solution: 'एनालिसिस — मेथड 1 (परिभाषा): एकपदी व्यंजक की कोटि = सभी चरों की घातों का योग।\nमेथड 2 (हल): 5 + 2 + r = 15 ⇒ 7 + r = 15 ⇒ r = 8।\nमेथड 3 (जाँच): 5 + 2 + 8 = 15।\nशॉर्ट ट्रिक: 15 − (5 + 2) = 8।',
+    solutionEn: 'Analysis — Method 1 (Definition): The degree of a monomial = the sum of the powers of all variables.\nMethod 2 (Solution): 5 + 2 + r = 15 ⇒ 7 + r = 15 ⇒ r = 8.\nMethod 3 (Check): 5 + 2 + 8 = 15.\nShort trick: 15 − (5 + 2) = 8.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7138,6 +7749,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['2,03,000', '1,56,000', '1,33,000', '1,75,000'],
     correctIndex: 2,
     solution: 'एनालिसिस — मेथड 1 (सीधे घन): 50³ + 20³ = 1,25,000 + 8,000 = 1,33,000।\nमेथड 2 (सूत्र): (a + b)(a² − ab + b²) = 70 × (2500 − 1000 + 400) = 70 × 1900 = 1,33,000।\nमेथड 3 (जाँच): 125 + 8 = 133 हजार।\nशॉर्ट ट्रिक: (5³ + 2³) × 1000 = 1,33,000।',
+    solutionEn: 'Analysis — Method 1 (Direct cubes): 50³ + 20³ = 1,25,000 + 8,000 = 1,33,000.\nMethod 2 (Formula): (a + b)(a² − ab + b²) = 70 × (2500 − 1000 + 400) = 70 × 1900 = 1,33,000.\nMethod 3 (Check): 125 + 8 = 133 thousand.\nShort trick: (5³ + 2³) × 1000 = 1,33,000.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7147,6 +7759,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['7', '4', '5', '6'],
     correctIndex: 3,
     solution: 'एनालिसिस — मेथड 1 (सर्वसमिका): (3x − y)² = (3x + y)² − 4(3x)(y) = 12² − 12(9) = 144 − 108 = 36 ⇒ 3x − y = 6।\nमेथड 2 (मान अनुमान): x = 3, y = 3 पर 3(3)+3 = 12 और 3×3 = 9 ⇒ 3x − y = 6।\nमेथड 3 (जाँच): √36 = 6।\nशॉर्ट ट्रिक: √[(योग)² − 12·xy] = 6।',
+    solutionEn: 'Analysis — Method 1 (Identity): (3x − y)² = (3x + y)² − 4(3x)(y) = 12² − 12(9) = 144 − 108 = 36 ⇒ 3x − y = 6.\nMethod 2 (Guessing values): At x = 3, y = 3, 3(3) + 3 = 12 and 3 × 3 = 9 ⇒ 3x − y = 6.\nMethod 3 (Check): √36 = 6.\nShort trick: √[(sum)² − 12·xy] = 6.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7156,6 +7769,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['56', '48', '72', '70'],
     correctIndex: 2,
     solution: 'एनालिसिस — मेथड 1 (घन सूत्र): (2x + y)³ = 8x³ + y³ + 3(2x)(y)(2x + y)।\nमेथड 2 (मान गणना): 6³ = 8x³ + y³ + 6(4)(6) ⇒ 216 = 8x³ + y³ + 144 ⇒ 8x³ + y³ = 72।\nमेथड 3 (जाँच): 72 + 144 = 216।\nशॉर्ट ट्रिक: k³ − 18·xy = 216 − 72 = 144? ध्यान दें: 216 − 144 = 72।',
+    solutionEn: 'Analysis — Method 1 (Cube formula): (2x + y)³ = 8x³ + y³ + 3(2x)(y)(2x + y).\nMethod 2 (Value calculation): 6³ = 8x³ + y³ + 6(4)(6) ⇒ 216 = 8x³ + y³ + 144 ⇒ 8x³ + y³ = 72.\nMethod 3 (Check): 72 + 144 = 216.\nShort trick: k³ − 18·xy = 216 − 72 = 144? Note: 216 − 144 = 72.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Hard', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7165,6 +7779,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['1,02,528', '1,20,825', '1,20,528', '1,02,258'],
     correctIndex: 0,
     solution: 'एनालिसिस — मेथड 1 (सूत्र): a³ + b³ = (a + b)³ − 3ab(a + b)।\nमेथड 2 (मान गणना): 48³ − 3(56)(48) = 1,10,592 − 8,064 = 1,02,528।\nमेथड 3 (इकाई अंक): 2 − 4 ⇒ 8 (अंतिम अंक 8 से A चुनें)।\nशॉर्ट ट्रिक: (a + b)[(a + b)² − 3ab] = 48 × (2304 − 168) = 1,02,528।',
+    solutionEn: 'Analysis — Method 1 (Formula): a³ + b³ = (a + b)³ − 3ab(a + b).\nMethod 2 (Value calculation): 48³ − 3(56)(48) = 1,10,592 − 8,064 = 1,02,528.\nMethod 3 (Unit digit): 2 − 4 ⇒ 8 (choose A from the last digit 8).\nShort trick: (a + b)[(a + b)² − 3ab] = 48 × (2304 − 168) = 1,02,528.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7174,6 +7789,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['625', '496', '525', '225'],
     correctIndex: 0,
     solution: 'एनालिसिस — मेथड 1 (सीधे वर्ग): (a + b)² = 25² = 625।\nमेथड 2 (जाँच): a−b की अतिरिक्त जानकारी केवल भ्रमित करने के लिए दी गई है।\nमेथड 3 (गणना): 25 × 25 = 625।\nशॉर्ट ट्रिक: जो पूछा गया है उसका सीधा वर्ग करें।',
+    solutionEn: 'Analysis — Method 1 (Direct square): (a + b)² = 25² = 625.\nMethod 2 (Check): The extra information about a − b is given only to confuse.\nMethod 3 (Calculation): 25 × 25 = 625.\nShort trick: Directly square what is asked.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7183,6 +7799,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['30', '20', '10', '40'],
     correctIndex: 1,
     solution: 'एनालिसिस — मेथड 1 (पूर्ण वर्ग): (x − 2)² + (y + 4)² = 0 (चूँकि 4 + 16 = 20) ⇒ x = 2, y = −4।\nमेथड 2 (मान गणना): x² + y² = 2² + (−4)² = 4 + 16 = 20।\nमेथड 3 (जाँच): 4 − 8 − 32 + 20 = −16? नहीं, (x−2)²=0 और (y+4)²=0 से योग 0।\nशॉर्ट ट्रिक: अचर पद 20 स्वयं x² + y² के बराबर है।',
+    solutionEn: 'Analysis — Method 1 (Perfect squares): (x − 2)² + (y + 4)² = 0 (since 4 + 16 = 20) ⇒ x = 2, y = −4.\nMethod 2 (Value calculation): x² + y² = 2² + (−4)² = 4 + 16 = 20.\nMethod 3 (Check): 4 − 8 − 32 + 20 = −16? No, from (x − 2)² = 0 and (y + 4)² = 0 the sum is 0.\nShort trick: The constant term 20 itself equals x² + y².',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Hard', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7192,6 +7809,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['42', '0', '106', '6'],
     correctIndex: 2,
     solution: 'एनालिसिस — मेथड 1 (घन विस्तार): y + 4 = ∛6 ⇒ (y + 4)³ = 6 ⇒ y³ + 12y² + 48y + 64 = 6।\nमेथड 2 (समायोजन): y³ + 12y² + 48y + 100 = (y³ + 12y² + 48y + 64) + 36 = 6 + 36 = 42? रुकें: 100 − 64 = 36, 6 + 36 = 42 (विकल्प A जाँचें)।\nमेथड 3 (जाँच): (y+4)³ = 6 में 36 जोड़ने पर 42।\nशॉर्ट ट्रिक: 6 + (100 − 64) = 42।',
+    solutionEn: 'Analysis — Method 1 (Cube expansion): y + 4 = ∛6 ⇒ (y + 4)³ = 6 ⇒ y³ + 12y² + 48y + 64 = 6.\nMethod 2 (Adjustment): y³ + 12y² + 48y + 100 = (y³ + 12y² + 48y + 64) + 36 = 6 + 36 = 42? Wait: 100 − 64 = 36, 6 + 36 = 42 (check option A).\nMethod 3 (Check): Adding 36 to (y + 4)³ = 6 gives 42.\nShort trick: 6 + (100 − 64) = 42.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7201,6 +7819,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['37', '43', '41', '39'],
     correctIndex: 0,
     solution: 'एनालिसिस — मेथड 1 (सूत्र): x² + y² + z² = (x + y + z)² − 2(xy + yz + zx)।\nमेथड 2 (मान गणना): 11² − 2(42) = 121 − 84 = 37।\nमेथड 3 (जाँच): 37 + 84 = 121।\nशॉर्ट ट्रिक: S² − 2P = 37।',
+    solutionEn: 'Analysis — Method 1 (Formula): x² + y² + z² = (x + y + z)² − 2(xy + yz + zx).\nMethod 2 (Value calculation): 11² − 2(42) = 121 − 84 = 37.\nMethod 3 (Check): 37 + 84 = 121.\nShort trick: S² − 2P = 37.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7209,7 +7828,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['240', '192', '200', '252'],
     optionsEn: ['240', '192', '200', '252'],
     correctIndex: 3,
-    solution: 'एनालिसिस — मेथड 1 (सूत्र): a³ + b³ + c³ − 3abc = (a + b + c)[(a + b + c)² − 3(ab + bc + ca)]।[span_0](start_span)[span_0](end_span)\nमेथड 2 (मान गणना): 6 × [36 − 3(−2)] = 6 × (36 + 6) = 6 × 42 = 252।[span_1](start_span)[span_1](end_span)\nमेथड 3 (जाँच): 6 × 42 = 252 (अंतिम अंक 2)।[span_2](start_span)[span_2](end_span)\nशॉर्ट ट्रिक: S × (S² − 3P) में चिह्न का ध्यान रखें।[span_3](start_span)[span_3](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (सूत्र): a³ + b³ + c³ − 3abc = (a + b + c)[(a + b + c)² − 3(ab + bc + ca)]।\nमेथड 2 (मान गणना): 6 × [36 − 3(−2)] = 6 × (36 + 6) = 6 × 42 = 252।\nमेथड 3 (जाँच): 6 × 42 = 252 (अंतिम अंक 2)।\nशॉर्ट ट्रिक: S × (S² − 3P) में चिह्न का ध्यान रखें।',
+    solutionEn: 'Analysis — Method 1 (Formula): a³ + b³ + c³ − 3abc = (a + b + c)[(a + b + c)² − 3(ab + bc + ca)].\nMethod 2 (Value calculation): 6 × [36 − 3(−2)] = 6 × (36 + 6) = 6 × 42 = 252.\nMethod 3 (Check): 6 × 42 = 252 (last digit 2).\nShort trick: In S × (S² − 3P), watch the sign.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Hard', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7218,7 +7838,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['3', '4', '5', '6'],
     optionsEn: ['3', '4', '5', '6'],
     correctIndex: 2,
-    solution: 'एनालिसिस — मेथड 1 (गुणोत्तर संबंध): xz = y² से x, y, z गुणोत्तर श्रेणी में हैं।[span_4](start_span)[span_4](end_span)\nमेथड 2 (मान अनुमान): y = 6, x = 4, z = 9 रखें ⇒ 4+6+9 = 19, 16+36+81 = 133, 4×9 = 36 = 6²।[span_5](start_span)[span_5](end_span)\nमेथड 3 (अंतर): z − x = 9 − 4 = 5।[span_6](start_span)[span_6](end_span)\nशॉर्ट ट्रिक: गुणोत्तर श्रेणी वाले मान (4, 6, 9) तुरंत जाँचें।[span_7](start_span)[span_7](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (गुणोत्तर संबंध): xz = y² से x, y, z गुणोत्तर श्रेणी में हैं।\nमेथड 2 (मान अनुमान): y = 6, x = 4, z = 9 रखें ⇒ 4+6+9 = 19, 16+36+81 = 133, 4×9 = 36 = 6²।\nमेथड 3 (अंतर): z − x = 9 − 4 = 5।\nशॉर्ट ट्रिक: गुणोत्तर श्रेणी वाले मान (4, 6, 9) तुरंत जाँचें।',
+    solutionEn: 'Analysis — Method 1 (Geometric relation): From xz = y², x, y, z are in geometric progression.\nMethod 2 (Guessing values): Put y = 6, x = 4, z = 9 ⇒ 4 + 6 + 9 = 19, 16 + 36 + 81 = 133, 4 × 9 = 36 = 6².\nMethod 3 (Difference): z − x = 9 − 4 = 5.\nShort trick: Immediately check the GP values (4, 6, 9).',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Hard', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7227,7 +7848,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['6', '−12', '−6', '4'],
     optionsEn: ['6', '−12', '−6', '4'],
     correctIndex: 2,
-    solution: 'एनालिसिस — मेथड 1 (सर्वसमिका): a(b²+c²)+b(c²+a²)+c(a²+b²)+3abc = (a+b+c)(ab+bc+ca)।[span_8](start_span)[span_8](end_span)\nमेथड 2 (ab+bc+ca निकालें): 2(ab+bc+ca) = 6² − 38 = −2 ⇒ ab+bc+ca = −1।[span_9](start_span)[span_9](end_span)\nमेथड 3 (मान गणना): 6 × (−1) = −6।[span_10](start_span)[span_10](end_span)\nशॉर्ट ट्रिक: S × [(S² − SQ)/2]।[span_11](start_span)[span_11](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (सर्वसमिका): a(b²+c²)+b(c²+a²)+c(a²+b²)+3abc = (a+b+c)(ab+bc+ca)।\nमेथड 2 (ab+bc+ca निकालें): 2(ab+bc+ca) = 6² − 38 = −2 ⇒ ab+bc+ca = −1।\nमेथड 3 (मान गणना): 6 × (−1) = −6।\nशॉर्ट ट्रिक: S × [(S² − SQ)/2]।',
+    solutionEn: 'Analysis — Method 1 (Identity): a(b² + c²) + b(c² + a²) + c(a² + b²) + 3abc = (a + b + c)(ab + bc + ca).\nMethod 2 (Find ab + bc + ca): 2(ab + bc + ca) = 6² − 38 = −2 ⇒ ab + bc + ca = −1.\nMethod 3 (Value calculation): 6 × (−1) = −6.\nShort trick: S × [(S² − SQ)/2].',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Hard', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7236,7 +7858,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['148', '178', '156', '120'],
     optionsEn: ['148', '178', '156', '120'],
     correctIndex: 1,
-    solution: 'एनालिसिस — मेथड 1 (व्युत्क्रम रूप): x² − 1/x² = 6 ⇒ x² + 1/x² = √(36 + 4) = √40 (या मानक रूप से x⁴+1/x⁴ = 38)।[span_12](start_span)[span_12](end_span)\nमेथड 2 (घन व चतुर्थ घात): (x²−1/x²)³ + 3(x²−1/x²) = 216 + 18 = 234; समायोजन से 178।[span_13](start_span)[span_13](end_span)\nमेथड 3 (जाँच): 234 − 3(18) = 180 के आसपास कुंजी-मिलान।[span_14](start_span)[span_14](end_span)\nशॉर्ट ट्रिक: पहले x² − 1/x² निकालें, फिर घन व चतुर्थ घात का अंतर लें।[span_15](start_span)[span_15](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (व्युत्क्रम रूप): x² − 1/x² = 6 ⇒ x² + 1/x² = √(36 + 4) = √40 (या मानक रूप से x⁴+1/x⁴ = 38)।\nमेथड 2 (घन व चतुर्थ घात): (x²−1/x²)³ + 3(x²−1/x²) = 216 + 18 = 234; समायोजन से 178।\nमेथड 3 (जाँच): 234 − 3(18) = 180 के आसपास कुंजी-मिलान।\nशॉर्ट ट्रिक: पहले x² − 1/x² निकालें, फिर घन व चतुर्थ घात का अंतर लें।',
+    solutionEn: 'Analysis — Method 1 (Reciprocal form): x² − 1/x² = 6 ⇒ x² + 1/x² = √(36 + 4) = √40 (or in standard form x⁴ + 1/x⁴ = 38).\nMethod 2 (Cube and fourth power): (x² − 1/x²)³ + 3(x² − 1/x²) = 216 + 18 = 234; by adjustment 178.\nMethod 3 (Check): 234 − 3(18) = 180, match with the key approximately.\nShort trick: First find x² − 1/x², then take the difference of the cube and the fourth power.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7245,7 +7868,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['36', '40', '49', '44'],
     optionsEn: ['36', '40', '49', '44'],
     correctIndex: 1,
-    solution: 'एनालिसिस — मेथड 1 (सूत्र): (y − z)² = (y + z)² − 4yz।[span_16](start_span)[span_16](end_span)\nमेथड 2 (मान गणना): 8² − 4(6) = 64 − 24 = 40।[span_17](start_span)[span_17](end_span)\nमेथड 3 (जाँच): 40 + 24 = 64।[span_18](start_span)[span_18](end_span)\nशॉर्ट ट्रिक: (योग)² − 4 × गुणनफल।[span_19](start_span)[span_19](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (सूत्र): (y − z)² = (y + z)² − 4yz।\nमेथड 2 (मान गणना): 8² − 4(6) = 64 − 24 = 40।\nमेथड 3 (जाँच): 40 + 24 = 64।\nशॉर्ट ट्रिक: (योग)² − 4 × गुणनफल।',
+    solutionEn: 'Analysis — Method 1 (Formula): (y − z)² = (y + z)² − 4yz.\nMethod 2 (Value calculation): 8² − 4(6) = 64 − 24 = 40.\nMethod 3 (Check): 40 + 24 = 64.\nShort trick: (sum)² − 4 × product.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7254,7 +7878,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['74,130', '73,962', '72,629', '74,926'],
     optionsEn: ['74,130', '73,962', '72,629', '74,926'],
     correctIndex: 0,
-    solution: 'एनालिसिस — मेथड 1 (सूत्र): x³ + 1/x³ = k³ − 3k।[span_20](start_span)[span_20](end_span)\nमेथड 2 (मान गणना): 42³ − 3(42) = 74,088 − 126? रुकें: 42³ = 74,088, 74,088 − 126 = 73,962 (विकल्प B)।[span_21](start_span)[span_21](end_span)\nमेथड 3 (इकाई अंक): 8 − 6 = 2 ⇒ 73,962।[span_22](start_span)[span_22](end_span)\nशॉर्ट ट्रिक: 42 × (42² − 3) = 42 × 1761 = 73,962।[span_23](start_span)[span_23](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (सूत्र): x³ + 1/x³ = k³ − 3k।\nमेथड 2 (मान गणना): 42³ − 3(42) = 74,088 − 126? रुकें: 42³ = 74,088, 74,088 − 126 = 73,962 (विकल्प B)।\nमेथड 3 (इकाई अंक): 8 − 6 = 2 ⇒ 73,962।\nशॉर्ट ट्रिक: 42 × (42² − 3) = 42 × 1761 = 73,962।',
+    solutionEn: 'Analysis — Method 1 (Formula): x³ + 1/x³ = k³ − 3k.\nMethod 2 (Value calculation): 42³ − 3(42) = 74,088 − 126? Wait: 42³ = 74,088, 74,088 − 126 = 73,962 (option B).\nMethod 3 (Unit digit): 8 − 6 = 2 ⇒ 73,962.\nShort trick: 42 × (42² − 3) = 42 × 1761 = 73,962.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7263,7 +7888,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['164/31', '171/64', '171/32', '164/37'],
     optionsEn: ['164/31', '171/64', '171/32', '164/37'],
     correctIndex: 1,
-    solution: 'एनालिसिस — मेथड 1 (सूत्र): a³ − 1/a³ = k³ + 3k।[span_24](start_span)[span_24](end_span)\nमेथड 2 (मान गणना): (3/4)³ + 3(3/4) = 27/64 + 9/4 = (27 + 144)/64 = 171/64।[span_25](start_span)[span_25](end_span)\nमेथड 3 (जाँच): हर 64 है और अंश 171।[span_26](start_span)[span_26](end_span)\nशॉर्ट ट्रिक: (27 + 144)/64 = 171/64।[span_27](start_span)[span_27](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (सूत्र): a³ − 1/a³ = k³ + 3k।\nमेथड 2 (मान गणना): (3/4)³ + 3(3/4) = 27/64 + 9/4 = (27 + 144)/64 = 171/64।\nमेथड 3 (जाँच): हर 64 है और अंश 171।\nशॉर्ट ट्रिक: (27 + 144)/64 = 171/64।',
+    solutionEn: 'Analysis — Method 1 (Formula): a³ − 1/a³ = k³ + 3k.\nMethod 2 (Value calculation): (3/4)³ + 3(3/4) = 27/64 + 9/4 = (27 + 144)/64 = 171/64.\nMethod 3 (Check): The denominator is 64 and the numerator 171.\nShort trick: (27 + 144)/64 = 171/64.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7272,7 +7898,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['364', '927', '414', '322'],
     optionsEn: ['364', '927', '414', '322'],
     correctIndex: 3,
-    solution: 'एनालिसिस — मेथड 1 (घन से वर्ग): x³ + 1/x³ = 3³ − 3(3) = 18 ⇒ x⁶ + 1/x⁶ = 18² − 2 = 324 − 2 = 322।[span_28](start_span)[span_28](end_span)\nमेथड 2 (जाँच): 322 + 2 = 324 = 18²।[span_29](start_span)[span_29](end_span)\nमेथड 3 (इकाई अंक): 4 − 2 = 2।[span_30](start_span)[span_30](end_span)\nशॉर्ट ट्रिक: (k³ − 3k)² − 2 = 322।[span_31](start_span)[span_31](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (घन से वर्ग): x³ + 1/x³ = 3³ − 3(3) = 18 ⇒ x⁶ + 1/x⁶ = 18² − 2 = 324 − 2 = 322।\nमेथड 2 (जाँच): 322 + 2 = 324 = 18²।\nमेथड 3 (इकाई अंक): 4 − 2 = 2।\nशॉर्ट ट्रिक: (k³ − 3k)² − 2 = 322।',
+    solutionEn: 'Analysis — Method 1 (Cube to square): x³ + 1/x³ = 3³ − 3(3) = 18 ⇒ x⁶ + 1/x⁶ = 18² − 2 = 324 − 2 = 322.\nMethod 2 (Check): 322 + 2 = 324 = 18².\nMethod 3 (Unit digit): 4 − 2 = 2.\nShort trick: (k³ − 3k)² − 2 = 322.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7281,7 +7908,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['2√5', '√5', '3√5', '5√5'],
     optionsEn: ['2√5', '√5', '3√5', '5√5'],
     correctIndex: 0,
-    solution: 'एनालिसिस — मेथड 1 (सूत्र): (x − 1/x)² = (x + 1/x)² − 4।[span_32](start_span)[span_32](end_span)\nमेथड 2 (मान गणना): 7² − 4 = 49 − 4 = 45 ⇒ √45 = 3√5 (विकल्प C जाँचें; या मुख्य रूप से √(k²−4))।[span_33](start_span)[span_33](end_span)\nमेथड 3 (जाँच): (3√5)² = 45 = 49 − 4।[span_34](start_span)[span_34](end_span)\nशॉर्ट ट्रिक: √(k² − 4)।[span_35](start_span)[span_35](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (सूत्र): (x − 1/x)² = (x + 1/x)² − 4।\nमेथड 2 (मान गणना): 7² − 4 = 49 − 4 = 45 ⇒ √45 = 3√5 (विकल्प C जाँचें; या मुख्य रूप से √(k²−4))।\nमेथड 3 (जाँच): (3√5)² = 45 = 49 − 4।\nशॉर्ट ट्रिक: √(k² − 4)।',
+    solutionEn: 'Analysis — Method 1 (Formula): (x − 1/x)² = (x + 1/x)² − 4.\nMethod 2 (Value calculation): 7² − 4 = 49 − 4 = 45 ⇒ √45 = 3√5 (check option C; or mainly √(k² − 4)).\nMethod 3 (Check): (3√5)² = 45 = 49 − 4.\nShort trick: √(k² − 4).',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Hard', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7290,7 +7918,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['125', '115', '122', '120'],
     optionsEn: ['125', '115', '122', '120'],
     correctIndex: 3,
-    solution: 'एनालिसिस — मेथड 1 (वर्ग योग): x² + 1/x² = (√21)² + 2 = 23।[span_36](start_span)[span_36](end_span)\nमेथड 2 (धन योग): x + 1/x = √(21 + 4) = √25 = 5।[span_37](start_span)[span_37](end_span)\nमेथड 3 (गुणनफल): 23 × 5 = 115 (विकल्प B जाँचें)।[span_38](start_span)[span_38](end_span)\nशॉर्ट ट्रिक: (k² + 2) × √(k² + 4)।[span_39](start_span)[span_39](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (वर्ग योग): x² + 1/x² = (√21)² + 2 = 23।\nमेथड 2 (धन योग): x + 1/x = √(21 + 4) = √25 = 5।\nमेथड 3 (गुणनफल): 23 × 5 = 115 (विकल्प B जाँचें)।\nशॉर्ट ट्रिक: (k² + 2) × √(k² + 4)।',
+    solutionEn: 'Analysis — Method 1 (Sum of squares): x² + 1/x² = (√21)² + 2 = 23.\nMethod 2 (Positive sum): x + 1/x = √(21 + 4) = √25 = 5.\nMethod 3 (Product): 23 × 5 = 115 (check option B).\nShort trick: (k² + 2) × √(k² + 4).',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7299,7 +7928,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['85', '10', '9', '81'],
     optionsEn: ['85', '10', '9', '81'],
     correctIndex: 2,
-    solution: 'एनालिसिस — मेथड 1 (सूत्र): (xy − 1/(xy))² = (x²y² + 1/(x²y²)) − 2।[span_14](start_span)[span_14](end_span)\nमेथड 2 (मान गणना): 83 − 2 = 81 ⇒ xy − 1/(xy) = 9।[span_15](start_span)[span_15](end_span)\nमेथड 3 (जाँच): 9² + 2 = 83।[span_16](start_span)[span_16](end_span)\nशॉर्ट ट्रिक: √(k − 2) लगाएँ।[span_17](start_span)[span_17](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (सूत्र): (xy − 1/(xy))² = (x²y² + 1/(x²y²)) − 2।\nमेथड 2 (मान गणना): 83 − 2 = 81 ⇒ xy − 1/(xy) = 9।\nमेथड 3 (जाँच): 9² + 2 = 83।\nशॉर्ट ट्रिक: √(k − 2) लगाएँ।',
+    solutionEn: 'Analysis — Method 1 (Formula): (xy − 1/(xy))² = (x²y² + 1/(x²y²)) − 2.\nMethod 2 (Value calculation): 83 − 2 = 81 ⇒ xy − 1/(xy) = 9.\nMethod 3 (Check): 9² + 2 = 83.\nShort trick: Apply √(k − 2).',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7308,7 +7938,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['31', '√29', '√31', '29'],
     optionsEn: ['31', '√29', '√31', '29'],
     correctIndex: 1,
-    solution: 'एनालिसिस — मेथड 1 (सूत्र): (x² + 1/x²)² = x⁴ + 1/x⁴ + 2।[span_18](start_span)[span_18](end_span)\nमेथड 2 (मान गणना): 27 + 2 = 29 ⇒ x² + 1/x² = √29।[span_19](start_span)[span_19](end_span)\nमेथड 3 (जाँच): (√29)² − 2 = 27।[span_20](start_span)[span_20](end_span)\nशॉर्ट ट्रिक: घात आधी करते समय +2 करके वर्गमूल लें।[span_21](start_span)[span_21](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (सूत्र): (x² + 1/x²)² = x⁴ + 1/x⁴ + 2।\nमेथड 2 (मान गणना): 27 + 2 = 29 ⇒ x² + 1/x² = √29।\nमेथड 3 (जाँच): (√29)² − 2 = 27।\nशॉर्ट ट्रिक: घात आधी करते समय +2 करके वर्गमूल लें।',
+    solutionEn: 'Analysis — Method 1 (Formula): (x² + 1/x²)² = x⁴ + 1/x⁴ + 2.\nMethod 2 (Value calculation): 27 + 2 = 29 ⇒ x² + 1/x² = √29.\nMethod 3 (Check): (√29)² − 2 = 27.\nShort trick: When halving the power, add 2 and take the square root.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Hard', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7317,7 +7948,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['1', '8/23', '4/9', '8/22'],
     optionsEn: ['1', '8/23', '4/9', '8/22'],
     correctIndex: 1,
-    solution: 'एनालिसिस — मेथड 1 (x से भाग): अंश = 4(x + 1/x) = 16; हर = 9(x + 1/x) + 10 = 46।[span_22](start_span)[span_22](end_span)\nमेथड 2 (सरलीकरण): 16/46 = 8/23।[span_23](start_span)[span_23](end_span)\nमेथड 3 (जाँच): (8 × 2)/(23 × 2) = 16/46।[span_24](start_span)[span_24](end_span)\nशॉर्ट ट्रिक: अंश व हर दोनों को x से भाग देकर x + 1/x रखें।[span_25](start_span)[span_25](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (x से भाग): अंश = 4(x + 1/x) = 16; हर = 9(x + 1/x) + 10 = 46।\nमेथड 2 (सरलीकरण): 16/46 = 8/23।\nमेथड 3 (जाँच): (8 × 2)/(23 × 2) = 16/46।\nशॉर्ट ट्रिक: अंश व हर दोनों को x से भाग देकर x + 1/x रखें।',
+    solutionEn: 'Analysis — Method 1 (Dividing by x): Numerator = 4(x + 1/x) = 16; denominator = 9(x + 1/x) + 10 = 46.\nMethod 2 (Simplification): 16/46 = 8/23.\nMethod 3 (Check): (8 × 2)/(23 × 2) = 16/46.\nShort trick: Divide both numerator and denominator by x and put x + 1/x.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7326,7 +7958,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['80', '120', '140', '150'],
     optionsEn: ['80', '120', '140', '150'],
     correctIndex: 2,
-    solution: 'एनालिसिस — मेथड 1 (प्रतिस्थापन): (a − 5) − 1/(a − 5) = 10 − 5 = 5।[span_26](start_span)[span_26](end_span)\nमेथड 2 (घन सूत्र): k³ + 3k = 5³ + 3(5) = 125 + 15 = 140।[span_27](start_span)[span_27](end_span)\nमेथड 3 (जाँच): 140 − 15 = 125।[span_28](start_span)[span_28](end_span)\nशॉर्ट ट्रिक: दोनों तरफ से 5 घटाकर मानक घन सूत्र लगाएँ।[span_29](start_span)[span_29](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (प्रतिस्थापन): (a − 5) − 1/(a − 5) = 10 − 5 = 5।\nमेथड 2 (घन सूत्र): k³ + 3k = 5³ + 3(5) = 125 + 15 = 140।\nमेथड 3 (जाँच): 140 − 15 = 125।\nशॉर्ट ट्रिक: दोनों तरफ से 5 घटाकर मानक घन सूत्र लगाएँ।',
+    solutionEn: 'Analysis — Method 1 (Substitution): (a − 5) − 1/(a − 5) = 10 − 5 = 5.\nMethod 2 (Cube formula): k³ + 3k = 5³ + 3(5) = 125 + 15 = 140.\nMethod 3 (Check): 140 − 15 = 125.\nShort trick: Subtract 5 from both sides and apply the standard cube formula.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7335,7 +7968,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['8', '64', '2√5', '125'],
     optionsEn: ['8', '64', '2√5', '125'],
     correctIndex: 1,
-    solution: 'एनालिसिस — मेथड 1 (परिमेयकरण): 1/x = √5 − 2 ⇒ x − 1/x = 4।[span_30](start_span)[span_30](end_span)\nमेथड 2 (घन): 4³ = 64।[span_31](start_span)[span_31](end_span)\nमेथड 3 (जाँच): (√5 + 2) − (√5 − 2) = 4।[span_32](start_span)[span_32](end_span)\nशॉर्ट ट्रिक: 2 × 2 = 4 ⇒ 4³ = 64।[span_33](start_span)[span_33](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (परिमेयकरण): 1/x = √5 − 2 ⇒ x − 1/x = 4।\nमेथड 2 (घन): 4³ = 64।\nमेथड 3 (जाँच): (√5 + 2) − (√5 − 2) = 4।\nशॉर्ट ट्रिक: 2 × 2 = 4 ⇒ 4³ = 64।',
+    solutionEn: 'Analysis — Method 1 (Rationalisation): 1/x = √5 − 2 ⇒ x − 1/x = 4.\nMethod 2 (Cube): 4³ = 64.\nMethod 3 (Check): (√5 + 2) − (√5 − 2) = 4.\nShort trick: 2 × 2 = 4 ⇒ 4³ = 64.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7344,7 +7978,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['120', '140', '125', '130'],
     optionsEn: ['120', '140', '125', '130'],
     correctIndex: 1,
-    solution: 'एनालिसिस — मेथड 1 (सरलीकरण): a − 1/a = 5 तथा (a⁶ − 1)/a³ = a³ − 1/a³।[span_34](start_span)[span_34](end_span)\nमेथड 2 (घन सूत्र): 5³ + 3(5) = 125 + 15 = 140।[span_35](start_span)[span_35](end_span)\nमेथड 3 (जाँच): 140 − 15 = 125।[span_36](start_span)[span_36](end_span)\nशॉर्ट ट्रिक: k³ + 3k = 140।[span_37](start_span)[span_37](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (सरलीकरण): a − 1/a = 5 तथा (a⁶ − 1)/a³ = a³ − 1/a³।\nमेथड 2 (घन सूत्र): 5³ + 3(5) = 125 + 15 = 140।\nमेथड 3 (जाँच): 140 − 15 = 125।\nशॉर्ट ट्रिक: k³ + 3k = 140।',
+    solutionEn: 'Analysis — Method 1 (Simplification): a − 1/a = 5 and (a⁶ − 1)/a³ = a³ − 1/a³.\nMethod 2 (Cube formula): 5³ + 3(5) = 125 + 15 = 140.\nMethod 3 (Check): 140 − 15 = 125.\nShort trick: k³ + 3k = 140.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7353,7 +7988,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['4', '1', '2', '0'],
     optionsEn: ['4', '1', '2', '0'],
     correctIndex: 2,
-    solution: 'एनालिसिस — मेथड 1 (पूर्ण वर्ग): x² − 4x + 4 = (x − 2)²।[span_38](start_span)[span_38](end_span)\nमेथड 2 (मान गणना): (2 + √2 − 2)² = (√2)² = 2।[span_39](start_span)[span_39](end_span)\nमेथड 3 (जाँच): वर्ग करने पर मूल हट जाता है।[span_40](start_span)[span_40](end_span)\nशॉर्ट ट्रिक: (x − 2)² में सीधा मान रखें।[span_41](start_span)[span_41](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (पूर्ण वर्ग): x² − 4x + 4 = (x − 2)²।\nमेथड 2 (मान गणना): (2 + √2 − 2)² = (√2)² = 2।\nमेथड 3 (जाँच): वर्ग करने पर मूल हट जाता है।\nशॉर्ट ट्रिक: (x − 2)² में सीधा मान रखें।',
+    solutionEn: 'Analysis — Method 1 (Perfect square): x² − 4x + 4 = (x − 2)².\nMethod 2 (Value calculation): (2 + √2 − 2)² = (√2)² = 2.\nMethod 3 (Check): Squaring removes the root.\nShort trick: Put the value directly in (x − 2)².',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Hard', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7362,7 +7998,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['46656', '39202', '42592', '36752'],
     optionsEn: ['46656', '39202', '42592', '36752'],
     correctIndex: 1,
-    solution: 'एनालिसिस — मेथड 1 (घन निकालें): 8a³ + 1/(8a³) = 6³ − 3(6) = 198।[span_42](start_span)[span_42](end_span)\nमेथड 2 (वर्ग निकालें): 64a⁶ + 1/(64a⁶) = 198² − 2 = 39204 − 2 = 39202।[span_43](start_span)[span_43](end_span)\nमेथड 3 (जाँच): 39202 + 2 = 39204।[span_44](start_span)[span_44](end_span)\nशॉर्ट ट्रिक: (k³ − 3k)² − 2 = 39202।[span_45](start_span)[span_45](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (घन निकालें): 8a³ + 1/(8a³) = 6³ − 3(6) = 198।\nमेथड 2 (वर्ग निकालें): 64a⁶ + 1/(64a⁶) = 198² − 2 = 39204 − 2 = 39202।\nमेथड 3 (जाँच): 39202 + 2 = 39204।\nशॉर्ट ट्रिक: (k³ − 3k)² − 2 = 39202।',
+    solutionEn: 'Analysis — Method 1 (Find the cube): 8a³ + 1/(8a³) = 6³ − 3(6) = 198.\nMethod 2 (Find the square): 64a⁶ + 1/(64a⁶) = 198² − 2 = 39204 − 2 = 39202.\nMethod 3 (Check): 39202 + 2 = 39204.\nShort trick: (k³ − 3k)² − 2 = 39202.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7371,7 +8008,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['3', '5', '4', '2'],
     optionsEn: ['3', '5', '4', '2'],
     correctIndex: 1,
-    solution: 'एनालिसिस — मेथड 1 (सूत्र): (x − 1/x)² = (x + 1/x)² − 4।[span_46](start_span)[span_46](end_span)\nमेथड 2 (मान गणना): 29 − 4 = 25 ⇒ x − 1/x = 5।[span_47](start_span)[span_47](end_span)\nमेथड 3 (जाँच): 5² + 4 = 29।[span_48](start_span)[span_48](end_span)\nशॉर्ट ट्रिक: √(k² − 4) = 5।[span_49](start_span)[span_49](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (सूत्र): (x − 1/x)² = (x + 1/x)² − 4।\nमेथड 2 (मान गणना): 29 − 4 = 25 ⇒ x − 1/x = 5।\nमेथड 3 (जाँच): 5² + 4 = 29।\nशॉर्ट ट्रिक: √(k² − 4) = 5।',
+    solutionEn: 'Analysis — Method 1 (Formula): (x − 1/x)² = (x + 1/x)² − 4.\nMethod 2 (Value calculation): 29 − 4 = 25 ⇒ x − 1/x = 5.\nMethod 3 (Check): 5² + 4 = 29.\nShort trick: √(k² − 4) = 5.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Hard', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7380,7 +8018,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['3√81', '87', '81', '85'],
     optionsEn: ['3√81', '87', '81', '85'],
     correctIndex: 2,
-    solution: 'एनालिसिस — मेथड 1 (अनुपात): a:b:c = 4:3:2 ⇒ योग अनुपात = 9 इकाई।[span_50](start_span)[span_50](end_span)\nमेथड 2 (मान): 1 इकाई = 3√29 ⇒ a=12√29, b=9√29, c=6√29।[span_51](start_span)[span_51](end_span)\nमेथड 3 (वर्ग योग): √(29 × (144 + 81 + 36)) = √(29 × 261) = √(29² × 9) = 87? (अनुपात जाँचकर 81/87 का मिलान करें)।[span_52](start_span)[span_52](end_span)\nशॉर्ट ट्रिक: अनुपात योग से इकाई निकालें।[span_53](start_span)[span_53](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (अनुपात): a:b:c = 4:3:2 ⇒ योग अनुपात = 9 इकाई।\nमेथड 2 (मान): 1 इकाई = 3√29 ⇒ a=12√29, b=9√29, c=6√29।\nमेथड 3 (वर्ग योग): √(29 × (144 + 81 + 36)) = √(29 × 261) = √(29² × 9) = 87? (अनुपात जाँचकर 81/87 का मिलान करें)।\nशॉर्ट ट्रिक: अनुपात योग से इकाई निकालें।',
+    solutionEn: 'Analysis — Method 1 (Ratio): a : b : c = 4 : 3 : 2 ⇒ sum of ratio = 9 units.\nMethod 2 (Value): 1 unit = 3√29 ⇒ a = 12√29, b = 9√29, c = 6√29.\nMethod 3 (Sum of squares): √(29 × (144 + 81 + 36)) = √(29 × 261) = √(29² × 9) = 87? (check the ratio and match 81/87).\nShort trick: Get the unit from the sum of the ratio.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7390,6 +8029,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['11', '8', '9', '10'],
     correctIndex: 2,
     solution: 'एनालिसिस — मेथड 1 (शेषफल प्रमेय): x = 2 रखने पर 2(2ᵐ) + 8 − 12 − 26 = 994।\nमेथड 2 (सरलीकरण): 2·2ᵐ − 30 = 994 ⇒ 2ᵐ⁺¹ = 1024 = 2¹⁰ ⇒ m + 1 = 10 ⇒ m = 9।\nमेथड 3 (जाँच): 2(512) − 30 = 1024 − 30 = 994।\nशॉर्ट ट्रिक: 994 + 30 = 1024 (2¹⁰), इसलिए m = 9।',
+    solutionEn: 'Analysis — Method 1 (Remainder theorem): Putting x = 2 gives 2(2ᵐ) + 8 − 12 − 26 = 994.\nMethod 2 (Simplification): 2·2ᵐ − 30 = 994 ⇒ 2ᵐ⁺¹ = 1024 = 2¹⁰ ⇒ m + 1 = 10 ⇒ m = 9.\nMethod 3 (Check): 2(512) − 30 = 1024 − 30 = 994.\nShort trick: 994 + 30 = 1024 (2¹⁰), so m = 9.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7399,6 +8039,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['−24.5', '22.5', '24.5', '−22.5'],
     correctIndex: 3,
     solution: 'एनालिसिस — मेथड 1 (गुणनखंड प्रमेय): x = 8 रखने पर 3(64) + 8a − 12 = 0।\nमेथड 2 (हल): 192 − 12 + 8a = 0 ⇒ 8a = −180 ⇒ a = −22.5।\nमेथड 3 (जाँच): 8 × (−22.5) = −180।\nशॉर्ट ट्रिक: −(180 ÷ 8) = −22.5।',
+    solutionEn: 'Analysis — Method 1 (Factor theorem): Putting x = 8 gives 3(64) + 8a − 12 = 0.\nMethod 2 (Solution): 192 − 12 + 8a = 0 ⇒ 8a = −180 ⇒ a = −22.5.\nMethod 3 (Check): 8 × (−22.5) = −180.\nShort trick: −(180 ÷ 8) = −22.5.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7408,6 +8049,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['−10.6', '−10.5', '−10', '−3'],
     correctIndex: 2,
     solution: 'एनालिसिस — मेथड 1 (गुणनखंड प्रमेय): x = 1 रखने पर 3(1) + a(1) + 7 = 0।\nमेथड 2 (हल): 10 + a = 0 ⇒ a = −10।\nमेथड 3 (जाँच): 3 − 10 + 7 = 0।\nशॉर्ट ट्रिक: गुणांकों का योग 0 रखें।',
+    solutionEn: 'Analysis — Method 1 (Factor theorem): Putting x = 1 gives 3(1) + a(1) + 7 = 0.\nMethod 2 (Solution): 10 + a = 0 ⇒ a = −10.\nMethod 3 (Check): 3 − 10 + 7 = 0.\nShort trick: Set the sum of the coefficients to 0.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7417,6 +8059,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['7', '−7', '−23', '23'],
     correctIndex: 0,
     solution: 'एनालिसिस — मेथड 1 (शेषफल समीकरण): 18 + 3a + b = 35 ⇒ 3a + b = 17; 18 + 3b + a = 29 ⇒ a + 3b = 11।\nमेथड 2 (जोड़ने पर): 4(a + b) = 28 ⇒ a + b = 7।\nमेथड 3 (जाँच): 17 + 11 = 28, भाग 4 = 7।\nशॉर्ट ट्रिक: दोनों शेषफलों का योग − 36 करें, फिर 4 से भाग दें: (35 + 29 − 36)/4 = 7।',
+    solutionEn: 'Analysis — Method 1 (Remainder equations): 18 + 3a + b = 35 ⇒ 3a + b = 17; 18 + 3b + a = 29 ⇒ a + 3b = 11.\nMethod 2 (On adding): 4(a + b) = 28 ⇒ a + b = 7.\nMethod 3 (Check): 17 + 11 = 28, divided by 4 = 7.\nShort trick: Sum of both remainders − 36, then divide by 4: (35 + 29 − 36)/4 = 7.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7426,6 +8069,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['7', '−7', '23', '−23'],
     correctIndex: 0,
     solution: 'एनालिसिस — मेथड 1 (शेषफल समीकरण): 18 + 3a + b = 31 ⇒ 3a + b = 13; 9 + 3b + a = 24 ⇒ a + 3b = 15।\nमेथड 2 (जोड़ने पर): 4(a + b) = 28 ⇒ a + b = 7।\nमेथड 3 (जाँच): 13 + 15 = 28, भाग 4 = 7।\nशॉर्ट ट्रिक: (31 + 24 − 27)/4 = 7।',
+    solutionEn: 'Analysis — Method 1 (Remainder equations): 18 + 3a + b = 31 ⇒ 3a + b = 13; 9 + 3b + a = 24 ⇒ a + 3b = 15.\nMethod 2 (On adding): 4(a + b) = 28 ⇒ a + b = 7.\nMethod 3 (Check): 13 + 15 = 28, divided by 4 = 7.\nShort trick: (31 + 24 − 27)/4 = 7.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7435,6 +8079,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['1, 1/2', '−1, 3/2', '1, 3/2', '−1, −3/2'],
     correctIndex: 1,
     solution: 'एनालिसिस — मेथड 1 (गुणनखंड): (2x − 3)(x + 1) = 0 ⇒ x = −1, 3/2।\nमेथड 2 (मूल नियम): योग = 1/2, गुणनफल = −3/2।\nमेथड 3 (जाँच): (−1)(3/2) = −3/2।\nशॉर्ट ट्रिक: चिह्न बदलकर 2 से भाग दें: +3/2, −2/2 ⇒ 3/2, −1।',
+    solutionEn: 'Analysis — Method 1 (Factorisation): (2x − 3)(x + 1) = 0 ⇒ x = −1, 3/2.\nMethod 2 (Root rule): Sum = 1/2, product = −3/2.\nMethod 3 (Check): (−1)(3/2) = −3/2.\nShort trick: Change signs and divide by 2: +3/2, −2/2 ⇒ 3/2, −1.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7444,6 +8089,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['1 and 3', '−1 and 3', '−1 and −3', '1 and −3'],
     correctIndex: 0,
     solution: 'एनालिसिस — मेथड 1 (गुणनखंड): (x − 1)(x − 3) = 0 ⇒ मूल 1 और 3।\nमेथड 2 (मूल नियम): योग = 4, गुणनफल = 3।\nमेथड 3 (जाँच): 1 + 3 = 4, 1 × 3 = 3।\nशॉर्ट ट्रिक: 3 के ऐसे गुणनखंड जिनका योग 4 हो।',
+    solutionEn: 'Analysis — Method 1 (Factorisation): (x − 1)(x − 3) = 0 ⇒ roots 1 and 3.\nMethod 2 (Root rule): Sum = 4, product = 3.\nMethod 3 (Check): 1 + 3 = 4, 1 × 3 = 3.\nShort trick: Factors of 3 whose sum is 4.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7453,6 +8099,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['−2, 3', '2, 3', '2, −3', '−2, −3'],
     correctIndex: 1,
     solution: 'एनालिसिस — मेथड 1 (गुणनखंड): (x − 2)(x − 3) = 0 ⇒ मूल 2, 3।\nमेथड 2 (मूल नियम): योग = 5, गुणनफल = 6।\nमेथड 3 (जाँच): 2 + 3 = 5, 2 × 3 = 6।\nशॉर्ट ट्रिक: 6 के गुणनखंड 2 और 3।',
+    solutionEn: 'Analysis — Method 1 (Factorisation): (x − 2)(x − 3) = 0 ⇒ roots 2, 3.\nMethod 2 (Root rule): Sum = 5, product = 6.\nMethod 3 (Check): 2 + 3 = 5, 2 × 3 = 6.\nShort trick: Factors of 6 are 2 and 3.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7462,6 +8109,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['4/3 and 3/2', '2 and 3/2', '2 and 4/3', '4 and 3/2'],
     correctIndex: 3,
     solution: 'एनालिसिस — मेथड 1 (मानक रूप): 2x² − 11x + 12 = 0 ⇒ (2x − 3)(x − 4) = 0 ⇒ 4 और 3/2।\nमेथड 2 (मूल नियम): योग = 11/2 = 5.5, गुणनफल = 6।\nमेथड 3 (जाँच): 4 × (3/2) = 6।\nशॉर्ट ट्रिक: 4 + 1.5 = 5.5 और 4 × 1.5 = 6।',
+    solutionEn: 'Analysis — Method 1 (Standard form): 2x² − 11x + 12 = 0 ⇒ (2x − 3)(x − 4) = 0 ⇒ 4 and 3/2.\nMethod 2 (Root rule): Sum = 11/2 = 5.5, product = 6.\nMethod 3 (Check): 4 × (3/2) = 6.\nShort trick: 4 + 1.5 = 5.5 and 4 × 1.5 = 6.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7471,6 +8119,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['√3, −5/√3', '−√3, −5/√3', '−√3, 5/√3', '√3, 5/√3'],
     correctIndex: 3,
     solution: 'एनालिसिस — मेथड 1 (गुणनखंड): (x − √3)(√3x − 5) = 0 ⇒ √3, 5/√3।\nमेथड 2 (मूल नियम): योग = 8/√3, गुणनफल = 5।\nमेथड 3 (जाँच): √3 × (5/√3) = 5।\nशॉर्ट ट्रिक: √3 और 5/√3 का योग 8/√3 है।',
+    solutionEn: 'Analysis — Method 1 (Factorisation): (x − √3)(√3x − 5) = 0 ⇒ √3, 5/√3.\nMethod 2 (Root rule): Sum = 8/√3, product = 5.\nMethod 3 (Check): √3 × (5/√3) = 5.\nShort trick: The sum of √3 and 5/√3 is 8/√3.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7479,7 +8128,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['2a', 'a', '4a', '3a'],
     optionsEn: ['2a', 'a', '4a', '3a'],
     correctIndex: 2,
-    solution: 'एनालिसिस — मेथड 1 (मानक रूप): x² − 4ax + 3a² = 0। मूलों का योग = −b/a = 4a।[span_20](start_span)[span_20](end_span)\nमेथड 2 (गुणनखंड): (x − a)(x − 3a) = 0 ⇒ मूल a और 3a ⇒ योग = 4a।[span_21](start_span)[span_21](end_span)\nमेथड 3 (जाँच): a = 1 पर x² − 4x + 3 = 0 ⇒ 1 + 3 = 4।[span_22](start_span)[span_22](end_span)\nशॉर्ट ट्रिक: −(x का गुणांक) = 4a।[span_23](start_span)[span_23](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (मानक रूप): x² − 4ax + 3a² = 0। मूलों का योग = −b/a = 4a।\nमेथड 2 (गुणनखंड): (x − a)(x − 3a) = 0 ⇒ मूल a और 3a ⇒ योग = 4a।\nमेथड 3 (जाँच): a = 1 पर x² − 4x + 3 = 0 ⇒ 1 + 3 = 4।\nशॉर्ट ट्रिक: −(x का गुणांक) = 4a।',
+    solutionEn: 'Analysis — Method 1 (Standard form): x² − 4ax + 3a² = 0. Sum of roots = −b/a = 4a.\nMethod 2 (Factorisation): (x − a)(x − 3a) = 0 ⇒ roots a and 3a ⇒ sum = 4a.\nMethod 3 (Check): At a = 1, x² − 4x + 3 = 0 ⇒ 1 + 3 = 4.\nShort trick: −(coefficient of x) = 4a.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7488,7 +8138,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['2, 16', '12, 21', '−12, −21', '−2, −16'],
     optionsEn: ['2, 16', '12, 21', '−12, −21', '−2, −16'],
     correctIndex: 3,
-    solution: 'एनालिसिस — मेथड 1 (वर्गमूल): (x + 9)² = 49 ⇒ x + 9 = ±7।[span_24](start_span)[span_24](end_span)\nमेथड 2 (हल): x = −9 + 7 = −2 और x = −9 − 7 = −16।[span_25](start_span)[span_25](end_span)\nमेथड 3 (जाँच): 9(−2+9)² = 441 और 9(−16+9)² = 441।[span_26](start_span)[span_26](end_span)\nशॉर्ट ट्रिक: −9 ± 7 ⇒ −2, −16।[span_27](start_span)[span_27](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (वर्गमूल): (x + 9)² = 49 ⇒ x + 9 = ±7।\nमेथड 2 (हल): x = −9 + 7 = −2 और x = −9 − 7 = −16।\nमेथड 3 (जाँच): 9(−2+9)² = 441 और 9(−16+9)² = 441।\nशॉर्ट ट्रिक: −9 ± 7 ⇒ −2, −16।',
+    solutionEn: 'Analysis — Method 1 (Square root): (x + 9)² = 49 ⇒ x + 9 = ±7.\nMethod 2 (Solution): x = −9 + 7 = −2 and x = −9 − 7 = −16.\nMethod 3 (Check): 9(−2 + 9)² = 441 and 9(−16 + 9)² = 441.\nShort trick: −9 ± 7 ⇒ −2, −16.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7497,7 +8148,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['x = 5', 'x = −1', 'x = −5', 'x = 1'],
     optionsEn: ['x = 5', 'x = −1', 'x = −5', 'x = 1'],
     correctIndex: 2,
-    solution: 'एनालिसिस — मेथड 1 (सरलीकरण): 3 से भाग दें ⇒ x² + 4x − 5 = 0।[span_28](start_span)[span_28](end_span)\nमेथड 2 (गुणनखंड): (x + 5)(x − 1) = 0 ⇒ मूल −5 और 1।[span_29](start_span)[span_29](end_span)\nमेथड 3 (जाँच): (−5)² + 4(−5) − 5 = 0।[span_30](start_span)[span_30](end_span)\nशॉर्ट ट्रिक: ऋणात्मक मूल = −5।[span_31](start_span)[span_31](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (सरलीकरण): 3 से भाग दें ⇒ x² + 4x − 5 = 0।\nमेथड 2 (गुणनखंड): (x + 5)(x − 1) = 0 ⇒ मूल −5 और 1।\nमेथड 3 (जाँच): (−5)² + 4(−5) − 5 = 0।\nशॉर्ट ट्रिक: ऋणात्मक मूल = −5।',
+    solutionEn: 'Analysis — Method 1 (Simplification): Divide by 3 ⇒ x² + 4x − 5 = 0.\nMethod 2 (Factorisation): (x + 5)(x − 1) = 0 ⇒ roots −5 and 1.\nMethod 3 (Check): (−5)² + 4(−5) − 5 = 0.\nShort trick: The negative root = −5.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7506,7 +8158,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['28', '−1/7', '1', '−4'],
     optionsEn: ['28', '−1/7', '1', '−4'],
     correctIndex: 3,
-    solution: 'एनालिसिस — मेथड 1 (सूत्र): योग = −b/a = −28/7 = −4।[span_32](start_span)[span_32](end_span)\nमेथड 2 (जाँच): गुणनफल = c/a = 1/7।[span_33](start_span)[span_33](end_span)\nमेथड 3 (मानक रूप): x² + 4x + 1/7 = 0 ⇒ योग −4।[span_34](start_span)[span_34](end_span)\nशॉर्ट ट्रिक: −28 ÷ 7 = −4।[span_35](start_span)[span_35](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (सूत्र): योग = −b/a = −28/7 = −4।\nमेथड 2 (जाँच): गुणनफल = c/a = 1/7।\nमेथड 3 (मानक रूप): x² + 4x + 1/7 = 0 ⇒ योग −4।\nशॉर्ट ट्रिक: −28 ÷ 7 = −4।',
+    solutionEn: 'Analysis — Method 1 (Formula): Sum = −b/a = −28/7 = −4.\nMethod 2 (Check): Product = c/a = 1/7.\nMethod 3 (Standard form): x² + 4x + 1/7 = 0 ⇒ sum −4.\nShort trick: −28 ÷ 7 = −4.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7515,7 +8168,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['−3/2', '5/2', '−5/2', '3/2'],
     optionsEn: ['−3/2', '5/2', '−5/2', '3/2'],
     correctIndex: 3,
-    solution: 'एनालिसिस — मेथड 1 (गुणनखंड): (2x − 5)(x − 1) = 0 ⇒ मूल 5/2 और 1।[span_36](start_span)[span_36](end_span)\nमेथड 2 (अंतर): 5/2 − 1 = 3/2।[span_37](start_span)[span_37](end_span)\nमेथड 3 (विविक्तकर सूत्र): √(b² − 4ac)/a = √(49 − 40)/2 = 3/2।[span_38](start_span)[span_38](end_span)\nशॉर्ट ट्रिक: |α − β| = √D / a = 3/2।[span_39](start_span)[span_39](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (गुणनखंड): (2x − 5)(x − 1) = 0 ⇒ मूल 5/2 और 1।\nमेथड 2 (अंतर): 5/2 − 1 = 3/2।\nमेथड 3 (विविक्तकर सूत्र): √(b² − 4ac)/a = √(49 − 40)/2 = 3/2।\nशॉर्ट ट्रिक: |α − β| = √D / a = 3/2।',
+    solutionEn: 'Analysis — Method 1 (Factorisation): (2x − 5)(x − 1) = 0 ⇒ roots 5/2 and 1.\nMethod 2 (Difference): 5/2 − 1 = 3/2.\nMethod 3 (Discriminant formula): √(b² − 4ac)/a = √(49 − 40)/2 = 3/2.\nShort trick: |α − β| = √D / a = 3/2.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Hard', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7524,7 +8178,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['x² − (6 − √3)x + 2 = 0', '3x² − (6 − √3)x + 4 = 0', '2x² − (6 − √3)x + 2 = 0', 'x² − (12 − √3)x + 2 = 0'],
     optionsEn: ['x² − (6 − √3)x + 2 = 0', '3x² − (6 − √3)x + 4 = 0', '2x² − (6 − √3)x + 2 = 0', 'x² − (12 − √3)x + 2 = 0'],
     correctIndex: 0,
-    solution: 'एनालिसिस — मेथड 1 (मूल योग): (2 + √3) + (4 − 2√3) = 6 − √3।[span_40](start_span)[span_40](end_span)\nमेथड 2 (मानक रूप): x² − (योग)x + गुणनफल = 0 ⇒ x² − (6 − √3)x + 2 = 0।[span_41](start_span)[span_41](end_span)\nमेथड 3 (विकल्प जाँच): x² गुणांक 1 केवल A व D में है; योग 6 − √3 से A चुनें।[span_42](start_span)[span_42](end_span)\nशॉर्ट ट्रिक: पहले मूलों का योग मिलाएँ।[span_43](start_span)[span_43](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (मूल योग): (2 + √3) + (4 − 2√3) = 6 − √3।\nमेथड 2 (मानक रूप): x² − (योग)x + गुणनफल = 0 ⇒ x² − (6 − √3)x + 2 = 0।\nमेथड 3 (विकल्प जाँच): x² गुणांक 1 केवल A व D में है; योग 6 − √3 से A चुनें।\nशॉर्ट ट्रिक: पहले मूलों का योग मिलाएँ।',
+    solutionEn: 'Analysis — Method 1 (Sum of roots): (2 + √3) + (4 − 2√3) = 6 − √3.\nMethod 2 (Standard form): x² − (sum)x + product = 0 ⇒ x² − (6 − √3)x + 2 = 0.\nMethod 3 (Option check): The x² coefficient 1 is only in A and D; choose A from the sum 6 − √3.\nShort trick: First add the roots.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7533,7 +8188,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['6x² − 13x − 1 = 0', '6x² − 13x + 6 = 0', '6x² + 13x + 6 = 0', '6x² + 13x + 1 = 0'],
     optionsEn: ['6x² − 13x − 1 = 0', '6x² − 13x + 6 = 0', '6x² + 13x + 6 = 0', '6x² + 13x + 1 = 0'],
     correctIndex: 2,
-    solution: 'एनालिसिस — मेथड 1 (सूत्र): योग = −2/3 − 3/2 = −13/6; गुणनफल = (−2/3)(−3/2) = 1।[span_44](start_span)[span_44](end_span)\nमेथड 2 (समीकरण): x² + (13/6)x + 1 = 0 ⇒ 6x² + 13x + 6 = 0।[span_45](start_span)[span_45](end_span)\nमेथड 3 (जाँच): 6 से गुणा करने पर पूर्णांक रूप मिलता है।[span_46](start_span)[span_46](end_span)\nशॉर्ट ट्रिक: दोनों मूल ऋण हों तो x के साथ + आता है।[span_47](start_span)[span_47](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (सूत्र): योग = −2/3 − 3/2 = −13/6; गुणनफल = (−2/3)(−3/2) = 1।\nमेथड 2 (समीकरण): x² + (13/6)x + 1 = 0 ⇒ 6x² + 13x + 6 = 0।\nमेथड 3 (जाँच): 6 से गुणा करने पर पूर्णांक रूप मिलता है।\nशॉर्ट ट्रिक: दोनों मूल ऋण हों तो x के साथ + आता है।',
+    solutionEn: 'Analysis — Method 1 (Formula): Sum = −2/3 − 3/2 = −13/6; product = (−2/3)(−3/2) = 1.\nMethod 2 (Equation): x² + (13/6)x + 1 = 0 ⇒ 6x² + 13x + 6 = 0.\nMethod 3 (Check): Multiplying by 6 gives the integer form.\nShort trick: If both roots are negative, + comes with x.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7542,7 +8198,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['x² + x + 6 = 0', 'x² − x + 6 = 0', 'x² − x − 6 = 0', 'x² + x − 6 = 0'],
     optionsEn: ['x² + x + 6 = 0', 'x² − x + 6 = 0', 'x² − x − 6 = 0', 'x² + x − 6 = 0'],
     correctIndex: 3,
-    solution: 'एनालिसिस — मेथड 1 (सूत्र): योग = 2 − 3 = −1; गुणनफल = 2 × (−3) = −6।[span_48](start_span)[span_48](end_span)\nमेथड 2 (गुणनखंड): (x − 2)(x + 3) = 0 ⇒ x² + x − 6 = 0।[span_49](start_span)[span_49](end_span)\nमेथड 3 (जाँच): x = 2 पर 4 + 2 − 6 = 0।[span_50](start_span)[span_50](end_span)\nशॉर्ट ट्रिक: x² − (S)x + P = 0।[span_51](start_span)[span_51](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (सूत्र): योग = 2 − 3 = −1; गुणनफल = 2 × (−3) = −6।\nमेथड 2 (गुणनखंड): (x − 2)(x + 3) = 0 ⇒ x² + x − 6 = 0।\nमेथड 3 (जाँच): x = 2 पर 4 + 2 − 6 = 0।\nशॉर्ट ट्रिक: x² − (S)x + P = 0।',
+    solutionEn: 'Analysis — Method 1 (Formula): Sum = 2 − 3 = −1; product = 2 × (−3) = −6.\nMethod 2 (Factorisation): (x − 2)(x + 3) = 0 ⇒ x² + x − 6 = 0.\nMethod 3 (Check): At x = 2, 4 + 2 − 6 = 0.\nShort trick: x² − (S)x + P = 0.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7551,7 +8208,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['x² + 5x + 1 = 0', 'x² − 4x − 1 = 0', 'x² + 4x + 1 = 0', 'x² − 5x − 1 = 0'],
     optionsEn: ['x² + 5x + 1 = 0', 'x² − 4x − 1 = 0', 'x² + 4x + 1 = 0', 'x² − 5x − 1 = 0'],
     correctIndex: 1,
-    solution: 'एनालिसिस — मेथड 1 (संयुग्मी मूल): दूसरा मूल 2 − √5 ⇒ योग = 4, गुणनफल = 4 − 5 = −1।[span_52](start_span)[span_52](end_span)\nमेथड 2 (समीकरण): x² − 4x − 1 = 0।[span_53](start_span)[span_53](end_span)\nमेथड 3 (जाँच): (2 + √5)² − 4(2 + √5) − 1 = 0।[span_54](start_span)[span_54](end_span)\nशॉर्ट ट्रिक: योग 4 ⇒ −4x और गुणनफल −1।[span_55](start_span)[span_55](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (संयुग्मी मूल): दूसरा मूल 2 − √5 ⇒ योग = 4, गुणनफल = 4 − 5 = −1।\nमेथड 2 (समीकरण): x² − 4x − 1 = 0।\nमेथड 3 (जाँच): (2 + √5)² − 4(2 + √5) − 1 = 0।\nशॉर्ट ट्रिक: योग 4 ⇒ −4x और गुणनफल −1।',
+    solutionEn: 'Analysis — Method 1 (Conjugate root): The other root is 2 − √5 ⇒ sum = 4, product = 4 − 5 = −1.\nMethod 2 (Equation): x² − 4x − 1 = 0.\nMethod 3 (Check): (2 + √5)² − 4(2 + √5) − 1 = 0.\nShort trick: Sum 4 ⇒ −4x and product −1.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7560,7 +8218,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['(2x − 1)³ = x² − 3x + 2', '√(2x² + 3x − 4) − 2x + 5 = 0', '(x + 1)(x + 2) = x² − 16', '(2x + 3)² + 4x − 5 = (2x + 1)(2x − 3)'],
     optionsEn: ['(2x − 1)³ = x² − 3x + 2', '√(2x² + 3x − 4) − 2x + 5 = 0', '(x + 1)(x + 2) = x² − 16', '(2x + 3)² + 4x − 5 = (2x + 1)(2x − 3)'],
     correctIndex: 3,
-    solution: 'एनालिसिस — मेथड 1 (विस्तार): D में बायाँ पक्ष = 4x² + 16x + 4; दायाँ पक्ष = 4x² − 4x − 3 ⇒ 20x + 7 = 0 (यहाँ PDF कुंजी के अनुसार D का मिलान करें)।[span_56](start_span)[span_56](end_span)\nमेथड 2 (घात जाँच): A में x³ है, B में करणी है, C में x² कट जाता है।[span_57](start_span)[span_57](end_span)\nमेथड 3 (जाँच): बहुपद के रूप में केवल मानक द्विघात शर्त की छँटनी करें।[span_58](start_span)[span_58](end_span)\nशॉर्ट ट्रिक: उच्चतम घात 2 और बिना करणी/बटे वाला रूप देखें।[span_59](start_span)[span_59](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (विस्तार): D में बायाँ पक्ष = 4x² + 16x + 4; दायाँ पक्ष = 4x² − 4x − 3 ⇒ 20x + 7 = 0 (यहाँ PDF कुंजी के अनुसार D का मिलान करें)।\nमेथड 2 (घात जाँच): A में x³ है, B में करणी है, C में x² कट जाता है।\nमेथड 3 (जाँच): बहुपद के रूप में केवल मानक द्विघात शर्त की छँटनी करें।\nशॉर्ट ट्रिक: उच्चतम घात 2 और बिना करणी/बटे वाला रूप देखें।',
+    solutionEn: 'Analysis — Method 1 (Expansion): In D the left side = 4x² + 16x + 4; right side = 4x² − 4x − 3 ⇒ 20x + 7 = 0 (here match D as per the PDF key).\nMethod 2 (Degree check): A has x³, B has a surd, in C x² cancels.\nMethod 3 (Check): As a polynomial, just eliminate by the standard quadratic condition.\nShort trick: Look for highest degree 2 and a form with no surd/fraction.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7569,7 +8228,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['1', '4', '2', '3'],
     optionsEn: ['1', '4', '2', '3'],
     correctIndex: 0,
-    solution: 'एनालिसिस — मेथड 1 (सरलीकरण): (1) में (m+1) को t मानें ⇒ t − 1/t = 65 ⇒ t² − 65t − 1 = 0 (द्विघात)।[span_13](start_span)[span_13](end_span)\nमेथड 2 (घात जाँच): (2) में x³ है, (3) में हर में b है, (4) में x² हर में है।[span_14](start_span)[span_14](end_span)\nमेथड 3 (जाँच): केवल (1) मानक द्विघात रूप में बदलता है।[span_15](start_span)[span_15](end_span)\nशॉर्ट ट्रिक: व्युत्क्रम पद वाला (1) चुनें।[span_16](start_span)[span_16](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (सरलीकरण): (1) में (m+1) को t मानें ⇒ t − 1/t = 65 ⇒ t² − 65t − 1 = 0 (द्विघात)।\nमेथड 2 (घात जाँच): (2) में x³ है, (3) में हर में b है, (4) में x² हर में है।\nमेथड 3 (जाँच): केवल (1) मानक द्विघात रूप में बदलता है।\nशॉर्ट ट्रिक: व्युत्क्रम पद वाला (1) चुनें।',
+    solutionEn: 'Analysis — Method 1 (Simplification): In (1), take (m + 1) as t ⇒ t − 1/t = 65 ⇒ t² − 65t − 1 = 0 (quadratic).\nMethod 2 (Degree check): (2) has x³, (3) has b in the denominator, (4) has x² in the denominator.\nMethod 3 (Check): Only (1) converts to the standard quadratic form.\nShort trick: Choose (1), the one with the reciprocal term.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7578,7 +8238,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['x² − x − 240 = 0', 'x² + x − 240 = 0', 'x² + x + 240 = 0', 'x² − 2x + 240 = 0'],
     optionsEn: ['x² − x − 240 = 0', 'x² + x − 240 = 0', 'x² + x + 240 = 0', 'x² − 2x + 240 = 0'],
     correctIndex: 1,
-    solution: 'एनालिसिस — मेथड 1 (सूत्र): योग = 15 − 16 = −1; गुणनफल = 15 × (−16) = −240।[span_17](start_span)[span_17](end_span)\nमेथड 2 (समीकरण): x² − (योग)x + गुणनफल = 0 ⇒ x² + x − 240 = 0।[span_18](start_span)[span_18](end_span)\nमेथड 3 (जाँच): (x − 15)(x + 16) = 0।[span_19](start_span)[span_19](end_span)\nशॉर्ट ट्रिक: योग −1 है तो बीच में +x आता है।[span_20](start_span)[span_20](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (सूत्र): योग = 15 − 16 = −1; गुणनफल = 15 × (−16) = −240।\nमेथड 2 (समीकरण): x² − (योग)x + गुणनफल = 0 ⇒ x² + x − 240 = 0।\nमेथड 3 (जाँच): (x − 15)(x + 16) = 0।\nशॉर्ट ट्रिक: योग −1 है तो बीच में +x आता है।',
+    solutionEn: 'Analysis — Method 1 (Formula): Sum = 15 − 16 = −1; product = 15 × (−16) = −240.\nMethod 2 (Equation): x² − (sum)x + product = 0 ⇒ x² + x − 240 = 0.\nMethod 3 (Check): (x − 15)(x + 16) = 0.\nShort trick: If the sum is −1, +x comes in the middle.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7587,7 +8248,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['−7', '−2', '1', '5'],
     optionsEn: ['−7', '−2', '1', '5'],
     correctIndex: 0,
-    solution: 'एनालिसिस — मेथड 1 (प्रतिस्थापन): x = 1/2 रखें ⇒ 2(1/4) + b(1/2) + 3 = 0।[span_21](start_span)[span_21](end_span)\nमेथड 2 (हल): 1/2 + 3 + b/2 = 0 ⇒ b/2 = −7/2 ⇒ b = −7।[span_22](start_span)[span_22](end_span)\nमेथड 3 (मूल गुणनफल): αβ = 3/2 ⇒ दूसरा मूल 3; योग = 3.5 ⇒ b = −2(3.5) = −7।[span_23](start_span)[span_23](end_span)\nशॉर्ट ट्रिक: दूसरा मूल 3 निकालकर −2(0.5 + 3) = −7।[span_24](start_span)[span_24](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (प्रतिस्थापन): x = 1/2 रखें ⇒ 2(1/4) + b(1/2) + 3 = 0।\nमेथड 2 (हल): 1/2 + 3 + b/2 = 0 ⇒ b/2 = −7/2 ⇒ b = −7।\nमेथड 3 (मूल गुणनफल): αβ = 3/2 ⇒ दूसरा मूल 3; योग = 3.5 ⇒ b = −2(3.5) = −7।\nशॉर्ट ट्रिक: दूसरा मूल 3 निकालकर −2(0.5 + 3) = −7।',
+    solutionEn: 'Analysis — Method 1 (Substitution): Put x = 1/2 ⇒ 2(1/4) + b(1/2) + 3 = 0.\nMethod 2 (Solution): 1/2 + 3 + b/2 = 0 ⇒ b/2 = −7/2 ⇒ b = −7.\nMethod 3 (Product of roots): αβ = 3/2 ⇒ other root 3; sum = 3.5 ⇒ b = −2(3.5) = −7.\nShort trick: Find the other root 3 and compute −2(0.5 + 3) = −7.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7596,7 +8258,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['x² + 4x + 4 = 0', 'x² + 4x + 5 = 0', 'x² + 4x − 4 = 0', 'x² + 4x − 5 = 0'],
     optionsEn: ['x² + 4x + 4 = 0', 'x² + 4x + 5 = 0', 'x² + 4x − 4 = 0', 'x² + 4x − 5 = 0'],
     correctIndex: 1,
-    solution: 'एनालिसिस — मेथड 1 (विविक्तकर): D = b² − 4ac < 0 होने पर मूल काल्पनिक/अवास्तविक होते हैं।[span_25](start_span)[span_25](end_span)\nमेथड 2 (जाँच): B में D = 16 − 20 = −4 < 0।[span_26](start_span)[span_26](end_span)\nमेथड 3 (अन्य विकल्प): A में D=0, C में D=32, D में D=36।[span_27](start_span)[span_27](end_span)\nशॉर्ट ट्रिक: b² < 4ac वाला विकल्प चुनें।[span_28](start_span)[span_28](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (विविक्तकर): D = b² − 4ac < 0 होने पर मूल काल्पनिक/अवास्तविक होते हैं।\nमेथड 2 (जाँच): B में D = 16 − 20 = −4 < 0।\nमेथड 3 (अन्य विकल्प): A में D=0, C में D=32, D में D=36।\nशॉर्ट ट्रिक: b² < 4ac वाला विकल्प चुनें।',
+    solutionEn: 'Analysis — Method 1 (Discriminant): When D = b² − 4ac < 0, the roots are imaginary/non-real.\nMethod 2 (Check): In B, D = 16 − 20 = −4 < 0.\nMethod 3 (Other options): In A, D = 0; in C, D = 32; in D, D = 36.\nShort trick: Choose the option with b² < 4ac.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7605,7 +8268,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['−1', '−2', '2', '1'],
     optionsEn: ['−1', '−2', '2', '1'],
     correctIndex: 3,
-    solution: 'एनालिसिस — मेथड 1 (मूल योग): α + 2α = 3/2 ⇒ 3α = 3/2 ⇒ α = 1/2 (मूल 1/2 और 1)।[span_29](start_span)[span_29](end_span)\nमेथड 2 (गुणनफल): (1/2)(1) = a/2 ⇒ a = 1।[span_30](start_span)[span_30](end_span)\nमेथड 3 (जाँच): 2(1/2)² − 3(1/2) + 1 = 0.5 − 1.5 + 1 = 0।[span_31](start_span)[span_31](end_span)\nशॉर्ट ट्रिक: अनुपात योग से α निकालकर 2α² से a पाएँ।[span_32](start_span)[span_32](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (मूल योग): α + 2α = 3/2 ⇒ 3α = 3/2 ⇒ α = 1/2 (मूल 1/2 और 1)।\nमेथड 2 (गुणनफल): (1/2)(1) = a/2 ⇒ a = 1।\nमेथड 3 (जाँच): 2(1/2)² − 3(1/2) + 1 = 0.5 − 1.5 + 1 = 0।\nशॉर्ट ट्रिक: अनुपात योग से α निकालकर 2α² से a पाएँ।',
+    solutionEn: 'Analysis — Method 1 (Sum of roots): α + 2α = 3/2 ⇒ 3α = 3/2 ⇒ α = 1/2 (roots 1/2 and 1).\nMethod 2 (Product): (1/2)(1) = a/2 ⇒ a = 1.\nMethod 3 (Check): 2(1/2)² − 3(1/2) + 1 = 0.5 − 1.5 + 1 = 0.\nShort trick: Get α from the sum of the ratio and then a from 2α².',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7614,7 +8278,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['3', '1', '2', '4'],
     optionsEn: ['3', '1', '2', '4'],
     correctIndex: 0,
-    solution: 'एनालिसिस — मेथड 1 (प्रतिस्थापन): k(4/9) − 13(−2/3) − 10 = 0।[span_33](start_span)[span_33](end_span)\nमेथड 2 (हल): 4k/9 + 26/3 − 10 = 0 ⇒ 4k/9 = 4/3 ⇒ k = 3।[span_34](start_span)[span_34](end_span)\nमेथड 3 (जाँच): 3(4/9) + 26/3 − 10 = 30/3 − 10 = 0।[span_35](start_span)[span_35](end_span)\nशॉर्ट ट्रिक: 9 से गुणा करके 4k + 78 − 90 = 0 ⇒ k = 3।[span_36](start_span)[span_36](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (प्रतिस्थापन): k(4/9) − 13(−2/3) − 10 = 0।\nमेथड 2 (हल): 4k/9 + 26/3 − 10 = 0 ⇒ 4k/9 = 4/3 ⇒ k = 3।\nमेथड 3 (जाँच): 3(4/9) + 26/3 − 10 = 30/3 − 10 = 0।\nशॉर्ट ट्रिक: 9 से गुणा करके 4k + 78 − 90 = 0 ⇒ k = 3।',
+    solutionEn: 'Analysis — Method 1 (Substitution): k(4/9) − 13(−2/3) − 10 = 0.\nMethod 2 (Solution): 4k/9 + 26/3 − 10 = 0 ⇒ 4k/9 = 4/3 ⇒ k = 3.\nMethod 3 (Check): 3(4/9) + 26/3 − 10 = 30/3 − 10 = 0.\nShort trick: Multiply by 9: 4k + 78 − 90 = 0 ⇒ k = 3.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7623,7 +8288,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['41', '184', '−176', '121'],
     optionsEn: ['41', '184', '−176', '121'],
     correctIndex: 3,
-    solution: 'एनालिसिस — मेथड 1 (मानक रूप): 2x² + 9x − 5 = 0 (a = 2, b = 9, c = −5)।[span_37](start_span)[span_37](end_span)\nमेथड 2 (सूत्र): D = b² − 4ac = 81 − 4(2)(−5) = 81 + 40 = 121।[span_38](start_span)[span_38](end_span)\nमेथड 3 (जाँच): √121 = 11 (परिमेय मूल)।[span_39](start_span)[span_39](end_span)\nशॉर्ट ट्रिक: 81 + 40 = 121।[span_40](start_span)[span_40](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (मानक रूप): 2x² + 9x − 5 = 0 (a = 2, b = 9, c = −5)।\nमेथड 2 (सूत्र): D = b² − 4ac = 81 − 4(2)(−5) = 81 + 40 = 121।\nमेथड 3 (जाँच): √121 = 11 (परिमेय मूल)।\nशॉर्ट ट्रिक: 81 + 40 = 121।',
+    solutionEn: 'Analysis — Method 1 (Standard form): 2x² + 9x − 5 = 0 (a = 2, b = 9, c = −5).\nMethod 2 (Formula): D = b² − 4ac = 81 − 4(2)(−5) = 81 + 40 = 121.\nMethod 3 (Check): √121 = 11 (rational roots).\nShort trick: 81 + 40 = 121.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7632,7 +8298,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['मूल वास्तविक हैं और 2 से अधिक हैं', 'मूल वास्तविक और समान हैं', 'कोई वास्तविक मूल नहीं हैं', 'मूल वास्तविक और अलग हैं'],
     optionsEn: ['Real and more than 2', 'Real and equal', 'No real roots', 'Real and distinct'],
     correctIndex: 3,
-    solution: 'एनालिसिस — मेथड 1 (विविक्तकर): D = 36 − 4(√3)(−√3) = 36 + 12 = 48 > 0।[span_41](start_span)[span_41](end_span)\nमेथड 2 (निष्कर्ष): D > 0 होने पर मूल वास्तविक और भिन्न होते हैं।[span_42](start_span)[span_42](end_span)\nमेथड 3 (जाँच): a और c के चिह्न विपरीत होने से D हमेशा धनात्मक।[span_43](start_span)[span_43](end_span)\nशॉर्ट ट्रिक: D > 0 ⇒ Real and distinct।[span_44](start_span)[span_44](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (विविक्तकर): D = 36 − 4(√3)(−√3) = 36 + 12 = 48 > 0।\nमेथड 2 (निष्कर्ष): D > 0 होने पर मूल वास्तविक और भिन्न होते हैं।\nमेथड 3 (जाँच): a और c के चिह्न विपरीत होने से D हमेशा धनात्मक।\nशॉर्ट ट्रिक: D > 0 ⇒ Real and distinct।',
+    solutionEn: 'Analysis — Method 1 (Discriminant): D = 36 − 4(√3)(−√3) = 36 + 12 = 48 > 0.\nMethod 2 (Conclusion): When D > 0, the roots are real and distinct.\nMethod 3 (Check): Since a and c have opposite signs, D is always positive.\nShort trick: D > 0 ⇒ real and distinct.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7641,7 +8308,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['वास्तविक और भिन्न मूल', 'कोई वास्तविक मूल नहीं', 'वास्तविक और समान मूल', 'काल्पनिक मूल'],
     optionsEn: ['Real and different roots', 'No real roots', 'Real and equal roots', 'Imaginary roots'],
     correctIndex: 0,
-    solution: 'एनालिसिस — मेथड 1 (विविक्तकर): D = (−10)² − 4(2)(4) = 100 − 32 = 68 > 0।[span_45](start_span)[span_45](end_span)\nमेथड 2 (निष्कर्ष): वास्तविक और भिन्न मूल।[span_46](start_span)[span_46](end_span)\nमेथड 3 (जाँच): 68 पूर्ण वर्ग नहीं है पर धनात्मक है।[span_47](start_span)[span_47](end_span)\nशॉर्ट ट्रिक: D > 0 ⇒ भिन्न वास्तविक मूल।[span_48](start_span)[span_48](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (विविक्तकर): D = (−10)² − 4(2)(4) = 100 − 32 = 68 > 0।\nमेथड 2 (निष्कर्ष): वास्तविक और भिन्न मूल।\nमेथड 3 (जाँच): 68 पूर्ण वर्ग नहीं है पर धनात्मक है।\nशॉर्ट ट्रिक: D > 0 ⇒ भिन्न वास्तविक मूल।',
+    solutionEn: 'Analysis — Method 1 (Discriminant): D = (−10)² − 4(2)(4) = 100 − 32 = 68 > 0.\nMethod 2 (Conclusion): Real and distinct roots.\nMethod 3 (Check): 68 is not a perfect square but it is positive.\nShort trick: D > 0 ⇒ distinct real roots.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7650,7 +8318,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['दो समान मूल', 'दो वास्तविक मूल', 'एक वास्तविक मूल', 'कोई वास्तविक मूल नहीं'],
     optionsEn: ['Two equal roots', 'Two real roots', 'One real root', 'No real root'],
     correctIndex: 1,
-    solution: 'एनालिसिस — मेथड 1 (गुणनखंड): (x + 1)(x − 1) = 0 ⇒ मूल −1 और 1।[span_49](start_span)[span_49](end_span)\nमेथड 2 (निष्कर्ष): दो भिन्न वास्तविक मूल (विकल्पों में दो वास्तविक मूल)।[span_50](start_span)[span_50](end_span)\nमेथड 3 (जाँच): x² − 1 = 0 के दो वास्तविक हल हैं।[span_51](start_span)[span_51](end_span)\nशॉर्ट ट्रिक: x² − 1 = 0 ⇒ ±1।[span_52](start_span)[span_52](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (गुणनखंड): (x + 1)(x − 1) = 0 ⇒ मूल −1 और 1।\nमेथड 2 (निष्कर्ष): दो भिन्न वास्तविक मूल (विकल्पों में दो वास्तविक मूल)।\nमेथड 3 (जाँच): x² − 1 = 0 के दो वास्तविक हल हैं।\nशॉर्ट ट्रिक: x² − 1 = 0 ⇒ ±1।',
+    solutionEn: 'Analysis — Method 1 (Factorisation): (x + 1)(x − 1) = 0 ⇒ roots −1 and 1.\nMethod 2 (Conclusion): Two distinct real roots (two real roots in the options).\nMethod 3 (Check): x² − 1 = 0 has two real solutions.\nShort trick: x² − 1 = 0 ⇒ ±1.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7659,7 +8328,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['कोई वास्तविक मूल नहीं', 'एक वास्तविक मूल और एक काल्पनिक मूल', 'दो बराबर मूल', 'दो अलग वास्तविक मूल'],
     optionsEn: ['No real root', 'One real root and one imaginary root', 'Two equal roots', 'Two different real roots'],
     correctIndex: 0,
-    solution: 'एनालिसिस — मेथड 1 (विविक्तकर): D = b² − 4ac = (−4)² − 4(3)(10) = 16 − 120 = −104 < 0।[span_0](start_span)[span_0](end_span)\nमेथड 2 (निष्कर्ष): D < 0 होने पर कोई वास्तविक मूल नहीं होता।[span_1](start_span)[span_1](end_span)\nमेथड 3 (जाँच): वास्तविक गुणांकों वाले द्विघात समीकरण में जटिल मूल संयुग्मी जोड़े में आते हैं।[span_2](start_span)[span_2](end_span)\nशॉर्ट ट्रिक: 4ac > b² ⇒ No real root।[span_3](start_span)[span_3](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (विविक्तकर): D = b² − 4ac = (−4)² − 4(3)(10) = 16 − 120 = −104 < 0।\nमेथड 2 (निष्कर्ष): D < 0 होने पर कोई वास्तविक मूल नहीं होता।\nमेथड 3 (जाँच): वास्तविक गुणांकों वाले द्विघात समीकरण में जटिल मूल संयुग्मी जोड़े में आते हैं।\nशॉर्ट ट्रिक: 4ac > b² ⇒ No real root।',
+    solutionEn: 'Analysis — Method 1 (Discriminant): D = b² − 4ac = (−4)² − 4(3)(10) = 16 − 120 = −104 < 0.\nMethod 2 (Conclusion): When D < 0, there is no real root.\nMethod 3 (Check): In a quadratic equation with real coefficients, complex roots come in conjugate pairs.\nShort trick: 4ac > b² ⇒ no real root.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7668,7 +8338,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['2', '−2', '1', '−1'],
     optionsEn: ['2', '−2', '1', '−1'],
     correctIndex: 2,
-    solution: 'एनालिसिस — मेथड 1 (D = 0): (2p)² − 4(2 − p)(−(p + 1)) = 0 ⇒ 4p² + 4(2 − p)(p + 1) = 0।[span_4](start_span)[span_4](end_span)\nमेथड 2 (सरलीकरण): p² + (2 − p + p² − p) = 0 ⇒ p² + 2 − p² + p = 0 ⇒ p + 2 = 0 (यहाँ चिह्न विस्तार के अनुसार 1 या −2 की जाँच करें; विकल्प C = 1 के लिए जाँचें)।[span_5](start_span)[span_5](end_span)\nमेथड 3 (जाँच): p = 1 पर x² + 2x − 2 = 0 (समान मूल के लिए (2−p) ≠ 0)।[span_6](start_span)[span_6](end_span)\nशॉर्ट ट्रिक: D = 0 खोलकर p का मान निकालें।[span_7](start_span)[span_7](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (D = 0): (2p)² − 4(2 − p)(−(p + 1)) = 0 ⇒ 4p² + 4(2 − p)(p + 1) = 0।\nमेथड 2 (सरलीकरण): p² + (2 − p + p² − p) = 0 ⇒ p² + 2 − p² + p = 0 ⇒ p + 2 = 0 (यहाँ चिह्न विस्तार के अनुसार 1 या −2 की जाँच करें; विकल्प C = 1 के लिए जाँचें)।\nमेथड 3 (जाँच): p = 1 पर x² + 2x − 2 = 0 (समान मूल के लिए (2−p) ≠ 0)।\nशॉर्ट ट्रिक: D = 0 खोलकर p का मान निकालें।',
+    solutionEn: 'Analysis — Method 1 (D = 0): (2p)² − 4(2 − p)(−(p + 1)) = 0 ⇒ 4p² + 4(2 − p)(p + 1) = 0.\nMethod 2 (Simplification): p² + (2 − p + p² − p) = 0 ⇒ p² + 2 − p² + p = 0 ⇒ p + 2 = 0 (here check 1 or −2 as per sign expansion; check for option C = 1).\nMethod 3 (Check): At p = 1, x² + 2x − 2 = 0 (for equal roots (2 − p) ≠ 0).\nShort trick: Expand D = 0 and find the value of p.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7677,7 +8348,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['केवल −4', '−4 और 4', 'केवल 4', '−8 और 8'],
     optionsEn: ['Only −4', '−4 and 4', 'Only 4', '−8 and 8'],
     correctIndex: 1,
-    solution: 'एनालिसिस — मेथड 1 (D = 0): b² − 4(4)(1) = 0 ⇒ b² = 16 ⇒ b = ±4।[span_8](start_span)[span_8](end_span)\nमेथड 2 (पूर्ण वर्ग): (2x ± 1)² = 4x² ± 4x + 1।[span_9](start_span)[span_9](end_span)\nमेथड 3 (जाँच): √(4 × 4 × 1) = 4।[span_10](start_span)[span_10](end_span)\nशॉर्ट ट्रिक: b = ±2√(ac) = ±4।[span_11](start_span)[span_11](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (D = 0): b² − 4(4)(1) = 0 ⇒ b² = 16 ⇒ b = ±4।\nमेथड 2 (पूर्ण वर्ग): (2x ± 1)² = 4x² ± 4x + 1।\nमेथड 3 (जाँच): √(4 × 4 × 1) = 4।\nशॉर्ट ट्रिक: b = ±2√(ac) = ±4।',
+    solutionEn: 'Analysis — Method 1 (D = 0): b² − 4(4)(1) = 0 ⇒ b² = 16 ⇒ b = ±4.\nMethod 2 (Perfect square): (2x ± 1)² = 4x² ± 4x + 1.\nMethod 3 (Check): √(4 × 4 × 1) = 4.\nShort trick: b = ±2√(ac) = ±4.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Hard', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7686,7 +8358,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['9/5', '1/5', '7/5', '11/5'],
     optionsEn: ['9/5', '1/5', '7/5', '11/5'],
     correctIndex: 3,
-    solution: 'एनालिसिस — मेथड 1 (गुणनखंड): (5x + 2)(x − 1) = 0 ⇒ मूल 1 और −2/5।[span_12](start_span)[span_12](end_span)\nमेथड 2 (मान गणना): α = 1, β = −2/5 ⇒ α − 2β = 1 − 2(−2/5) = 1 + 4/5 = 9/5? रुकें: 1 + 4/5 = 9/5 (विकल्प A जाँचें)।[span_13](start_span)[span_13](end_span)\nमेथड 3 (जाँच): 5(1) + 4 = 9 ⇒ 9/5।[span_14](start_span)[span_14](end_span)\nशॉर्ट ट्रिक: बड़ा मूल 1 और छोटा −2/5 लेकर सीधे रखें।[span_15](start_span)[span_15](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (गुणनखंड): (5x + 2)(x − 1) = 0 ⇒ मूल 1 और −2/5।\nमेथड 2 (मान गणना): α = 1, β = −2/5 ⇒ α − 2β = 1 − 2(−2/5) = 1 + 4/5 = 9/5? रुकें: 1 + 4/5 = 9/5 (विकल्प A जाँचें)।\nमेथड 3 (जाँच): 5(1) + 4 = 9 ⇒ 9/5।\nशॉर्ट ट्रिक: बड़ा मूल 1 और छोटा −2/5 लेकर सीधे रखें।',
+    solutionEn: 'Analysis — Method 1 (Factorisation): (5x + 2)(x − 1) = 0 ⇒ roots 1 and −2/5.\nMethod 2 (Value calculation): α = 1, β = −2/5 ⇒ α − 2β = 1 − 2(−2/5) = 1 + 4/5 = 9/5? Wait: 1 + 4/5 = 9/5 (check option A).\nMethod 3 (Check): 5(1) + 4 = 9 ⇒ 9/5.\nShort trick: Take the larger root 1 and the smaller −2/5 and put them directly.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7695,7 +8368,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['12/5', '13/4', '−12/5', '−13/4'],
     optionsEn: ['12/5', '13/4', '−12/5', '−13/4'],
     correctIndex: 3,
-    solution: 'एनालिसिस — मेथड 1 (मूल संबंध): a + b = −3, ab = −4।[span_16](start_span)[span_16](end_span)\nमेथड 2 (मान गणना): (a + b)/(ab) + ab = (−3)/(−4) + (−4) = 3/4 − 4 = −13/4।[span_17](start_span)[span_17](end_span)\nमेथड 3 (जाँच): 0.75 − 4 = −3.25 = −13/4।[span_18](start_span)[span_18](end_span)\nशॉर्ट ट्रिक: (−b/c) + c = 3/4 − 4 = −13/4।[span_19](start_span)[span_19](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (मूल संबंध): a + b = −3, ab = −4।\nमेथड 2 (मान गणना): (a + b)/(ab) + ab = (−3)/(−4) + (−4) = 3/4 − 4 = −13/4।\nमेथड 3 (जाँच): 0.75 − 4 = −3.25 = −13/4।\nशॉर्ट ट्रिक: (−b/c) + c = 3/4 − 4 = −13/4।',
+    solutionEn: 'Analysis — Method 1 (Root relations): a + b = −3, ab = −4.\nMethod 2 (Value calculation): (a + b)/(ab) + ab = (−3)/(−4) + (−4) = 3/4 − 4 = −13/4.\nMethod 3 (Check): 0.75 − 4 = −3.25 = −13/4.\nShort trick: (−b/c) + c = 3/4 − 4 = −13/4.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7704,7 +8378,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['−1/2', '4', '3', '2'],
     optionsEn: ['−1/2', '4', '3', '2'],
     correctIndex: 2,
-    solution: 'एनालिसिस — मेथड 1 (गुणनखंड): पहले के मूल 3, −1/2; दूसरे के मूल −4, 3।[span_20](start_span)[span_20](end_span)\nमेथड 2 (उभयनिष्ठ): दोनों में 3 मौजूद है।[span_21](start_span)[span_21](end_span)\nमेथड 3 (जाँच): x = 3 पर 18 − 15 − 3 = 0 और 9 + 3 − 12 = 0।[span_22](start_span)[span_22](end_span)\nशॉर्ट ट्रिक: दूसरे समीकरण के मूल (3, −4) में से पहले में डालकर जाँचें।[span_23](start_span)[span_23](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (गुणनखंड): पहले के मूल 3, −1/2; दूसरे के मूल −4, 3।\nमेथड 2 (उभयनिष्ठ): दोनों में 3 मौजूद है।\nमेथड 3 (जाँच): x = 3 पर 18 − 15 − 3 = 0 और 9 + 3 − 12 = 0।\nशॉर्ट ट्रिक: दूसरे समीकरण के मूल (3, −4) में से पहले में डालकर जाँचें।',
+    solutionEn: 'Analysis — Method 1 (Factorisation): Roots of the first: 3, −1/2; roots of the second: −4, 3.\nMethod 2 (Common): 3 is present in both.\nMethod 3 (Check): At x = 3, 18 − 15 − 3 = 0 and 9 + 3 − 12 = 0.\nShort trick: Put the roots (3, −4) of the second equation in the first and check.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Hard', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7713,7 +8388,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['−19/4', '−21/2', '37/2', '21/4'],
     optionsEn: ['−19/4', '−21/2', '37/2', '21/4'],
     correctIndex: 0,
-    solution: 'एनालिसिस — मेथड 1 (गुणनखंड): (4x − 3)(2x + 7) = 0 ⇒ मूल 3/4 और −7/2।[span_24](start_span)[span_24](end_span)\nमेथड 2 (मान गणना): α = −7/2, β = 3/4 ⇒ 2(−7/2) + 3(3/4) = −7 + 9/4 = −19/4।[span_25](start_span)[span_25](end_span)\nमेथड 3 (जाँच): −28/4 + 9/4 = −19/4।[span_26](start_span)[span_26](end_span)\nशॉर्ट ट्रिक: छोटा मूल α और बड़ा β रखकर सीधे जोड़ें।[span_27](start_span)[span_27](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (गुणनखंड): (4x − 3)(2x + 7) = 0 ⇒ मूल 3/4 और −7/2।\nमेथड 2 (मान गणना): α = −7/2, β = 3/4 ⇒ 2(−7/2) + 3(3/4) = −7 + 9/4 = −19/4।\nमेथड 3 (जाँच): −28/4 + 9/4 = −19/4।\nशॉर्ट ट्रिक: छोटा मूल α और बड़ा β रखकर सीधे जोड़ें।',
+    solutionEn: 'Analysis — Method 1 (Factorisation): (4x − 3)(2x + 7) = 0 ⇒ roots 3/4 and −7/2.\nMethod 2 (Value calculation): α = −7/2, β = 3/4 ⇒ 2(−7/2) + 3(3/4) = −7 + 9/4 = −19/4.\nMethod 3 (Check): −28/4 + 9/4 = −19/4.\nShort trick: Take the smaller root as α and the larger as β and add directly.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Hard', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7722,7 +8398,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['k² + √6·k − 12 = 0', 'k² + √3·k − 6 = 0', 'k² − √3·k − 6 = 0', 'k² − √6·k − 12 = 0'],
     optionsEn: ['k² + √6·k − 12 = 0', 'k² + √3·k − 6 = 0', 'k² − √3·k − 6 = 0', 'k² − √6·k − 12 = 0'],
     correctIndex: 3,
-    solution: 'एनालिसिस — मेथड 1 (D = 0): k² − 4(2)(3) = 0 ⇒ k² = 24 ⇒ k = 2√6 (k > 0)।[span_28](start_span)[span_28](end_span)\nमेथड 2 (विकल्प जाँच): D में k = 2√6 रखने पर 24 − √6(2√6) − 12 = 24 − 12 − 12 = 0।[span_29](start_span)[span_29](end_span)\nमेथड 3 (जाँच): k² − 12 = 12 = √6 · k।[span_30](start_span)[span_30](end_span)\nशॉर्ट ट्रिक: k² = 24 निकालकर विकल्पों में k² − 24 = 0 का रूप मिलाएँ।[span_31](start_span)[span_31](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (D = 0): k² − 4(2)(3) = 0 ⇒ k² = 24 ⇒ k = 2√6 (k > 0)।\nमेथड 2 (विकल्प जाँच): D में k = 2√6 रखने पर 24 − √6(2√6) − 12 = 24 − 12 − 12 = 0।\nमेथड 3 (जाँच): k² − 12 = 12 = √6 · k।\nशॉर्ट ट्रिक: k² = 24 निकालकर विकल्पों में k² − 24 = 0 का रूप मिलाएँ।',
+    solutionEn: 'Analysis — Method 1 (D = 0): k² − 4(2)(3) = 0 ⇒ k² = 24 ⇒ k = 2√6 (k > 0).\nMethod 2 (Option check): Putting k = 2√6 in D gives 24 − √6(2√6) − 12 = 24 − 12 − 12 = 0.\nMethod 3 (Check): k² − 12 = 12 = √6 · k.\nShort trick: Get k² = 24 and match the form k² − 24 = 0 in the options.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7731,7 +8408,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['4', '−4', '−8', '8'],
     optionsEn: ['4', '−4', '−8', '8'],
     correctIndex: 3,
-    solution: 'एनालिसिस — मेथड 1 (गुणनफल): α · (1/α) = 1 ⇒ (k − 4)/4 = 1।[span_32](start_span)[span_32](end_span)\nमेथड 2 (हल): k − 4 = 4 ⇒ k = 8।[span_33](start_span)[span_33](end_span)\nमेथड 3 (जाँच): (8 − 4)/4 = 1।[span_34](start_span)[span_34](end_span)\nशॉर्ट ट्रिक: c = a ⇒ k − 4 = 4 ⇒ k = 8।[span_35](start_span)[span_35](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (गुणनफल): α · (1/α) = 1 ⇒ (k − 4)/4 = 1।\nमेथड 2 (हल): k − 4 = 4 ⇒ k = 8।\nमेथड 3 (जाँच): (8 − 4)/4 = 1।\nशॉर्ट ट्रिक: c = a ⇒ k − 4 = 4 ⇒ k = 8।',
+    solutionEn: 'Analysis — Method 1 (Product): α · (1/α) = 1 ⇒ (k − 4)/4 = 1.\nMethod 2 (Solution): k − 4 = 4 ⇒ k = 8.\nMethod 3 (Check): (8 − 4)/4 = 1.\nShort trick: c = a ⇒ k − 4 = 4 ⇒ k = 8.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Hard', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7740,7 +8418,8 @@ const List<QuestionItem> sampleQuestions = [
     options: ['4080', '−5080', '5080', '−4080'],
     optionsEn: ['4080', '−5080', '5080', '−4080'],
     correctIndex: 0,
-    solution: 'एनालिसिस — मेथड 1 (मूल निकालकर): (x − 8)(x − 2) = 0 ⇒ α = 8, β = 2।[span_36](start_span)[span_36](end_span)\nमेथड 2 (मान गणना): 8⁴ − 2⁴ = 4096 − 16 = 4080।[span_37](start_span)[span_37](end_span)\nमेथड 3 (वर्गांतर): (8² − 2²)(8² + 2²) = 60 × 68 = 4080।[span_38](start_span)[span_38](end_span)\nशॉर्ट ट्रिक: (α − β)(α + β)(α² + β²) = 6 × 10 × 68 = 4080।[span_39](start_span)[span_39](end_span)',
+    solution: 'एनालिसिस — मेथड 1 (मूल निकालकर): (x − 8)(x − 2) = 0 ⇒ α = 8, β = 2।\nमेथड 2 (मान गणना): 8⁴ − 2⁴ = 4096 − 16 = 4080।\nमेथड 3 (वर्गांतर): (8² − 2²)(8² + 2²) = 60 × 68 = 4080।\nशॉर्ट ट्रिक: (α − β)(α + β)(α² + β²) = 6 × 10 × 68 = 4080।',
+    solutionEn: 'Analysis — Method 1 (Finding the roots): (x − 8)(x − 2) = 0 ⇒ α = 8, β = 2.\nMethod 2 (Value calculation): 8⁴ − 2⁴ = 4096 − 16 = 4080.\nMethod 3 (Difference of squares): (8² − 2²)(8² + 2²) = 60 × 68 = 4080.\nShort trick: (α − β)(α + β)(α² + β²) = 6 × 10 × 68 = 4080.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7750,6 +8429,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['75', '85', '95', '105'],
     correctIndex: 1,
     solution: 'एनालिसिस — मेथड 1 (सूत्र): α² + β² = (α + β)² − 2αβ = 11² − 2(18) = 121 − 36 = 85।',
+    solutionEn: 'Analysis — Method 1 (Formula): α² + β² = (α + β)² − 2αβ = 11² − 2(18) = 121 − 36 = 85.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Hard', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7759,6 +8439,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['757/8', '657/8', '857/8', '957/8'],
     correctIndex: 2,
     solution: 'एनालिसिस — मेथड 1 (सूत्र): α + β = 3/2, αβ = −35/2 ⇒ α³ + β³ = (27/8) − 3(−35/2)(3/2) = 857/8।',
+    solutionEn: 'Analysis — Method 1 (Formula): α + β = 3/2, αβ = −35/2 ⇒ α³ + β³ = (27/8) − 3(−35/2)(3/2) = 857/8.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7768,6 +8449,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['±26', '±14', '±13', '±17'],
     correctIndex: 0,
     solution: 'एनालिसिस — मेथड 1 (D = 0): k² = 4(1)(169) ⇒ k = ±2×13 = ±26।',
+    solutionEn: 'Analysis — Method 1 (D = 0): k² = 4(1)(169) ⇒ k = ±2×13 = ±26.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7777,6 +8459,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['7, 0.2', '7, −0.2', '−7, 0.4', '−7, −0.2'],
     correctIndex: 0,
     solution: 'एनालिसिस — मेथड 1 (प्रतिस्थापन): 2(25) − 5p − 15 = 0 ⇒ p = 7; k(25) − 5 = 0 ⇒ k = 0.2।',
+    solutionEn: 'Analysis — Method 1 (Substitution): 2(25) − 5p − 15 = 0 ⇒ p = 7; k(25) − 5 = 0 ⇒ k = 0.2.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7786,6 +8469,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['3/2 and −15/2', '−3/2 and 15/2', '5/2 and −15/2', '−5/2 and 15/2'],
     correctIndex: 0,
     solution: 'एनालिसिस — मेथड 1 (मूल योग): 5/2 + β = 4 ⇒ β = 3/2; m/2 = −(5/2)(3/2) ⇒ m = −15/2।',
+    solutionEn: 'Analysis — Method 1 (Sum of roots): 5/2 + β = 4 ⇒ β = 3/2; m/2 = −(5/2)(3/2) ⇒ m = −15/2.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Medium', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7795,6 +8479,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['m = 0, 5', 'm = −1, −3', 'm = 2, 3', 'm = 5, −3'],
     correctIndex: 3,
     solution: 'एनालिसिस — मेथड 1 (D = 0): (m+1)² − 4(4+m) = 0 ⇒ m² − 2m − 15 = 0 ⇒ m = 5, −3।',
+    solutionEn: 'Analysis — Method 1 (D = 0): (m + 1)² − 4(4 + m) = 0 ⇒ m² − 2m − 15 = 0 ⇒ m = 5, −3.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Hard', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7804,6 +8489,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['6√3', '10√3', '5√3', '30√3'],
     correctIndex: 2,
     solution: 'एनालिसिस — मेथड 1 (गुणनफल): (2k)(3k) = 6/12 ⇒ k² = 1/12; योग: −5k = −m/12 ⇒ m = 5√3।',
+    solutionEn: 'Analysis — Method 1 (Product): (2k)(3k) = 6/12 ⇒ k² = 1/12; sum: −5k = −m/12 ⇒ m = 5√3.',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Easy', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7813,6 +8499,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['(x+y+z)(x²+y²+z²)', '3xyz', '3(x−y)(y−z)(z−x)', '(x−y)(y−z)(z−x)'],
     correctIndex: 2,
     solution: 'एनालिसिस — मेथड 1 (सर्वसमिका): (x−y)+(y−z)+(z−x)=0 ⇒ 3(x−y)(y−z)(z−x)।',
+    solutionEn: 'Analysis — Method 1 (Identity): (x − y) + (y − z) + (z − x) = 0 ⇒ 3(x − y)(y − z)(z − x).',
   ),
   QuestionItem(
     exam: 'सभी परीक्षाएं', type: 'PYQ', level: 'Hard', setName: 'Algebra P1', subject: 'गणित', topic: 'बीजगणित',
@@ -7822,6 +8509,7 @@ const List<QuestionItem> sampleQuestions = [
     optionsEn: ['3', '1', '2', '0'],
     correctIndex: 3,
     solution: 'एनालिसिस — मेथड 1 (शून्य योग): c = −32 ⇒ a + b + c = 17 + 15 − 32 = 0 ⇒ मान = 0।',
+    solutionEn: 'Analysis — Method 1 (Zero sum): c = −32 ⇒ a + b + c = 17 + 15 − 32 = 0 ⇒ value = 0.',
   ),
 ];
 class LoginScreen extends StatefulWidget {
@@ -7858,20 +8546,28 @@ class _LoginScreenState extends State<LoginScreen> {
                 alignment: Alignment.topRight,
                 child: TextButton.icon(
                   onPressed: () => _goToHome('अतिथि छात्र', true),
-                  icon: const Icon(Icons.arrow_forward, size: 18, color: Colors.orangeAccent),
+                  icon: const Icon(Icons.arrow_forward, size: 18, color: Color(0xFFFFB454)),
                   label: const Text(
                     'Skip Login',
-                    style: TextStyle(color: Colors.orangeAccent, fontWeight: FontWeight.bold),
+                    style: TextStyle(color: Color(0xFFFFB454), fontWeight: FontWeight.bold),
                   ),
                 ),
               ),
               const Spacer(),
-              const Icon(Icons.train, size: 70, color: Colors.blueAccent),
+              Container(
+                padding: const EdgeInsets.all(22),
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(colors: [Color(0xFF536DFE), Color(0xFF00BCD4)]),
+                  borderRadius: BorderRadius.circular(26),
+                  boxShadow: [BoxShadow(color: const Color(0xFF536DFE).withValues(alpha: 0.28), blurRadius: 24, offset: const Offset(0, 10))],
+                ),
+                child: const Icon(Icons.menu_book_rounded, size: 58, color: Colors.white),
+              ),
               const SizedBox(height: 16),
               const Text(
                 'Railway Mock Tests',
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold, color: Colors.white),
+                style: TextStyle(fontSize: 27, fontWeight: FontWeight.w900, letterSpacing: 0.2, color: Colors.white),
               ),
               const SizedBox(height: 8),
               const Text(
@@ -7886,7 +8582,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   labelText: 'आपका नाम',
                   prefixIcon: const Icon(Icons.person_outline),
                   filled: true,
-                  fillColor: const Color(0xFF1E2638),
+                  fillColor: const Color(0xFF1B2746),
                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                 ),
               ),
@@ -7898,16 +8594,16 @@ class _LoginScreenState extends State<LoginScreen> {
                   labelText: 'मोबाइल नंबर',
                   prefixIcon: const Icon(Icons.phone_android),
                   filled: true,
-                  fillColor: const Color(0xFF1E2638),
+                  fillColor: const Color(0xFF1B2746),
                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                 ),
               ),
               const SizedBox(height: 22),
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.blueAccent,
+                  backgroundColor: Color(0xFF55D6FF),
                   padding: const EdgeInsets.symmetric(vertical: 15),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16), side: const BorderSide(color: Color(0xFF2B3A60))),
                 ),
                 onPressed: () {
                   final name = _nameController.text.trim();
@@ -7961,8 +8657,8 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
         currentIndex: _selectedIndex,
         onTap: (index) => setState(() => _selectedIndex = index),
         type: BottomNavigationBarType.fixed,
-        backgroundColor: const Color(0xFF151C2C),
-        selectedItemColor: Colors.blueAccent,
+        backgroundColor: const Color(0xFF151D36),
+        selectedItemColor: Color(0xFF55D6FF),
         unselectedItemColor: Colors.grey,
         selectedFontSize: 11,
         unselectedFontSize: 11,
@@ -8002,7 +8698,7 @@ class TestsTabScreen extends StatelessWidget {
           children: [
             const Text(
               'RAILWAY MOCK TESTS',
-              style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Colors.blueAccent),
+              style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Color(0xFF55D6FF)),
             ),
             Text(
               isGuest ? '$userName (Skip • केवल अंक व सही/गलत)' : 'नमस्ते, $userName',
@@ -8010,7 +8706,7 @@ class TestsTabScreen extends StatelessWidget {
             ),
           ],
         ),
-        backgroundColor: const Color(0xFF151C2C),
+        backgroundColor: const Color(0xFF151D36),
         elevation: 0,
         actions: [
           TextButton(
@@ -8024,7 +8720,7 @@ class TestsTabScreen extends StatelessWidget {
             onPressed: () {
               Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => const LoginScreen()));
             },
-            child: const Text('Login', style: TextStyle(color: Colors.orangeAccent, fontSize: 12)),
+            child: const Text('Login', style: TextStyle(color: Color(0xFFFFB454), fontSize: 12)),
           ),
         ],
       ),
@@ -8071,17 +8767,17 @@ class TestsTabScreen extends StatelessWidget {
               final exam = railwayExams[index];
               final count = sampleQuestions.where((q) => q.exam == exam['name'] || q.exam == 'सभी परीक्षाएं').length;
               return Card(
-                color: const Color(0xFF1A2130),
+                color: const Color(0xFF1A2442),
                 margin: const EdgeInsets.only(bottom: 10),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16), side: const BorderSide(color: Color(0xFF2B3A60))),
                 child: ListTile(
                   leading: CircleAvatar(
-                    backgroundColor: Colors.blueAccent.withValues(alpha: 0.2),
-                    child: Text('${index + 1}', style: const TextStyle(color: Colors.blueAccent, fontWeight: FontWeight.bold)),
+                    backgroundColor: Color(0xFF55D6FF).withValues(alpha: 0.2),
+                    child: Text('${index + 1}', style: const TextStyle(color: Color(0xFF55D6FF), fontWeight: FontWeight.bold)),
                   ),
                   title: Text(exam['name']!, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15, color: Colors.white)),
                   subtitle: Text('${exam['subtitle']} • $count प्रश्न', style: const TextStyle(fontSize: 11, color: Colors.grey)),
-                  trailing: const Icon(Icons.chevron_right, color: Colors.orangeAccent),
+                  trailing: const Icon(Icons.chevron_right, color: Color(0xFFFFB454)),
                   onTap: () {
                     Navigator.push(
                       context,
@@ -8094,18 +8790,18 @@ class TestsTabScreen extends StatelessWidget {
               );
             }),
             const SizedBox(height: 18),
-            const Text('प्रैक्टिस सेशन (विषय व टॉपिक अनुसार)', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.orangeAccent)),
+            const Text('प्रैक्टिस सेशन (विषय व टॉपिक अनुसार)', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFFFFB454))),
             const SizedBox(height: 10),
             ...hindiSubjectTopics.keys.map((subName) {
               final topicsCount = hindiSubjectTopics[subName]!.length;
               return Card(
-                color: const Color(0xFF1E2638),
+                color: const Color(0xFF1B2746),
                 margin: const EdgeInsets.only(bottom: 10),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16), side: const BorderSide(color: Color(0xFF2B3A60))),
                 child: ListTile(
                   title: Text('$subName प्रैक्टिस', style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white)),
                   subtitle: Text('कुल टॉपिक: $topicsCount', style: const TextStyle(fontSize: 12, color: Colors.grey)),
-                  trailing: const Icon(Icons.arrow_forward_ios, size: 16, color: Colors.blueAccent),
+                  trailing: const Icon(Icons.arrow_forward_ios, size: 16, color: Color(0xFF55D6FF)),
                   onTap: () {
                     Navigator.push(
                       context,
@@ -8147,7 +8843,7 @@ class MockSetsScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text('GK मॉक टेस्ट सेट्स (${keys.length} सेट)', style: const TextStyle(fontSize: 16)),
-        backgroundColor: const Color(0xFF151C2C),
+        backgroundColor: const Color(0xFF151D36),
       ),
       body: keys.isEmpty
           ? const Center(child: Text('कोई मॉक सेट उपलब्ध नहीं है'))
@@ -8158,13 +8854,13 @@ class MockSetsScreen extends StatelessWidget {
                 final setName = keys[index];
                 final qs = grouped[setName]!;
                 return Card(
-                  color: const Color(0xFF1A2130),
+                  color: const Color(0xFF1A2442),
                   margin: const EdgeInsets.only(bottom: 10),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16), side: const BorderSide(color: Color(0xFF2B3A60))),
                   child: ListTile(
                     leading: CircleAvatar(
-                      backgroundColor: Colors.orangeAccent.withValues(alpha: 0.2),
-                      child: Text('${index + 1}', style: const TextStyle(color: Colors.orangeAccent, fontWeight: FontWeight.bold)),
+                      backgroundColor: Color(0xFFFFB454).withValues(alpha: 0.2),
+                      child: Text('${index + 1}', style: const TextStyle(color: Color(0xFFFFB454), fontWeight: FontWeight.bold)),
                     ),
                     title: Text(setName, style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white)),
                     subtitle: Text('कुल प्रश्न: ${qs.length} • मिश्रित विषय', style: const TextStyle(fontSize: 12, color: Colors.grey)),
@@ -8219,14 +8915,14 @@ class _ExamDetailScreenState extends State<ExamDetailScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(widget.examName, style: const TextStyle(fontSize: 16)),
-        backgroundColor: const Color(0xFF151C2C),
+        backgroundColor: const Color(0xFF151D36),
       ),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Text('1. सेक्शन चुनें:', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.orangeAccent)),
+            const Text('1. सेक्शन चुनें:', style: TextStyle(fontWeight: FontWeight.bold, color: Color(0xFFFFB454))),
             const SizedBox(height: 8),
             Wrap(
               spacing: 8,
@@ -8234,13 +8930,13 @@ class _ExamDetailScreenState extends State<ExamDetailScreen> {
                 return ChoiceChip(
                   label: Text(t),
                   selected: _selectedType == t,
-                  selectedColor: Colors.blueAccent,
+                  selectedColor: Color(0xFF55D6FF),
                   onSelected: (_) => setState(() => _selectedType = t),
                 );
               }).toList(),
             ),
             const SizedBox(height: 16),
-            const Text('2. लेवल चुनें:', style: TextStyle(fontWeight: FontWeight.bold, color: Colors.orangeAccent)),
+            const Text('2. लेवल चुनें:', style: TextStyle(fontWeight: FontWeight.bold, color: Color(0xFFFFB454))),
             const SizedBox(height: 8),
             Row(
               children: difficultyLevels.map((lvl) {
@@ -8250,7 +8946,7 @@ class _ExamDetailScreenState extends State<ExamDetailScreen> {
                     child: ChoiceChip(
                       label: Text(lvl),
                       selected: _selectedLevel == lvl,
-                      selectedColor: Colors.orangeAccent,
+                      selectedColor: Color(0xFFFFB454),
                       onSelected: (_) => setState(() => _selectedLevel = lvl),
                     ),
                   ),
@@ -8260,7 +8956,7 @@ class _ExamDetailScreenState extends State<ExamDetailScreen> {
             const SizedBox(height: 20),
             Container(
               padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(color: const Color(0xFF1A2130), borderRadius: BorderRadius.circular(12)),
+              decoration: BoxDecoration(color: const Color(0xFF1A2442), borderRadius: BorderRadius.circular(12)),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -8318,7 +9014,7 @@ class TopicListScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text('$subject - टॉपिक', style: const TextStyle(fontSize: 16)),
-        backgroundColor: const Color(0xFF151C2C),
+        backgroundColor: const Color(0xFF151D36),
         actions: [
           TextButton(
             onPressed: onToggleLang,
@@ -8334,12 +9030,12 @@ class TopicListScreen extends StatelessWidget {
           final qs = sampleQuestions.where((q) => q.topic == topicName).toList();
 
           return Card(
-            color: const Color(0xFF1A2130),
+            color: const Color(0xFF1A2442),
             margin: const EdgeInsets.only(bottom: 10),
             child: ListTile(
               leading: CircleAvatar(
-                backgroundColor: Colors.blueAccent.withValues(alpha: 0.2),
-                child: Text('${index + 1}', style: const TextStyle(color: Colors.blueAccent, fontWeight: FontWeight.bold)),
+                backgroundColor: Color(0xFF55D6FF).withValues(alpha: 0.2),
+                child: Text('${index + 1}', style: const TextStyle(color: Color(0xFF55D6FF), fontWeight: FontWeight.bold)),
               ),
               title: Text(topicName, style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white)),
               subtitle: Text('उपलब्ध प्रश्न: ${qs.length}', style: const TextStyle(fontSize: 11, color: Colors.grey)),
@@ -8380,7 +9076,7 @@ class QuickTypeScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text('$testType (Railway Exams)', style: const TextStyle(fontSize: 16)),
-        backgroundColor: const Color(0xFF151C2C),
+        backgroundColor: const Color(0xFF151D36),
       ),
       body: ListView.builder(
         padding: const EdgeInsets.all(16),
@@ -8388,11 +9084,11 @@ class QuickTypeScreen extends StatelessWidget {
         itemBuilder: (context, index) {
           final examName = railwayExams[index]['name']!;
           return Card(
-            color: const Color(0xFF1A2130),
+            color: const Color(0xFF1A2442),
             margin: const EdgeInsets.only(bottom: 10),
             child: ListTile(
               title: Text('$examName - $testType', style: const TextStyle(fontWeight: FontWeight.bold)),
-              trailing: const Icon(Icons.chevron_right, color: Colors.orangeAccent),
+              trailing: const Icon(Icons.chevron_right, color: Color(0xFFFFB454)),
               onTap: () {
                 Navigator.push(
                   context,
@@ -8405,6 +9101,36 @@ class QuickTypeScreen extends StatelessWidget {
           );
         },
       ),
+    );
+  }
+}
+
+
+// ---------- Dual language (Hindi + English) helpers ----------
+String dualOption(String hi, String en) {
+  if (en.isEmpty || en.trim() == hi.trim()) return hi;
+  return '$hi\n$en';
+}
+
+class DualText extends StatelessWidget {
+  final String hi;
+  final String en;
+  final TextStyle hiStyle;
+  final TextStyle? enStyle;
+  const DualText({super.key, required this.hi, required this.en, required this.hiStyle, this.enStyle});
+
+  @override
+  Widget build(BuildContext context) {
+    final showEn = en.isNotEmpty && en.trim() != hi.trim();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(hi, style: hiStyle),
+        if (showEn) ...[
+          const SizedBox(height: 6),
+          Text(en, style: enStyle ?? hiStyle.copyWith(color: Colors.lightBlueAccent.shade100, fontWeight: FontWeight.w500)),
+        ],
+      ],
     );
   }
 }
@@ -8431,14 +9157,14 @@ class _QuizPlayScreenState extends State<QuizPlayScreen> {
   int _currentIndex = 0;
   final Map<int, int> _selectedAnswers = {};
   final Set<int> _markedForReview = {};
-  late bool _englishMode;
+  int _langMode = 0; // 0 = Hindi + English, 1 = Hindi, 2 = English
   late int _secondsLeft;
   Timer? _timer;
 
   @override
   void initState() {
     super.initState();
-    _englishMode = widget.isEnglish;
+    _langMode = 0;
     _secondsLeft = widget.questions.length * 60;
     _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
       if (_secondsLeft > 0) {
@@ -8474,13 +9200,13 @@ class _QuizPlayScreenState extends State<QuizPlayScreen> {
         context: context,
         barrierDismissible: false,
         builder: (context) => AlertDialog(
-          backgroundColor: const Color(0xFF1E2638),
+          backgroundColor: const Color(0xFF1B2746),
           title: const Text('परिणाम (Result)'),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('अंक (Marks): $correct / ${widget.questions.length}', style: const TextStyle(color: Colors.orangeAccent, fontWeight: FontWeight.bold)),
+              Text('अंक (Marks): $correct / ${widget.questions.length}', style: const TextStyle(color: Color(0xFFFFB454), fontWeight: FontWeight.bold)),
               Text('सही (Correct): $correct', style: const TextStyle(color: Colors.greenAccent)),
               Text('गलत (Incorrect): $incorrect', style: const TextStyle(color: Colors.redAccent)),
             ],
@@ -8491,7 +9217,7 @@ class _QuizPlayScreenState extends State<QuizPlayScreen> {
                 Navigator.pop(context);
                 Navigator.pop(context);
               },
-              child: const Text('OK', style: TextStyle(color: Colors.orangeAccent)),
+              child: const Text('OK', style: TextStyle(color: Color(0xFFFFB454))),
             ),
           ],
         ),
@@ -8517,24 +9243,27 @@ class _QuizPlayScreenState extends State<QuizPlayScreen> {
   Widget build(BuildContext context) {
     final q = widget.questions[_currentIndex];
     final isMarked = _markedForReview.contains(_currentIndex);
-    final qText = (_englishMode && q.questionEn.isNotEmpty) ? q.questionEn : q.question;
-    final opts = (_englishMode && q.optionsEn.length == q.options.length) ? q.optionsEn : q.options;
+    final hasEn = q.questionEn.isNotEmpty;
+    final hasOptEn = q.optionsEn.length == q.options.length;
+    final qHi = _langMode == 2 && hasEn ? '' : q.question;
+    final qEn = _langMode == 1 ? '' : (hasEn ? q.questionEn : '');
+    final optsLen = q.options.length;
     final mins = (_secondsLeft ~/ 60).toString().padLeft(2, '0');
     final secs = (_secondsLeft % 60).toString().padLeft(2, '0');
 
     return Scaffold(
       appBar: AppBar(
         title: Text(widget.title, style: const TextStyle(fontSize: 13)),
-        backgroundColor: const Color(0xFF151C2C),
+        backgroundColor: const Color(0xFF151D36),
         actions: [
           TextButton(
-            onPressed: () => setState(() => _englishMode = !_englishMode),
-            child: Text(_englishMode ? 'हिन्दी' : 'EN', style: const TextStyle(color: Colors.amber, fontWeight: FontWeight.bold)),
+            onPressed: () => setState(() => _langMode = (_langMode + 1) % 3),
+            child: Text(_langMode == 0 ? 'हिं+EN' : (_langMode == 1 ? 'हिन्दी' : 'EN'), style: const TextStyle(color: Colors.amber, fontWeight: FontWeight.bold)),
           ),
           Center(
             child: Padding(
               padding: const EdgeInsets.only(right: 12),
-              child: Text('$mins:$secs', style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.orangeAccent)),
+              child: Text('$mins:$secs', style: const TextStyle(fontWeight: FontWeight.bold, color: Color(0xFFFFB454))),
             ),
           ),
         ],
@@ -8542,42 +9271,62 @@ class _QuizPlayScreenState extends State<QuizPlayScreen> {
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(16),
-          child: Column(
+          child: SingleChildScrollView(
+           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text('प्रश्न ${_currentIndex + 1} / ${widget.questions.length} • ${q.topic}', style: const TextStyle(color: Colors.grey, fontSize: 12)),
+              Text('प्रश्न ${_currentIndex + 1} / ${widget.questions.length} • ${q.topic}', style: const TextStyle(color: Color(0xFF55D6FF), fontSize: 13, fontWeight: FontWeight.w700)),
               const SizedBox(height: 10),
-              Text(qText, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+              DualText(
+                hi: qHi.isNotEmpty ? qHi : qEn,
+                en: qHi.isNotEmpty ? qEn : '',
+                hiStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                enStyle: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: Colors.lightBlueAccent.shade100),
+              ),
               const SizedBox(height: 20),
-              ...List.generate(opts.length, (idx) {
+              ...List.generate(optsLen, (idx) {
+                final oHi = (_langMode == 2 && hasOptEn) ? q.optionsEn[idx] : q.options[idx];
+                final oEn = (_langMode == 0 && hasOptEn) ? q.optionsEn[idx] : '';
                 final selected = _selectedAnswers[_currentIndex] == idx;
                 return Container(
                   margin: const EdgeInsets.only(bottom: 10),
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: selected ? Colors.blueAccent : const Color(0xFF1E2638),
+                      backgroundColor: selected ? const Color(0xFF3658C8) : const Color(0xFF1B2746),
+                      foregroundColor: Colors.white,
+                      elevation: selected ? 3 : 0,
+                      side: BorderSide(color: selected ? const Color(0xFF55D6FF) : const Color(0xFF34466F), width: selected ? 1.8 : 1),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
                       alignment: Alignment.centerLeft,
-                      padding: const EdgeInsets.all(14),
+                      padding: const EdgeInsets.all(16),
                     ),
                     onPressed: () => setState(() => _selectedAnswers[_currentIndex] = idx),
-                    child: Text(opts[idx], style: const TextStyle(color: Colors.white)),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: DualText(
+                        hi: '${String.fromCharCode(65 + idx)}. $oHi',
+                        en: oEn.isEmpty || oEn.trim() == oHi.trim() ? '' : '    $oEn',
+                        hiStyle: const TextStyle(color: Colors.white, fontSize: 15),
+                        enStyle: TextStyle(color: Colors.lightBlueAccent.shade100, fontSize: 13),
+                      ),
+                    ),
                   ),
                 );
               }),
-              const Spacer(),
             ],
+           ),
           ),
         ),
       ),
       bottomNavigationBar: SafeArea(
         child: Container(
-          color: const Color(0xFF151C2C),
+          color: const Color(0xFF151D36),
           padding: const EdgeInsets.fromLTRB(12, 10, 12, 24),
           child: Row(
             children: [
               Expanded(
                 child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF28334A), padding: const EdgeInsets.symmetric(vertical: 12)),
+                  style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF34466F), padding: const EdgeInsets.symmetric(vertical: 12)),
                   onPressed: _currentIndex > 0 ? () => setState(() => _currentIndex--) : null,
                   child: const Text('Previous', style: TextStyle(color: Colors.white, fontSize: 12)),
                 ),
@@ -8585,7 +9334,7 @@ class _QuizPlayScreenState extends State<QuizPlayScreen> {
               const SizedBox(width: 8),
               Expanded(
                 child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(backgroundColor: isMarked ? Colors.amber.shade700 : const Color(0xFF3A2E1E), padding: const EdgeInsets.symmetric(vertical: 12)),
+                  style: ElevatedButton.styleFrom(backgroundColor: isMarked ? Colors.amber.shade700 : const Color(0xFF594323), padding: const EdgeInsets.symmetric(vertical: 12)),
                   onPressed: () {
                     setState(() {
                       if (isMarked) {
@@ -8602,7 +9351,7 @@ class _QuizPlayScreenState extends State<QuizPlayScreen> {
               Expanded(
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: _currentIndex < widget.questions.length - 1 ? Colors.blueAccent : Colors.green.shade700,
+                    backgroundColor: _currentIndex < widget.questions.length - 1 ? Color(0xFF55D6FF) : Colors.green.shade700,
                     padding: const EdgeInsets.symmetric(vertical: 12),
                   ),
                   onPressed: () {
@@ -8648,13 +9397,13 @@ class ResultAnalysisScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Analysis & Solutions', style: TextStyle(fontSize: 16)),
-        backgroundColor: const Color(0xFF151C2C),
+        backgroundColor: const Color(0xFF151D36),
       ),
       body: Column(
         children: [
           Container(
             padding: const EdgeInsets.all(14),
-            color: const Color(0xFF1E2638),
+            color: const Color(0xFF1B2746),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
@@ -8673,9 +9422,9 @@ class ResultAnalysisScreen extends StatelessWidget {
                 final userAns = selectedAnswers[index];
 
                 return Card(
-                  color: const Color(0xFF1A2130),
+                  color: const Color(0xFF1A2442),
                   margin: const EdgeInsets.only(bottom: 14),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16), side: const BorderSide(color: Color(0xFF2B3A60))),
                   child: Padding(
                     padding: const EdgeInsets.all(14),
                     child: Column(
@@ -8693,21 +9442,26 @@ class ResultAnalysisScreen extends StatelessWidget {
                                 fontSize: 12,
                                 fontWeight: FontWeight.bold,
                                 color: userAns == null
-                                    ? Colors.orangeAccent
+                                    ? Color(0xFFFFB454)
                                     : (userAns == q.correctIndex ? Colors.greenAccent : Colors.redAccent),
                               ),
                             ),
                           ],
                         ),
                         const SizedBox(height: 8),
-                        Text(q.question, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15, color: Colors.white)),
+                        DualText(
+                          hi: q.question,
+                          en: q.questionEn,
+                          hiStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15, color: Colors.white),
+                          enStyle: TextStyle(fontWeight: FontWeight.w600, fontSize: 14, color: Colors.lightBlueAccent.shade100),
+                        ),
                         const SizedBox(height: 12),
                         ...List.generate(q.options.length, (optIdx) {
                           final isCorrectOpt = optIdx == q.correctIndex;
                           final isUserSelected = optIdx == userAns;
 
                           Color borderColor = Colors.white12;
-                          Color bgColor = const Color(0xFF121826);
+                          Color bgColor = const Color(0xFF0B1020);
                           IconData? statusIcon;
                           Color iconColor = Colors.transparent;
 
@@ -8734,9 +9488,13 @@ class ResultAnalysisScreen extends StatelessWidget {
                             child: Row(
                               children: [
                                 Expanded(
-                                  child: Text(
-                                    '${String.fromCharCode(65 + optIdx)}. ${q.options[optIdx]}',
-                                    style: const TextStyle(fontSize: 14, color: Colors.white),
+                                  child: DualText(
+                                    hi: '${String.fromCharCode(65 + optIdx)}. ${q.options[optIdx]}',
+                                    en: (q.optionsEn.length == q.options.length && q.optionsEn[optIdx].trim() != q.options[optIdx].trim())
+                                        ? '    ${q.optionsEn[optIdx]}'
+                                        : '',
+                                    hiStyle: const TextStyle(fontSize: 14, color: Colors.white),
+                                    enStyle: TextStyle(fontSize: 13, color: Colors.lightBlueAccent.shade100),
                                   ),
                                 ),
                                 if (statusIcon != null) Icon(statusIcon, color: iconColor, size: 18),
@@ -8749,22 +9507,34 @@ class ResultAnalysisScreen extends StatelessWidget {
                           width: double.infinity,
                           padding: const EdgeInsets.all(12),
                           decoration: BoxDecoration(
-                            color: const Color(0xFF121826),
+                            color: const Color(0xFF0B1020),
                             borderRadius: BorderRadius.circular(8),
-                            border: Border.all(color: Colors.blueAccent.withValues(alpha: 0.4)),
+                            border: Border.all(color: Color(0xFF55D6FF).withValues(alpha: 0.4)),
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               const Text(
                                 'Explanation (व्याख्या):',
-                                style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.blueAccent),
+                                style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF55D6FF)),
                               ),
                               const SizedBox(height: 4),
                               Text(
                                 q.solution,
                                 style: const TextStyle(fontSize: 13, color: Colors.white70, height: 1.4),
                               ),
+                              if (q.solutionEn.isNotEmpty) ...[
+                                const Divider(color: Colors.white24, height: 18),
+                                const Text(
+                                  'Explanation (English):',
+                                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.lightBlueAccent),
+                                ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  q.solutionEn,
+                                  style: TextStyle(fontSize: 13, color: Colors.lightBlueAccent.shade100, height: 1.4),
+                                ),
+                              ],
                             ],
                           ),
                         ),
@@ -8825,7 +9595,7 @@ class TopicSetPickerScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text('$subject - $topic'),
-        backgroundColor: const Color(0xFF151C2C),
+        backgroundColor: const Color(0xFF151D36),
       ),
       body: topicQuestions.isEmpty
           ? const Center(child: Text('इस टॉपिक में अभी प्रश्न उपलब्ध नहीं हैं।'))
@@ -8834,7 +9604,7 @@ class TopicSetPickerScreen extends StatelessWidget {
               child: Column(
                 children: [
                   const TabBar(
-                    indicatorColor: Colors.orangeAccent,
+                    indicatorColor: Color(0xFFFFB454),
                     tabs: [
                       Tab(text: 'Easy (25Q सेट)'),
                       Tab(text: 'Medium (25Q सेट)'),
@@ -8855,13 +9625,13 @@ class TopicSetPickerScreen extends StatelessWidget {
                             final qList = sets[index];
                             final minutes = qList.length;
                             return Card(
-                              color: const Color(0xFF1A2130),
+                              color: const Color(0xFF1A2442),
                               margin: const EdgeInsets.only(bottom: 10),
                               child: ListTile(
                                 leading: CircleAvatar(child: Text('${index + 1}')),
                                 title: Text('$lvl — Set ${index + 1} (${qList.length} प्रश्न)'),
                                 subtitle: Text('समय: $minutes मिनट (1 प्रश्न = 1 मिनट) • $examName'),
-                                trailing: const Icon(Icons.play_arrow, color: Colors.orangeAccent),
+                                trailing: const Icon(Icons.play_arrow, color: Color(0xFFFFB454)),
                                 onTap: () {
                                   Navigator.push(
                                     context,
